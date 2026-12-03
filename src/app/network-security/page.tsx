@@ -7,9 +7,13 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "SBros | Security System | CCTV | Bio-Metric | Automatic Gate",
+  title: "Network & Security Systems | CCTV Installation – SBros Tech",
   description:
     "SBros Tech provides professional CCTV installation, security camera systems, remote monitoring, and reliable business and home security solutions.",
+
+  alternates: {
+    canonical: "https://sbrostech.com/network-security",
+  },
 };
 
 export default function network() {

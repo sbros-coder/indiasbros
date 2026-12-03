@@ -1,20 +1,25 @@
 
-import Breadcrumb from "@/components/common/Breadcrumb";
-import DigitalMarketing from "@/components/service/digital-marketing";
-import FooterOne from "@/layouts/footers/FooterOne";
-import HeaderFour from "@/layouts/headers/HeaderFour";
-import Wrapper from "@/layouts/Wrapper";
-import React from "react";
+import Breadcrumb from '@/components/common/Breadcrumb';
+import Digital from '@/components/service/Digital';
+// import CtaHomeOne from '@/components/cta/CtaHomeOne';
+import FooterOne from '@/layouts/footers/FooterOne';
+import HeaderFour from '@/layouts/headers/HeaderFour';
+import Wrapper from '@/layouts/Wrapper';
+import React from 'react';
+import type { Metadata } from 'next';
 
-export const metadata = {
-  title: "Digital Marketing | SBros Tech Pvt Ltd",
+export const metadata: Metadata = {
+  title: "SBros | Digital Marketing | SEO | SEM | SMO | SMM",
+
   description:
-    "Grow your business with professional digital marketing services at SBros Tech, including SEO, social media marketing, Google Ads, PPC campaigns, and content marketing.",
-  keywords:
-    "Digital Marketing Services, SEO Services, Social Media Marketing, Google Ads, PPC Advertising, Content Marketing, SBros Tech",
+    "SBros Tech provides professional digital marketing services, including SEO, SEM, SMO, SMM and online brand promotion to help businesses grow their online presence.",
+
+  alternates: {
+    canonical: "https://sbrostech.com/digital",
+  },
 };
 
-const DigitalMarketingPage = () => {
+const index = () => {
   return (
     <Wrapper>
       <HeaderFour />
@@ -22,10 +27,12 @@ const DigitalMarketingPage = () => {
       <main>
         <Breadcrumb
           title="Digital Marketing"
-          subtitle="Digital Marketing Services"
+          subtitle="Digital Marketing"
         />
 
-        <DigitalMarketing />
+        <Digital />
+
+        {/* <CtaHomeOne style_2={true} /> */}
       </main>
 
       <FooterOne />
@@ -33,4 +40,4 @@ const DigitalMarketingPage = () => {
   );
 };
 
-export default DigitalMarketingPage;
+export default index;

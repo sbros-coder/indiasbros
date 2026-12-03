@@ -134,14 +134,14 @@ const Service = () => {
                         </span>
                       </div>
 
-                      <Link href="/digital">
+                      <Link href="/digital-marketing">
                         <h5 className="it-service-2__title-sm">
                           Digital <br /> Marketing
                         </h5>
                       </Link>
                     </div>
 
-                    <Link href="/digital">
+                    <Link href="/digital-marketing">
                       Read More
                     </Link>
                   </div>

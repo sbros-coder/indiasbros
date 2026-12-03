@@ -6,9 +6,13 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "SBros | Graphic Design | Illustration | Pamphlet Design",
+  title: "Graphic Design Services & Logo Creators | SBros Tech",
   description:
-    "Professional graphic design, branding and digital creative services by SBros Tech.",
+    "Discover creative graphic design services with SBros Tech. Explore professional graphics and design, expert graphic designers and unique logo designs..",
+
+     alternates: {
+    canonical: "https://sbrostech.com/graphic-design",
+  },
 };
 
 export default function GraphicDesignPage() {

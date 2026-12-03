@@ -5,11 +5,17 @@ import SoftwareDevelopment from "@/components/service/Software";
 import FooterOne from "@/layouts/footers/FooterOne";
 import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
+import type { Metadata } from "next";
 
-export const metadata = {
-  title: "SBros | Software Development | Python | Java | Dot Net | iOS",
+export const metadata: Metadata = {
+  title: "Software Development & Custom Solutions | SBros Tech",
+
   description:
-    "SBros Tech delivers custom software development, business applications, web applications, and workflow automation solutions.",
+    "Discover innovative software development solutions with SBros Tech. Explore reliable software services designed to simplify your digital processes and meet your technology needs.",
+
+  alternates: {
+    canonical: "https://sbrostech.com/software-development",
+  },
 };
 
 export default function SoftwareDevelopmentPage() {

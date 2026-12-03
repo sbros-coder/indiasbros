@@ -12,7 +12,7 @@ const TRAINING_PAGE_PREFIXES = [
   "/python",
   "/java",
   "/java-programming",
-  "/digital-marketing",
+  "/digital-marketing-training",
   "/Next.js",
 ];
 

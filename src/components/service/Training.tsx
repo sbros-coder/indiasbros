@@ -161,7 +161,7 @@ const courses: Course[] = [
     ],
     hours: "100 Hours",
     price: "₹12,000",
-    link: "/digital-marketing",
+    link: "/digital-marketing-training",
     icon: "fa-light fa-chart-line",
   },
 ];

@@ -149,7 +149,7 @@ const FooterOne = () => {
                     </Link>
                   </li>
                   <li>
-                    <Link href="/digital">
+                    <Link href="/digital-marketing">
                       Digital Marketing
                     </Link>
                   </li>

@@ -40,7 +40,7 @@ const ServiceHomeOne = ({ style_2 }: any) => {
     {
       title: "Digital Marketing",
       image: "/assets/images/smartphone.jpg",
-      link: "/digital",
+      link: "/digital-marketing",
     },
     {
       title: "Training Program",

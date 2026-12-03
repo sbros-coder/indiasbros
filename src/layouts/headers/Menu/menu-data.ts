@@ -37,7 +37,7 @@ const menu_data = [
       {
         id: 33,
         title: "Digital Marketing",
-        link: "/digital",
+        link: "/digital-marketing",
       },
 
       {

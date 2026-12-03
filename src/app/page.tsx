@@ -16,12 +16,21 @@ import BlogHomeOne from '@/components/blog/BlogHomeOne';
 import BrandHomeOne from '@/components/brand/BrandHomeOne'; 
 import FooterOne from '@/layouts/footers/FooterOne';
 import Wrapper from '@/layouts/Wrapper';
+import type { Metadata } from "next";
+
  
 
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "SBros | SEO | SMM | Digital Marketing | Software Development",
+  description:
+    "SBros Tech offers SEO, SMM, web development and software development services.",
+
+  alternates: {
+    canonical: "https://www.sbrostech.com/",
+  },
 };
+
 
 
 const index = () => {

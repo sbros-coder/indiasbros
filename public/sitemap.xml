@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <!-- Main Pages -->
+    <url><loc>https://sbrostech.com/</loc></url>
+    <url><loc>https://sbrostech.com/about-us</loc></url>
+    <url><loc>https://sbrostech.com/services</loc></url>
+    <url><loc>https://sbrostech.com/contact-us</loc></url>
+    <url><loc>https://sbrostech.com/career</loc></url>
+
+    <!-- Service Pages -->
+    <url><loc>https://sbrostech.com/software-development</loc></url>
+    <url><loc>https://sbrostech.com/website-development</loc></url>
+    <url><loc>https://sbrostech.com/digital-marketing</loc></url>
+    <url><loc>https://sbrostech.com/graphic-design</loc></url>
+    <url><loc>https://sbrostech.com/network-security</loc></url>
+    <url><loc>https://sbrostech.com/training-services</loc></url>
+
+    <!-- Training Pages -->
+    <url><loc>https://sbrostech.com/python-training</loc></url>
+    <url><loc>https://sbrostech.com/java-training</loc></url>
+    <url><loc>https://sbrostech.com/next.js-training</loc></url>
+    <url><loc>https://sbrostech.com/python-programming-training</loc></url>
+    <url><loc>https://sbrostech.com/java-programming-training</loc></url>
+    <url><loc>https://sbrostech.com/digital-marketing-training</loc></url>
+
+    <!-- Blog Listing -->
+    <url><loc>https://sbrostech.com/blog</loc></url>
+
+    <!-- Blog Detail Pages -->
+    <url><loc>https://sbrostech.com/blog-details/web-development-trends</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/ai-business-insights</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/iot-technology-guide</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/business-cyber-safety</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/software-selection-guide</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/digital-growth-strategies</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/smart-network-security</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/creative-branding-insights</loc></url>
+    <url><loc>https://sbrostech.com/blog-details/trading-market-basics</loc></url>
+
+    <!-- Legal Pages -->
+    <url><loc>https://sbrostech.com/terms-conditions</loc></url>
+    <url><loc>https://sbrostech.com/privacy-policy</loc></url>
+
+</urlset>

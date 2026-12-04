@@ -104,7 +104,7 @@ const courses: Course[] = [
     ],
     hours: "200 Hours",
     price: "₹28,000",
-    link: "/next.js-training",
+    link: "/n ext.js-training",
     icon: "fa-brands fa-react",
   },
   {

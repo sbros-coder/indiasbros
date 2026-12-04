@@ -19,7 +19,7 @@ const ServiceHomeOne = ({ style_2 }: any) => {
   const services = [
     {
       title: "Website Development",
-      image: "/assets/images/solution1.jpg",
+      image: "/assets/images/Website Development.jpg",
       link: "/website-development",
     },
     {
@@ -29,17 +29,17 @@ const ServiceHomeOne = ({ style_2 }: any) => {
     },
     {
       title: "Graphic Design",
-      image: "/assets/images/studio.jpg",
+      image: "/assets/images/Graphic Design.jpg",
       link: "/graphic-design",
     },
     {
       title: "Software Development",
-      image: "/assets/images/dev1.jpg",
+      image: "/assets/images/Software Developme.jpg",
       link: "/software-development",
     },
     {
       title: "Digital Marketing",
-      image: "/assets/images/smartphone.jpg",
+      image: "/assets/images/Digital Marketing.jpg",
       link: "/digital-marketing",
     },
     {

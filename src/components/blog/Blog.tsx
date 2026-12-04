@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -19,7 +20,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 1,
     category: "Web Development",
-    slug: "website-development",
+    slug: "web-development-trends",
     date: "Oct 18, 2026",
     readTime: "6 min read",
     title: "Modern Web Development Trends Every Business Should Know",
@@ -31,7 +32,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 2,
     category: "Artificial Intelligence",
-    slug: "artificial-intelligence",
+    slug: "ai-business-insights",
     date: "Oct 15, 2026",
     readTime: "8 min read",
     title: "How AI Is Transforming the Future of Business",
@@ -43,7 +44,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 3,
     category: "IOT Program",
-    slug: "iot-program",
+    slug: "iot-technology-guide",
     date: "Oct 05, 2026",
     readTime: "4 min read",
     title: "How IoT Connects Smart Devices and Businesses",
@@ -55,7 +56,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 4,
     category: "Cybersecurity",
-    slug: "cybersecurity",
+    slug: "business-cyber-safety",
     date: "Oct 10, 2026",
     readTime: "7 min read",
     title: "Essential Cybersecurity Practices for Modern Businesses",
@@ -67,7 +68,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 5,
     category: "Software Development",
-    slug: "software-development",
+    slug: "software-selection-guide",
     date: "Oct 08, 2026",
     readTime: "6 min read",
     title: "Choosing the Right Software for Your Business",
@@ -79,7 +80,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 6,
     category: "Digital Marketing",
-    slug: "digital-marketing",
+    slug: "digital-growth-strategies",
     date: "Oct 12, 2026",
     readTime: "5 min read",
     title: "Digital Marketing Strategies That Drive Business Growth",
@@ -91,7 +92,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 7,
     category: "Networking & CCTV Security",
-    slug: "networking-cctv-security",
+    slug: "smart-network-security",
     date: "Oct 12, 2026",
     readTime: "5 min read",
     title: "Smart Networking and CCTV Solutions for Better Security",
@@ -103,7 +104,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 8,
     category: "Graphic Design",
-    slug: "graphic-design",
+    slug: "creative-branding-insights",
     date: "Oct 12, 2026",
     readTime: "5 min read",
     title: "The Power of Graphic Design in Building a Strong Brand",
@@ -115,7 +116,7 @@ const blogPosts: BlogPost[] = [
   {
     id: 9,
     category: "Trading",
-    slug: "trading",
+    slug: "trading-market-basics",
     date: "Oct 12, 2026",
     readTime: "5 min read",
     title: "Understanding Trading Basics and Market Trends",
@@ -230,7 +231,7 @@ const Blog = () => {
 
         <div className="sbros-blog-grid">
           {filteredPosts.map((post) => {
-            const articleUrl = `/blog-details?topic=${post.slug}`;
+            const articleUrl = `/blog-details/${post.slug}`;
 
             return (
               <article className="sbros-blog-card" key={post.id}>

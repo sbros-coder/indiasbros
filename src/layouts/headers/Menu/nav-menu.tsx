@@ -8,12 +8,12 @@ import menu_data from "./menu-data";
 
 // Training course pages-oda routes
 const TRAINING_PAGE_PREFIXES = [
-  "/python-programming",
-  "/python",
-  "/java",
-  "/java-programming",
+  "/python-programming-training",
+  "/python-training",
+  "/java-training",
+  "/java-programming-training",
   "/digital-marketing-training",
-  "/Next.js",
+  "/next.js-training",
 ];
 
 const NavMenu = () => {

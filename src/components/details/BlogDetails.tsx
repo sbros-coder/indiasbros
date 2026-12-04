@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { Suspense, useEffect } from "react";
@@ -24,7 +25,6 @@ type BlogTopic = {
   tags: string[];
 };
 
-// Title -> URL slug  (example: "How AI Is Transforming" -> "how-ai-is-transforming")
 const slugify = (text: string) =>
   text
     .toLowerCase()
@@ -34,7 +34,7 @@ const slugify = (text: string) =>
 
 const blogTopics: BlogTopic[] = [
   {
-    slug: "website-development",
+    slug: "web-development-trends",
     title: "Modern Web Development Trends Every Business Should Know",
     category: "WEB DEVELOPMENT",
     date: "October 18, 2026",
@@ -79,7 +79,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["Web Development", "Next.js", "Responsive Design", "Performance"],
   },
   {
-    slug: "artificial-intelligence",
+    slug: "ai-business-insights",
     title: "How AI Is Transforming the Future of Business",
     category: "ARTIFICIAL INTELLIGENCE",
     date: "October 15, 2026",
@@ -124,7 +124,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["Artificial Intelligence", "Automation", "Business", "Data"],
   },
   {
-    slug: "iot-program",
+    slug: "iot-technology-guide",
     title: "How IoT Is Connecting Devices and Transforming Businesses",
     category: "IOT PROGRAM",
     date: "October 5, 2026",
@@ -169,7 +169,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["IoT", "Sensors", "Embedded Systems", "Automation"],
   },
   {
-    slug: "cybersecurity",
+    slug: "business-cyber-safety",
     title: "Essential Cybersecurity Practices for Modern Businesses",
     category: "CYBERSECURITY",
     date: "October 10, 2026",
@@ -214,7 +214,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["Cybersecurity", "Data Protection", "Network Security", "Backups"],
   },
   {
-    slug: "software-development",
+    slug: "software-selection-guide",
     title: "Choosing the Right Software for Your Business",
     category: "SOFTWARE DEVELOPMENT",
     date: "October 8, 2026",
@@ -259,7 +259,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["Software", "Custom Applications", "APIs", "Business Solutions"],
   },
   {
-    slug: "digital-marketing",
+    slug: "digital-growth-strategies",
     title: "Digital Marketing Strategies That Drive Business Growth",
     category: "DIGITAL MARKETING",
     date: "October 12, 2026",
@@ -304,7 +304,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["SEO", "Social Media", "Content Marketing", "Advertising"],
   },
   {
-    slug: "networking-cctv-security",
+    slug: "smart-network-security",
     title: "Smart Networking and CCTV Solutions for Better Security",
     category: "NETWORKING & CCTV SECURITY",
     date: "October 12, 2026",
@@ -349,7 +349,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["CCTV", "Networking", "IP Cameras", "Security"],
   },
   {
-    slug: "graphic-design",
+    slug: "creative-branding-insights",
     title: "The Power of Graphic Design in Building a Strong Brand",
     category: "GRAPHIC DESIGN",
     date: "October 12, 2026",
@@ -394,7 +394,7 @@ const blogTopics: BlogTopic[] = [
     tags: ["Branding", "Creative Design", "Social Media", "Visual Identity"],
   },
   {
-    slug: "trading",
+    slug: "trading-market-basics",
     title: "Understanding Trading Basics and Market Trends",
     category: "TRADING",
     date: "October 12, 2026",
@@ -448,12 +448,12 @@ function BlogDetailsContent() {
   // /blog-details/some-slug -> "some-slug"
   const slugFromPath = pathname.split("/").filter(Boolean)[1];
 
-  // supports /blog-details/slug and old ?topic=slug
+  // Supports /blog-details/slug and old ?topic=slug
   const requestedTopic = decodeURIComponent(
     searchParams.get("topic") ?? slugFromPath ?? ""
   );
 
-  // matches full-title slug, old short slug, or title typed with spaces
+  // Matches full-title slug, short slug, or title typed with spaces
   const activeTopic =
     blogTopics.find(
       (topic) =>
@@ -461,10 +461,10 @@ function BlogDetailsContent() {
         topic.slug === requestedTopic
     ) ?? blogTopics[0];
 
-  // correct URL slug (full heading)
-  const canonicalSlug = slugify(activeTopic.title);
+  // Correct URL slug (short slug)
+  const canonicalSlug = activeTopic.slug;
 
-  // if URL is not the correct slug, replace it automatically
+  // Redirect old title-based URLs to the correct short slug
   useEffect(() => {
     if (slugFromPath !== canonicalSlug) {
       router.replace(`/blog-details/${canonicalSlug}`);
@@ -502,7 +502,7 @@ function BlogDetailsContent() {
               {blogTopics.map((topic, index) => (
                 <Link
                   key={topic.slug}
-                  href={`/blog-details/${slugify(topic.title)}`}
+                  href={`/blog-details/${topic.slug}`}
                   className={`sbros-blog-topic-link ${
                     activeTopic.slug === topic.slug ? "is-active" : ""
                   }`}
@@ -546,7 +546,6 @@ function BlogDetailsContent() {
             </div>
           </div>
 
-          {/* Topic image and matching introduction */}
           <div className="sbros-blog-feature">
             <div className="sbros-blog-topic-image">
               <img src={activeTopic.image} alt={activeTopic.title} />
@@ -613,7 +612,7 @@ function BlogDetailsContent() {
             {blogTopics.map((topic) => (
               <Link
                 key={topic.slug}
-                href={`/blog-details/${slugify(topic.title)}`}
+                href={`/blog-details/${topic.slug}`}
                 className={topic.slug === activeTopic.slug ? "is-active" : ""}
               >
                 {topic.title}

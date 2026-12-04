@@ -66,7 +66,7 @@ const courses: Course[] = [
     ],
     hours: "200 Hours",
     price: "₹28,000",
-    link: "/python",
+    link: "/python-training",
     icon: "fa-brands fa-python",
   },
   {
@@ -85,7 +85,7 @@ const courses: Course[] = [
     ],
     hours: "200 Hours",
     price: "₹28,000",
-    link: "/java",
+    link: "/java-training",
     icon: "fa-brands fa-java",
   },
   {
@@ -104,7 +104,7 @@ const courses: Course[] = [
     ],
     hours: "200 Hours",
     price: "₹28,000",
-    link: "/Next.js",
+    link: "/next.js-training",
     icon: "fa-brands fa-react",
   },
   {
@@ -123,7 +123,7 @@ const courses: Course[] = [
     ],
     hours: "100 Hours",
     price: "₹12,000",
-    link: "/python-programming",
+    link: "/python-programming-training",
     icon: "fa-light fa-code",
   },
   {
@@ -142,7 +142,7 @@ const courses: Course[] = [
     ],
     hours: "100 Hours",
     price: "₹12,000",
-    link: "/java-programming",
+    link: "/java-programming-training",
     icon: "fa-light fa-laptop-code",
   },
   {

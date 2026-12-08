@@ -6,11 +6,12 @@ import Wrapper from "@/layouts/Wrapper";
 import React from "react";
 
 export const metadata = {
-  title: "Java Programming  | SBros Tech Pvt Ltd",
+  title: "Java Programming Course in Nagercoil | SBros Tech",
   description:
-    "Master Java programming from basics to Spring Boot with 12 comprehensive modules, real-world projects, and industry-level training at SBros Tech.",
-  keywords:
-    "Java programming course, Spring Boot training, Java tutorials, enterprise Java development",
+    "Join SBros Tech's Java programming course in Nagercoil to learn Java fundamentals, develop practical coding skills, prepare for a career in software development.",
+    alternates: {
+    canonical: "https://sbrostech.com/java-programming-training",
+  },
 };
 
 const JavaCoursePage = () => {

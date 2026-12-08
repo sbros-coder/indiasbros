@@ -6,9 +6,12 @@ import Wrapper from '@/layouts/Wrapper';
 import React from 'react';
 
 export const metadata = {
-  title: "Full Stack Development in Python | SBros Tech Pvt Ltd",
+  title: "Python Full Stack Course in Nagercoil | SBros Tech",
   description:
-    "Master Python, Django and build complete web applications from frontend to backend. 200 hours, portfolio projects, certification and job placement support at SBros Tech.",
+    "Learn full stack development with Python at SBros Tech. Gain practical skills in Python, front-end and back-end development to build your IT career.",
+    alternates: {
+    canonical: "https://sbrostech.com/python-training",
+  },
 };
 
 const index = () => {

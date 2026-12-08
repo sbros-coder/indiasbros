@@ -7,10 +7,13 @@ import Wrapper from "@/layouts/Wrapper";
 import React from "react";
 
 export const metadata = {
-  title: "Full Stack Development in Java | SBros Tech Pvt Ltd",
+  title: "Full Stack Java Development Course in Nagercoil | SBros Tech",
   description:
-    "Master Core Java, Advanced Java, Spring Boot, Microservices, React.js and database technologies. Get practical project experience and career guidance at SBros Tech.",
-};
+    "Learn full stack Java development at SBros Tech. Gain practical skills in Java, front-end and back-end development to build your career in IT.",
+     alternates: {
+    canonical: "https://sbrostech.com/java-training",
+  },
+}; 
 
 const JavaFullStackPage = () => {
   return (

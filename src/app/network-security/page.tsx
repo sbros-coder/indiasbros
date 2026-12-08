@@ -7,10 +7,9 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "Network & Security Systems | CCTV Installation – SBros Tech",
+  title: "Network|Security Systems|CCTV Installation & Maintenance",
   description:
-    "SBros Tech provides professional CCTV installation, security camera systems, remote monitoring, and reliable business and home security solutions.",
-
+    "Explore professional IT networking, security systems, CCTV installation, maintenance and technical support services with SBros Tech in Nagercoil.",
   alternates: {
     canonical: "https://sbrostech.com/network-security",
   },

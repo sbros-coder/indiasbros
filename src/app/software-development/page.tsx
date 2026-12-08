@@ -8,11 +8,10 @@ import Wrapper from "@/layouts/Wrapper";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Software Development & Custom Solutions | SBros Tech",
+  title: "IT Solutions| Software Development|ERP Software|SBros Tech",
 
   description:
-    "Discover innovative software development solutions with SBros Tech. Explore reliable software services designed to simplify your digital processes and meet your technology needs.",
-
+    "Grow your business with SBros Tech’s IT solutions in Nagercoil. Get expert software, ERP, CRM, web development and erp software services.",
   alternates: {
     canonical: "https://sbrostech.com/software-development",
   },

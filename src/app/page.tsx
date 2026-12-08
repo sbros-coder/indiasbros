@@ -22,12 +22,12 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: "SBros | SEO | SMM | Digital Marketing | Software Development",
+  title: "website development  | Professional Website Solutions | SBros Tech",
   description:
-    "SBros Tech offers SEO, SMM, web development and software development services.",
+    "Enhance your business with SBros Tech’s web development services in Nagercoil. Get expert website design and eCommerce solutions to attract more customers.",
 
   alternates: {
-    canonical: "https://www.sbrostech.com/",
+    canonical: "https://sbrostech.com",
   },
 };
 

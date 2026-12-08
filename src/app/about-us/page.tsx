@@ -14,9 +14,14 @@ import FunfactHomeOne from '@/components/funfact/FunfactHomeOne';
 // import BusinessAbout from '@/components/business/BusinessAbout';
 
 export const metadata = {
-  title: "SBros | Software Development | Grow Your Business | About Us",
+  title: "SBros Tech Blog | IT, SEO, Web Development & Digital Marketing",
+  description:
+    "Explore SBros Tech blogs for expert tips, insights and updates on web development, software development, SEO, ERP,digital marketing and technology.",
+alternates:{
+    canonical: "https://sbrostech.com/about-us",
+  },
 };
-
+ 
 const index = () => {
   return (
     <Wrapper>

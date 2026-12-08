@@ -6,10 +6,9 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "Graphic Design Services & Logo Creators | SBros Tech",
+  title: "Graphic Design | Logo Design |Video Editing| SBros Tech",
   description:
-    "Discover creative graphic design services with SBros Tech. Explore professional graphics and design, expert graphic designers and unique logo designs..",
-
+    "SBros Tech’s professional graphic design services in kaniyakumari. Get creative graphic designs,logo design, and branding solutions to make your business stand out.",
      alternates: {
     canonical: "https://sbrostech.com/graphic-design",
   },

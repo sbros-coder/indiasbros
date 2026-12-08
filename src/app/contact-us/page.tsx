@@ -13,6 +13,9 @@ import React from 'react';
 
 export const metadata = {
   title: "SBros | Digital Marketing Services | SMM | Contact Us",
+  alternates: {
+    canonical: "https://sbrostech.com/contact-us",
+  },
 };
 
 

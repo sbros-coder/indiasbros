@@ -7,9 +7,12 @@ import Wrapper from '@/layouts/Wrapper';
 import React from 'react';
 
 export const metadata = {
-  title: "Job-Focused Courses | Java | Python | Digital marketing",
+  title: "IT Training Courses in Nagercoil|Python|Full Stack|Digital Marketing",
   description:
-    "SBros Tech offers industry-oriented training in web development, software development and digital skills with hands-on projects and expert mentors.",
+    "Learn Python, Java, Next.js, Full Stack Development and Digital Marketing at SBros Tech. Gain practical skills and build your career with expert IT training in Nagercoil.",
+  alternates: {
+    canonical: "https://sbrostech.com/training-services",
+  },
 };
 
 const index = () => {

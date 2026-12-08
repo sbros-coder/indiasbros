@@ -6,9 +6,12 @@ import Wrapper from "@/layouts/Wrapper";
 import React from "react";
 
 export const metadata = {
-  title: "Python Programming | SBros Tech Pvt Ltd",
+  title: "Python Programming Training Course in Nagercoil | SBros Tech",
   description:
-    "Learn Python programming from basics to advanced concepts, including data structures, OOP, automation, APIs, Django/Flask and real-world projects through practical training at SBros Tech.",
+    "Learn Python programming at SBros Tech in Nagercoil. Develop practical coding skills,  Python fundamentals and build your career in software development.",
+   alternates: {
+    canonical: "https://sbrostech.com/python-programming-training",
+  }, 
 };
 
 const PythonCoursePage = () => {

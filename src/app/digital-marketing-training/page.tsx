@@ -7,11 +7,12 @@ import Wrapper from "@/layouts/Wrapper";
 import React from "react";
 
 export const metadata = {
-  title: "Digital Marketing | SBros Tech Pvt Ltd",
+  title: "Best Digital Marketing Course in Nagercoil | SBros Tech",
   description:
-    "Grow your business with professional digital marketing services at SBros Tech, including SEO, social media marketing, Google Ads, PPC campaigns, and content marketing.",
-  keywords:
-    "Digital Marketing Services, SEO Services, Social Media Marketing, Google Ads, PPC Advertising, Content Marketing, SBros Tech",
+    "Start your digital marketing career with SBros Tech. Learn SEO, Google Ads, social media marketing and email marketing through practical training.",
+    alternates: {
+    canonical: "https://sbrostech.com/digital-marketing-training",
+    },
 };
 
 const DigitalMarketingPage = () => {

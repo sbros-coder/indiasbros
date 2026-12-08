@@ -7,9 +7,12 @@ import Wrapper from "@/layouts/Wrapper";
 import React from "react";
 
 export const metadata = {
-  title: "Full Stack Development in Next.js | SBros Tech Pvt Ltd",
+  title: "Full Stack Java Development Course in Nagercoil | SBros Tech",
   description:
-    "Learn Next.js, TypeScript, PostgreSQL, backend APIs and modern full stack development through practical training and real-world projects at SBros Tech.",
+    "Learn full stack Java development at SBros Tech. Gain practical skills in Java, front-end and back-end development to build your career in IT.",
+    alternates: {
+    canonical: "https://sbrostech.com/next.js-training",
+  },
 };
 
 const NextJsFullStackPage = () => {

@@ -34,7 +34,8 @@ const FooterOne = () => {
 
                 <br />
 
-                Let's work together to turn your ideas into practical
+                Let&apos;s work together to turn your ideas into practical
+
                 digital solutions.
               </p>
             </div>

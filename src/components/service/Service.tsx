@@ -717,7 +717,7 @@ const Service = () => {
             </div>
 
             <span className="sbros-cta-subtitle">
-              LET'S BUILD SOMETHING GREAT
+            LET&apos;S BUILD SOMETHING GREAT
             </span>
 
             <h2>
@@ -732,7 +732,8 @@ const Service = () => {
             </p>
 
             <p>
-              Let's understand your business requirements and turn your ideas
+             Let&apos;s understand your business requirements and turn your ideas
+into 
               into practical solutions.
             </p>
 

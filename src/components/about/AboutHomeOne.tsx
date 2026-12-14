@@ -56,7 +56,7 @@ const faqGroups = [
           "Yes. We provide ERP software solutions to help businesses manage their operations, organise business processes and improve overall efficiency.",
       },
       {
-        question: "Can SBros Tech help improve my business's online presence?",
+     question: "Can SBros Tech help improve my business&apos;s online presence?",
         answer:
           "Yes. Our digital marketing services, including SEO, Social Media Marketing (SMM) and Search Engine Marketing (SEM), help businesses improve online visibility and reach their target audience.",
       },
@@ -399,7 +399,7 @@ const AboutHomeOne = ({ style_2 }: any) => {
                       </h4>
 
                       <p>
-                        Educate and develop people's talents to
+                      Educate and develop people&apos;s talents to
                         empower them to achieve beyond their
                         imagination.
                       </p>

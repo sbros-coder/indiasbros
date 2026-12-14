@@ -364,8 +364,8 @@ export default function CctvSecurity() {
                 </div>
 
                 <Image
-                  src="/assets/images/cam.jpg"
-                  alt="CCTV camera and security surveillance solutions by SBros Tech"
+                  src="/assets/images/cam.webp"
+                  alt="CCTV installation and security system in Nagercoil"
                   width={720}
                   height={600}
                   priority

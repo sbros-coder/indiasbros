@@ -1,10 +1,11 @@
+
 "use client";
 
 import Link from "next/link";
 import React, { useRef, useState } from "react";
 
 const VIDEO_SRC = "/assets/images/aboutvideo.mp4";
-const PREVIEW_IMG = "/assets/images/SBROS_Team.jpg";
+const PREVIEW_IMG = "/assets/images/SBROS_Team.webp";
 
 const VideoHomeOne = () => {
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
@@ -20,7 +21,7 @@ const VideoHomeOne = () => {
     setIsPlaying(true);
 
     try {
-      if (video.error) video.load(); // retry if an earlier load failed
+      if (video.error) video.load();
       video.currentTime = 0;
       await video.play();
     } catch (err) {
@@ -56,15 +57,13 @@ const VideoHomeOne = () => {
               </div>
 
               <h2 className="sbros-video-title">
-                Smart Technology
+                Your Trusted Technology Partner
                 <br />
-                Powerful Business Solutions
+                in Nagercoil and Beyond
               </h2>
 
               <p className="sbros-video-description">
-                At <strong>SBros Tech</strong>, we create innovative digital
-                solutions that help businesses grow, improve productivity,
-                and build a stronger digital presence.
+                At <strong>SBros Tech</strong>,  we help businesses simplify their technology needs through innovative IT solutions and digital services. As a technology solutions company serving Nagercoil, Kanyakumari and other locations, we bring together software development, website development, digital marketing, graphic design and networking services under one roof.
               </p>
 
               <div className="sbros-video-features">
@@ -75,8 +74,7 @@ const VideoHomeOne = () => {
                   <div>
                     <h5>Innovative Digital Solutions</h5>
                     <p>
-                      Modern technology solutions designed around your
-                      business needs.
+                      Modern technology solutions designed around your business goals and requirements.
                     </p>
                   </div>
                 </div>
@@ -88,8 +86,7 @@ const VideoHomeOne = () => {
                   <div>
                     <h5>Professional Development</h5>
                     <p>
-                      Reliable websites and software built for performance,
-                      security, and growth.
+                      Reliable software and websites built with a focus on functionality, performance and user experience.
                     </p>
                   </div>
                 </div>
@@ -101,8 +98,7 @@ const VideoHomeOne = () => {
                   <div>
                     <h5>Complete IT Support</h5>
                     <p>
-                      From digital marketing to security systems, we provide
-                      complete technology services.
+                      From digital marketing and creative design to network and security systems, we support different technology requirements.
                     </p>
                   </div>
                 </div>
@@ -132,6 +128,8 @@ const VideoHomeOne = () => {
                   controls
                   playsInline
                   preload="metadata"
+                  title="SBros Tech Company Introduction Video"
+                  aria-label="SBros Tech introduction video showcasing IT and digital solutions"
                   onEnded={handleEnded}
                   onError={handleError}
                 >
@@ -143,7 +141,8 @@ const VideoHomeOne = () => {
                   <>
                     <img
                       src={PREVIEW_IMG}
-                      alt="SBros Tech company video preview"
+                      alt="SBros Tech team members and company branding"
+                      title="SBros Tech Team"
                       className="sbros-video-preview"
                     />
 

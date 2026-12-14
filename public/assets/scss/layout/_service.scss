@@ -619,7 +619,7 @@
             left: 0;
             height: 100%;
             width: 100%; 
-            background: url(../../img/service/Details-1-1.png);
+            // background: url(../../img/service/Details-1-1.png);
             position: absolute;
             z-index: 1;
         }
@@ -785,13 +785,48 @@
 /* =====================================================
    PREVIOUS / NEXT BUTTONS
 ===================================================== */
+.sbros-service-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;   /* title mela, arrows keela */
+  align-items: center;
+}
+
+.sbros-service-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
 .sbros-service-navigation {
+  position: static;
+  align-self: flex-end;
   display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 12px;
+  gap: 15px;
+  margin-top: 80px;
+  margin-bottom: 25px;
+@media (min-width: 768px) and (max-width: 991px) {
+
+  .sbros-service-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .sbros-service-navigation {
+    position: static !important;   // absolute-a cancel pannum
+    top: auto !important;
+    right: auto !important;
+    transform: none !important;
+
+    align-self: flex-end !important;
+    margin-top: 20px !important;   // description-ku keela gap
+    margin-bottom: 10px !important;
+  }
 }
+}
+
 
 .sbros-service-navigation button {
   width: 52px;
@@ -16787,5 +16822,1236 @@ $ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   .sbros-service-page .sbros-services-description {
     font-size: 14px;
     line-height: 1.7;
+  }
+}
+
+
+
+
+
+
+
+
+/* ==========================================
+   SBROS SERVICE CARDS
+========================================== */
+
+.sbros-hover-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  /* NORMAL CARD */
+
+  .sbros-card-default {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 20px;
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+
+    .it-service-2__content-box {
+      width: 100%;
+      text-align: center;
+    }
+
+    .it-service-2__title-sm {
+      color: #fff;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 15px;
+    }
+
+    .it-service-2__icon {
+      margin-bottom: 15px;
+    }
+  }
+
+  /* OVERLAY */
+
+  .sbros-service-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+
+    background: rgba(8, 20, 42, 0.94);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  /* OVERLAY CONTENT */
+
+  .sbros-overlay-content {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    padding: 22px 20px 15px;
+  }
+
+  /* TITLE */
+
+  .sbros-overlay-header {
+    flex-shrink: 0;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  .sbros-overlay-title {
+    color: #fff !important;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+
+  /* TAGLINE */
+
+  .sbros-overlay-tagline {
+    color: #45b9f0 !important;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 0;
+  }
+
+  /* LIST AREA */
+
+  .sbros-overlay-details {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+
+    padding: 5px 2px;
+  }
+
+  /* LIST HEADING */
+
+  .sbros-overlay-list-heading {
+    display: block;
+
+    color: #45b9f0 !important;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    margin-bottom: 12px;
+  }
+
+  /* BULLET POINTS */
+
+  .sbros-overlay-list {
+    list-style: none !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+
+      gap: 9px;
+
+      color: #fff !important;
+
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.4;
+
+      margin-bottom: 7px;
+
+      list-style: none !important;
+
+      i {
+        color: #45b9f0 !important;
+
+        font-size: 12px;
+
+        margin-top: 3px;
+
+        flex-shrink: 0;
+      }
+
+      span {
+        color: #fff !important;
+      }
+    }
+  }
+
+  /* EXPLORE BUTTON */
+
+  .sbros-overlay-footer {
+    flex-shrink: 0;
+
+    width: 100%;
+
+    margin-top: auto;
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .sbros-overlay-readmore {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 11px 8px;
+
+    background: #35afe5;
+
+    color: #fff !important;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-align: center;
+
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #167dbb;
+      color: #fff !important;
+    }
+
+    i {
+      font-size: 12px;
+    }
+  }
+
+  /* MOBILE TOGGLE */
+
+  .sbros-overlay-toggle {
+    display: none;
+
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    z-index: 8;
+
+    width: 36px;
+    height: 36px;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #35afe5;
+    color: #fff;
+
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #167dbb;
+    }
+  }
+
+  /* DESKTOP HOVER */
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+
+      .sbros-service-overlay {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      .sbros-card-default {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+  }
+
+  /* MOBILE TAP */
+
+  @media (hover: none), (pointer: coarse) {
+
+    .sbros-overlay-toggle {
+      display: flex;
+    }
+
+    .sbros-service-overlay.sbros-overlay-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .sbros-card-default {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    &:has(.sbros-overlay-active) {
+      .sbros-card-default {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 991px) {
+
+  .sbros-hover-card {
+
+    .sbros-overlay-content {
+      padding: 17px 15px 12px;
+    }
+
+    .sbros-overlay-header {
+      margin-bottom: 10px;
+    }
+
+    .sbros-overlay-title {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .sbros-overlay-tagline {
+      font-size: 13px;
+    }
+
+    .sbros-overlay-list-heading {
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sbros-overlay-list li {
+      font-size: 11px;
+      line-height: 1.35;
+      margin-bottom: 5px;
+
+      i {
+        font-size: 11px;
+      }
+    }
+
+    .sbros-overlay-readmore {
+      font-size: 11px;
+      padding: 9px 6px;
+    }
+  }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 575px) {
+
+  .sbros-hover-card {
+
+    .sbros-overlay-content {
+      padding: 20px 18px 12px;
+    }
+
+    .sbros-overlay-title {
+      font-size: 18px;
+    }
+
+    .sbros-overlay-tagline {
+      font-size: 13px;
+    }
+
+    .sbros-overlay-list-heading {
+      font-size: 13px;
+    }
+
+    .sbros-overlay-list li {
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+  }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .sbros-hover-card {
+
+    .sbros-service-overlay,
+    .sbros-card-default {
+      transition: none !important;
+    }
+  }
+}
+
+
+
+
+/* Icon and Service Title Alignment */
+
+.sbros-card-default {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sbros-card-title-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: row !important;
+  gap: 15px;
+  width: 100%;
+}
+
+.sbros-card-title-row .it-service-2__icon {
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+.sbros-card-title-row > a {
+  display: block;
+  max-width: calc(100% - 85px);
+}
+
+.sbros-card-title-row .it-service-2__title-sm {
+  color: #fff;
+  margin: 0 !important;
+  text-align: left;
+  line-height: 1.3;
+}
+
+@media (max-width: 575px) {
+  .sbros-card-title-row {
+    gap: 10px;
+  }
+
+  .sbros-card-title-row .it-service-2__title-sm {
+    font-size: 19px;
+  }
+}
+
+
+
+
+
+
+
+/* Service Card Layout */
+.sbros-hover-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Center Logo and Heading */
+.sbros-card-default {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Logo Above Heading */
+.sbros-card-title-row {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 20px !important;
+  width: 100%;
+}
+
+/* Logo */
+.sbros-card-default .it-service-2__icon {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  order: 1 !important;
+  margin: 0 auto !important;
+}
+
+/* Heading Below Logo */
+.sbros-card-default .it-service-2__title-sm {
+  order: 2 !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  margin: 0 !important;
+}
+
+/* Hover Overlay */
+.sbros-service-overlay {
+  z-index: 5;
+}
+
+/* Mobile Toggle */
+.sbros-overlay-toggle {
+  z-index: 6;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   SBROS SERVICE PAGE - COMMON SECTION STYLE
+========================================= */
+
+.sbros-service-page {
+  overflow: hidden;
+}
+
+.sbros-section-heading {
+  max-width: 850px;
+  margin: 0 auto 55px;
+}
+
+.sbros-section-subtitle {
+  display: inline-block;
+  color: #38b5e8;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.sbros-section-title {
+  color: #171b2b;
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+
+.sbros-section-title span {
+  color: #38b5e8;
+}
+
+.sbros-section-description {
+  color: #666d7a;
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 auto;
+  max-width: 780px;
+}
+
+
+/* =========================================
+   1. WHY CHOOSE SBROS TECH
+========================================= */
+
+.sbros-why-section {
+  padding: 100px 0;
+  background: #f7fbfe;
+}
+
+.sbros-why-card {
+  position: relative;
+  height: 100%;
+  padding: 32px 28px;
+  background: #ffffff;
+  border: 1px solid #e9f0f5;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.35s ease;
+  box-shadow: 0 5px 25px rgba(20, 55, 90, 0.04);
+}
+
+.sbros-why-card:hover {
+  transform: translateY(-8px);
+  border-color: #38b5e8;
+  box-shadow: 0 15px 35px rgba(56, 181, 232, 0.13);
+}
+
+.sbros-why-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.sbros-why-number {
+  color: #38b5e8;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.sbros-why-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf8fe;
+  color: #38b5e8;
+  border-radius: 12px;
+  font-size: 24px;
+  transition: all 0.3s ease;
+}
+
+.sbros-why-card:hover .sbros-why-icon {
+  background: #38b5e8;
+  color: #ffffff;
+}
+
+.sbros-why-card h4 {
+  color: #171b2b;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.sbros-why-card p {
+  color: #6d7480;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.sbros-why-bottom-line {
+  width: 45px;
+  height: 3px;
+  background: #38b5e8;
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.sbros-why-card:hover .sbros-why-bottom-line {
+  width: 100%;
+}
+
+
+/* =========================================
+   2. OUR WORKING PROCESS
+========================================= */
+
+.sbros-process-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.sbros-process-row {
+  position: relative;
+}
+
+.sbros-process-card {
+  position: relative;
+  height: 100%;
+  text-align: center;
+  padding: 35px 22px;
+  background: #f7fbfe;
+  border: 1px solid #e8f2f8;
+  border-radius: 12px;
+  transition: all 0.35s ease;
+}
+
+.sbros-process-card:hover {
+  background: #ffffff;
+  border-color: #38b5e8;
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px rgba(56, 181, 232, 0.12);
+}
+
+.sbros-process-number {
+  color: #38b5e8;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.sbros-process-icon {
+  width: 75px;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 23px;
+  background: #38b5e8;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 27px;
+  transition: all 0.3s ease;
+}
+
+.sbros-process-card:hover .sbros-process-icon {
+  background: #171b2b;
+  transform: rotateY(180deg);
+}
+
+.sbros-process-card h4 {
+  color: #171b2b;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.sbros-process-card p {
+  color: #6d7480;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.sbros-process-arrow {
+  position: absolute;
+  top: 55px;
+  right: -22px;
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #38b5e8;
+  border: 1px solid #dceef7;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+
+/* =========================================
+   3. OUR SERVICE LOCATIONS
+========================================= */
+
+.sbros-location-section {
+  padding: 80px 0;
+  background: #f7fbfe;
+}
+
+.sbros-location-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 35px;
+  padding: 55px 50px;
+  background: #ffffff;
+  border-radius: 15px;
+  border: 1px solid #e7f1f7;
+  box-shadow: 0 10px 35px rgba(20, 55, 90, 0.05);
+}
+
+.sbros-location-icon {
+  flex-shrink: 0;
+  width: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #38b5e8;
+  color: #ffffff;
+  border-radius: 15px;
+  font-size: 35px;
+}
+
+.sbros-location-content {
+  flex: 1;
+}
+
+.sbros-location-content .sbros-section-title {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.sbros-location-content p {
+  color: #6d7480;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 15px;
+}
+
+.sbros-location-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  padding: 14px 27px;
+  background: #38b5e8;
+  color: #ffffff !important;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.sbros-location-button:hover {
+  background: #171b2b;
+  color: #ffffff !important;
+}
+
+.sbros-location-button i {
+  transition: transform 0.3s ease;
+}
+
+.sbros-location-button:hover i {
+  transform: translateX(5px);
+}
+
+
+/* =========================================
+   4. FREQUENTLY ASKED QUESTIONS
+========================================= */
+
+.sbros-faq-section {
+  padding: 100px 0;
+  background: #ffffff;
+}
+
+.sbros-faq-wrapper {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.sbros-faq-category {
+  margin-bottom: 35px;
+}
+
+.sbros-faq-category-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #eaf4f9;
+}
+
+.sbros-faq-category-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf8fe;
+  color: #38b5e8;
+  border-radius: 8px;
+  font-size: 19px;
+}
+
+.sbros-faq-category-heading h3 {
+  color: #171b2b;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sbros-faq-item {
+  margin-bottom: 13px;
+  background: #ffffff;
+  border: 1px solid #e5edf2;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.sbros-faq-item:hover,
+.sbros-faq-active {
+  border-color: #38b5e8;
+  box-shadow: 0 5px 18px rgba(56, 181, 232, 0.08);
+}
+
+.sbros-faq-question {
+  width: 100%;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 22px;
+  background: #ffffff;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sbros-faq-question-text {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #171b2b;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sbros-faq-question-number {
+  color: #38b5e8;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.sbros-faq-toggle {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf8fe;
+  color: #38b5e8;
+  border-radius: 50%;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.sbros-faq-active .sbros-faq-toggle {
+  background: #38b5e8;
+  color: #ffffff;
+}
+
+.sbros-faq-answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+
+.sbros-faq-answer-open {
+  grid-template-rows: 1fr;
+}
+
+.sbros-faq-answer-inner {
+  overflow: hidden;
+}
+
+.sbros-faq-answer-inner p {
+  color: #6d7480;
+  font-size: 15px;
+  line-height: 1.8;
+  padding: 0 22px 20px 57px;
+  margin: 0;
+}
+
+
+/* =========================================
+   5. FINAL CALL TO ACTION
+========================================= */
+
+.sbros-final-cta {
+  padding: 90px 0;
+  background: #f7fbfe;
+}
+
+.sbros-final-cta-content {
+  position: relative;
+  max-width: 950px;
+  margin: 0 auto;
+  padding: 65px 50px;
+  background: #171b2b;
+  border-radius: 15px;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sbros-final-cta-content::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: rgba(56, 181, 232, 0.12);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.sbros-final-cta-content::after {
+  content: "";
+  position: absolute;
+  bottom: -150px;
+  left: -100px;
+  width: 300px;
+  height: 300px;
+  background: rgba(56, 181, 232, 0.12);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.sbros-cta-icon {
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 25px;
+  background: #38b5e8;
+  color: #ffffff;
+  border-radius: 50%;
+  font-size: 28px;
+}
+
+.sbros-cta-subtitle {
+  display: inline-block;
+  color: #38b5e8;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.sbros-final-cta-content h2 {
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 20px;
+}
+
+.sbros-final-cta-content p {
+  color: #d0d6e0;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 750px;
+  margin: 0 auto 15px;
+}
+
+.sbros-final-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 15px 32px;
+  background: #38b5e8;
+  color: #ffffff !important;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.sbros-final-cta-button:hover {
+  background: #ffffff;
+  color: #171b2b !important;
+}
+
+.sbros-final-cta-button i {
+  transition: transform 0.3s ease;
+}
+
+.sbros-final-cta-button:hover i {
+  transform: translateX(5px);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1199px) {
+  .sbros-section-title {
+    font-size: 34px;
+  }
+
+  .sbros-why-card {
+    padding: 28px 23px;
+  }
+
+  .sbros-process-arrow {
+    right: -18px;
+  }
+}
+
+@media (max-width: 991px) {
+  .sbros-why-section,
+  .sbros-process-section,
+  .sbros-faq-section {
+    padding: 75px 0;
+  }
+
+  .sbros-location-section {
+    padding: 65px 0;
+  }
+
+  .sbros-final-cta {
+    padding: 70px 0;
+  }
+
+  .sbros-process-arrow {
+    display: none;
+  }
+
+  .sbros-location-box {
+    padding: 40px 30px;
+  }
+
+  .sbros-final-cta-content h2 {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sbros-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .sbros-section-title {
+    font-size: 27px;
+  }
+
+  .sbros-section-description {
+    font-size: 14px;
+  }
+
+  .sbros-why-section,
+  .sbros-process-section,
+  .sbros-faq-section {
+    padding: 60px 0;
+  }
+
+  .sbros-location-section {
+    padding: 50px 0;
+  }
+
+  .sbros-why-card {
+    padding: 25px 22px;
+  }
+
+  .sbros-process-card {
+    padding: 30px 20px;
+  }
+
+  .sbros-location-box {
+    flex-direction: column;
+    gap: 22px;
+    padding: 30px 22px;
+  }
+
+  .sbros-location-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 27px;
+  }
+
+  .sbros-location-content .sbros-section-title {
+    font-size: 26px;
+  }
+
+  .sbros-faq-category-heading h3 {
+    font-size: 18px;
+  }
+
+  .sbros-faq-question {
+    padding: 15px;
+  }
+
+  .sbros-faq-question-text {
+    font-size: 14px;
+    gap: 9px;
+  }
+
+  .sbros-faq-answer-inner p {
+    padding: 0 15px 18px 40px;
+    font-size: 14px;
+  }
+
+  .sbros-final-cta {
+    padding: 55px 0;
+  }
+
+  .sbros-final-cta-content {
+    padding: 45px 22px;
+  }
+
+  .sbros-final-cta-content h2 {
+    font-size: 26px;
+  }
+
+  .sbros-final-cta-content p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sbros-section-title {
+    font-size: 24px;
+  }
+
+  .sbros-why-card h4 {
+    font-size: 18px;
+  }
+
+  .sbros-faq-category-heading {
+    gap: 10px;
+  }
+
+  .sbros-faq-category-heading h3 {
+    font-size: 16px;
+  }
+
+  .sbros-faq-toggle {
+    width: 27px;
+    height: 27px;
+  }
+
+  .sbros-final-cta-content h2 {
+    font-size: 23px;
   }
 }

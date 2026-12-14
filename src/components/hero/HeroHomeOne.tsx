@@ -10,28 +10,39 @@ const VIDEO_SRC = "/assets/images/sbvideo.mp4";
 
 const slides = [
   {
-    bg: "/assets/images/digital.jpg",
-    subtitle: "Innovative Software Solutions",
+    bg: "/assets/images/digital.webp",
+    alt:"Digital marketing,SEO services in Nagercoil",
+    subtitle: "IT Solutions Company in Nagercoil for Growing Businesses",
     title:
-      "Delivering cutting-edge software development services to streamline operations and drive business innovation",
+      "SBros Tech provides IT and digital solutions, including website development, software development, digital marketing, and network security to help businesses grow and succeed online.",
   },
   {
-    bg: "/assets/images/touch.jpeg",
-    subtitle: "Creative Web Design",
+    bg: "/assets/images/touch.webp",
+    alt:"Digital marketing and SMM in Nagercoil",
+    subtitle: "Innovative Software Development Solutions for Your Business",
     title:
-      "Crafting visually stunning and responsive websites that enhance user experience and boost online presence",
+      "Simplify business operations and improve productivity with software solutions designed to meet your specific requirements",
   },
   {
-    bg: "/assets/images/city.jpeg",
-    subtitle: "Comprehensive Digital Marketing",
+    bg: "/assets/images/city.webp",
+    alt:"digital and website development in Nagercoil",
+    subtitle: "Professional Website Development in Nagercoil",
     title:
-      "Implementing effective digital marketing strategies to increase brand visibility, engage audiences, and drive growth",
+      "Build a strong online presence with responsive, user-friendly websites designed to represent your brand and connect with your customers",
   },
   {
-    bg: "/assets/images/futuristic.jpg",
-    subtitle: "Advanced Security Systems",
+    bg: "/assets/images/futuristic.webp",
+    alt:"software development service in Nagercoil",
+    subtitle: "Grow Your Business with Strategic Digital Marketing",
     title:
-      "Providing top-notch CCTV and networking solutions for comprehensive security and real-time monitoring of your premises",
+      "Improve online visibility, reach your target audience and generate business opportunities through effective digital marketing strategies",
+  },
+  {
+    bg: "/assets/images/header.webp",
+    alt:"Network and security solutions for businesses",
+    subtitle: "Reliable Network and Security Solutions for Businesses",
+    title:
+      "Strengthen your business infrastructure with dependable networking and security systems that support connectivity and protection",
   },
 ];
 

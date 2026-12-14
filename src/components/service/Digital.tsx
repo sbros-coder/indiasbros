@@ -171,8 +171,8 @@ const DigitalPage = () => {
             <div className="col-lg-6">
               <div className="sbros-digital-image">
                 <img
-                  src="/assets/images/view.jpeg"
-                  alt="Digital marketing and online business promotion"
+                  src="/assets/images/view.webp"
+                  alt="Social media marketing in Nagercoil"
                   loading="lazy"
                 />
               </div>

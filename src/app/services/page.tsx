@@ -9,7 +9,7 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "IT Solutions in Nagercoil | Web &Software| Digital Marketing |ERP",
+  title: "SBros | Digital Marketing | Graphics design | Our Services",
 
   description:
     "Discover SBros Tech's web development, software development, digital marketing, graphic design, ERP, IT training and network security services in Nagercoil.",

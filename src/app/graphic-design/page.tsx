@@ -6,7 +6,7 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "Graphic Design | Logo Design |Video Editing| SBros Tech",
+  title: "SBros | Graphic Design | Illustration | Pamphlet Design",
   description:
     "SBros Tech’s professional graphic design services in kaniyakumari. Get creative graphic designs,logo design, and branding solutions to make your business stand out.",
      alternates: {

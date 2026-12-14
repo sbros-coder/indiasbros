@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from 'next/link';
@@ -13,7 +14,6 @@ const ProjectHomeOne = () => {
     const clear = () => panels.forEach((p) => p.classList.remove('active'));
 
     const setup = () => {
-      // old listeners remove
       handlers.forEach((fn, panel) => panel.removeEventListener('mouseenter', fn));
       handlers.clear();
       clear();
@@ -26,7 +26,7 @@ const ProjectHomeOne = () => {
           };
           panel.addEventListener('mouseenter', onEnter);
           handlers.set(panel, onEnter);
-          if (index === 2) panel.classList.add('active'); // default 3rd panel
+          if (index === 2) panel.classList.add('active');
         });
       } else {
         panels.forEach((p) => p.classList.add('active'));
@@ -46,11 +46,37 @@ const ProjectHomeOne = () => {
     <>
       <div className="it-project__area fix">
         <div className="container-fluid">
+
           <div className="row">
             <div className="col-xl-12">
               <div className="it-project__section-title text-center">
-                <span className="it-section-subtitle">OUR SHOWCASE</span>
-                <h4 className="it-section-title">Check Our Latest Projects</h4>
+
+                <span className="it-section-subtitle">
+                  OUR SHOWCASE
+                </span>
+
+                <h4 className="it-section-title">
+                  Our Software and Website Development
+                  <br />
+                  Projects
+                </h4>
+
+                <p
+                  style={{
+                    color: '#000000',
+                    fontSize: '17px',
+                    lineHeight: '1.7',
+                    maxWidth: '850px',
+                    margin: '15px auto 30px',
+                  }}
+                >
+                  Explore our latest projects and discover how SBros Tech
+                  delivers technology and digital solutions for different
+                  business requirements. Our project showcase highlights
+                  our work across website development, software solutions
+                  and other digital services.
+                </p>
+
               </div>
             </div>
           </div>
@@ -61,12 +87,14 @@ const ProjectHomeOne = () => {
               <div className="it-panel-item-box p-relative">
                 <div className="it-panel-item">
                   <div className="it-panel-content">
-                    <img src="/assets/images/port1.jpg" alt="Megabytes Offshore" />
+                    <img src="/assets/images/port1.webp" alt="technology and digital business infrastructure" />
                   </div>
                 </div>
                 <div className="it-panel-item-2">
                   <div className="it-panel-content-2">
-                    <Link href="https://megabytesgroup.com.sg/" target="_blank" rel="noopener noreferrer"><h4 className="it-panel-title-2">Megabytes Offshore</h4></Link>
+                    <Link href="https://megabytesgroup.com.sg/" target="_blank" rel="noopener noreferrer">
+                      <h4 className="it-panel-title-2">Megabytes Offshore</h4>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -76,12 +104,14 @@ const ProjectHomeOne = () => {
               <div className="it-panel-item-box p-relative">
                 <div className="it-panel-item">
                   <div className="it-panel-content">
-                    <img src="/assets/images/luxury1.jpg" alt="AAG Construction" />
+                    <img src="/assets/images/luxury1.webp" alt="Modern interior design website development " />
                   </div>
                 </div>
                 <div className="it-panel-item-2">
                   <div className="it-panel-content-2">
-                    <Link href="https://aagconsg.com/" target="_blank" rel="noopener noreferrer"><h4 className="it-panel-title-2">AAG Construction</h4></Link>
+                    <Link href="https://aagconsg.com/" target="_blank" rel="noopener noreferrer">
+                      <h4 className="it-panel-title-2">AAG Construction</h4>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -91,12 +121,14 @@ const ProjectHomeOne = () => {
               <div className="it-panel-item-box p-relative">
                 <div className="it-panel-item">
                   <div className="it-panel-content">
-                    <img src="/assets/images/ice.jpg" alt="Tuck Lee" />
+                    <img src="/assets/images/ice.webp" alt="Technology  and digital innovation" />
                   </div>
                 </div>
                 <div className="it-panel-item-2">
                   <div className="it-panel-content-2">
-                    <Link href="https://tucklee1935.sg/" target="_blank" rel="noopener noreferrer"><h4 className="it-panel-title-2">Tuck Lee</h4></Link>
+                    <Link href="https://tucklee1935.sg/" target="_blank" rel="noopener noreferrer">
+                      <h4 className="it-panel-title-2">Tuck Lee</h4>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -106,12 +138,14 @@ const ProjectHomeOne = () => {
               <div className="it-panel-item-box p-relative">
                 <div className="it-panel-item">
                   <div className="it-panel-content">
-                    <img src="/assets/images/IT.jpg" alt="First Choice Hub" />
+                    <img src="/assets/images/IT.webp" alt="IT infrastructure and network technology " />
                   </div>
                 </div>
                 <div className="it-panel-item-2">
                   <div className="it-panel-content-2">
-                    <Link href="https://firstchoicehub.com.sg/" target="_blank" rel="noopener noreferrer"><h4 className="it-panel-title-2">First Choice Hub</h4></Link>
+                    <Link href="https://firstchoicehub.com.sg/" target="_blank" rel="noopener noreferrer">
+                      <h4 className="it-panel-title-2">First Choice Hub</h4>
+                    </Link>
                   </div>
                 </div>
               </div>
@@ -121,12 +155,14 @@ const ProjectHomeOne = () => {
               <div className="it-panel-item-box p-relative">
                 <div className="it-panel-item">
                   <div className="it-panel-content">
-                    <img src="/assets/images/group.jpg" alt="V.S. Builders And Engineering" />
+                    <img src="/assets/images/group.webp" alt="Team training and technology learning" />
                   </div>
                 </div>
                 <div className="it-panel-item-2">
                   <div className="it-panel-content-2">
-                    <Link href="https://www.vsbuilderssg.com/" target="_blank" rel="noopener noreferrer"><h4 className="it-panel-title-2">V.S. Builders And Engineering Pte . Ltd</h4></Link>
+                    <Link href="https://www.vsbuilderssg.com/" target="_blank" rel="noopener noreferrer">
+                      <h4 className="it-panel-title-2">V.S. Builders And Engineering Pte . Ltd</h4>
+                    </Link>
                   </div>
                 </div>
               </div>

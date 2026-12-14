@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import React from "react";
 
@@ -8,9 +9,8 @@ const BlogHomeOne = () => {
 
         <div className="container">
 
-          {/* =========================================
-              CENTERED BLOG TITLE
-          ========================================= */}
+          {/* CENTERED BLOG TITLE */}
+
           <div className="sbros-blog-heading">
 
             <span className="it-section-subtitle sbros-blog-subtitle">
@@ -18,17 +18,33 @@ const BlogHomeOne = () => {
             </span>
 
             <h4 className="it-section-title sbros-blog-title">
-              Current News
+              IT and Digital
               <br />
-              And Blog
+              Technology Insights
             </h4>
+
+            <p
+              style={{
+                color: "#000000",
+                fontSize: "17px",
+                lineHeight: "1.7",
+                maxWidth: "900px",
+                margin: "15px auto 35px",
+                textAlign: "center",
+              }}
+            >
+              Stay informed with the latest technology updates, digital
+              marketing tips and useful insights from SBros Tech. Explore
+              articles about software development, website development,
+              SEO, digital marketing and emerging technologies to support
+              your business knowledge.
+            </p>
 
           </div>
 
 
-          {/* =========================================
-              BLOG CARDS
-          ========================================= */}
+          {/* BLOG CARDS */}
+
           <div className="row">
 
             {/* BLOG 1 */}
@@ -43,8 +59,8 @@ const BlogHomeOne = () => {
 
                   <img
                     className="w-100"
-                    src="/assets/images/music.jpg"
-                    alt="Social Media Marketing"
+                    src="/assets/images/music.webp"
+                    alt="SEO content creation and digital promotion"
                   />
 
                   <div className="it-blog__icon">
@@ -91,8 +107,8 @@ const BlogHomeOne = () => {
 
                   <img
                     className="w-100"
-                    src="/assets/images/site.jpg"
-                    alt="Website Development"
+                    src="/assets/images/site.webp"
+                    alt="Software development and programming "
                   />
 
                   <div className="it-blog__icon">
@@ -139,8 +155,8 @@ const BlogHomeOne = () => {
 
                   <img
                     className="w-100"
-                    src="/assets/images/medium.jpg"
-                    alt="IT Solutions"
+                    src="/assets/images/medium.webp"
+                    alt="Digital marketing  planning in Nagercoil"
                   />
 
                   <div className="it-blog__icon">
@@ -176,8 +192,6 @@ const BlogHomeOne = () => {
 
           </div>
 
-
-          
         </div>
 
       </div>

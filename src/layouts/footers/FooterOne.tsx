@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import React from "react";
 
@@ -9,15 +10,33 @@ const FooterOne = () => {
         <div className="container">
           <div className="sbros-footer-cta-inner">
             <div className="sbros-footer-cta-content">
-              <span className="sbros-footer-small-title">
-                LET&apos;S WORK TOGETHER
-              </span>
+              {/* <span className="sbros-footer-small-title">
+                Looking for IT Solutions in Nagercoil
+              </span> */}
 
-              <h2>
-                Have a project in mind?
+              <h2 style={{ fontSize: "32px", lineHeight: "1.15" }}>
+               Looking for IT Solutions in Nagercoil
                 <br />
-                <span>Let&apos;s build something great.</span>
+                {/* <span>Let's build something great.</span> */}
               </h2>
+
+              <p
+                style={{
+                  color: "#999999",
+                  fontSize: "18px",
+                  lineHeight: "1.7",
+                  marginTop: "18px",
+                  maxWidth: "850px",
+                  marginBottom: "0",
+                }}
+              >
+               SBros Tech provides reliable IT and digital solutions to help businesses grow and succeed.
+
+                <br />
+
+                Let's work together to turn your ideas into practical
+                digital solutions.
+              </p>
             </div>
 
             <Link href="/contact-us" className="sbros-footer-cta-btn">
@@ -32,13 +51,14 @@ const FooterOne = () => {
       <div className="sbros-footer-main">
         <div className="container">
           <div className="row">
+
             {/* COMPANY */}
             <div className="col-xl-4 col-lg-4 col-md-6">
               <div className="sbros-footer-company">
                 <Link href="/" className="sbros-footer-logo">
                   <img
-                    src="/assets/images/SBROS-logo.png"
-                    alt="SBros Tech"
+                    src="/assets/images/SBROS-logo.webp"
+                    alt="SBros Tech Private Limited official logo"
                   />
                 </Link>
 
@@ -50,7 +70,7 @@ const FooterOne = () => {
 
                 {/* SOCIAL MEDIA LINKS */}
                 <div className="sbros-footer-social">
-                  {/* Facebook */}
+
                   <a
                     href="https://www.facebook.com/SBrosTechPvtLtd"
                     target="_blank"
@@ -60,7 +80,6 @@ const FooterOne = () => {
                     <i className="fab fa-facebook-f"></i>
                   </a>
 
-                  {/* Instagram */}
                   <a
                     href="https://www.instagram.com/sbrostech/"
                     target="_blank"
@@ -70,7 +89,6 @@ const FooterOne = () => {
                     <i className="fab fa-instagram"></i>
                   </a>
 
-                  {/* YouTube */}
                   <a
                     href="https://www.youtube.com/@SBrosTechPvtLtd"
                     target="_blank"
@@ -80,7 +98,6 @@ const FooterOne = () => {
                     <i className="fab fa-youtube"></i>
                   </a>
 
-                  {/* LinkedIn */}
                   <a
                     href="https://www.linkedin.com/company/sbros-tech-private-limited/home/"
                     target="_blank"
@@ -90,7 +107,6 @@ const FooterOne = () => {
                     <i className="fab fa-linkedin-in"></i>
                   </a>
 
-                  {/* Twitter / X */}
                   <a
                     href="https://x.com/sbrostech"
                     target="_blank"
@@ -178,7 +194,8 @@ const FooterOne = () => {
                 <h4 className="sbros-footer-title">Get In Touch</h4>
 
                 <div className="sbros-contact-list">
-                  {/* INDIAN ADDRESS (click -> Google Maps) */}
+
+                  {/* INDIAN ADDRESS */}
                   <a
                     href="https://www.google.com/maps/place/SBros+Tech+Pvt+Ltd/@8.2056778,77.3217726,17z/data=!4m12!1m5!3m4!2zOMKwMTInMjAuNCJOIDc3wrAxOScxOC40IkU!8m2!3d8.2056778!4d77.3217726!3m5!1s0x3b04fbaac0db9d55:0xdef8ffd0b62a1f73!8m2!3d8.2056778!4d77.3243475!16s%2Fg%2F11sdxg3g_2?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D"
                     target="_blank"
@@ -206,7 +223,7 @@ const FooterOne = () => {
                     </div>
                   </a>
 
-                  {/* SINGAPORE ADDRESS (click -> Google Maps) */}
+                  {/* SINGAPORE ADDRESS */}
                   <a
                     href="https://www.google.com/maps/search/?api=1&query=SBros+Tech+Singapore+27+Woodlands+Industrial+Park+E1+Singapore"
                     target="_blank"
@@ -235,7 +252,6 @@ const FooterOne = () => {
                   {/* PHONE */}
                   <div className="sbros-contact-item">
                     <div className="sbros-contact-icon">
-                      {/* Only this icon is flipped (turned to the other side) */}
                       <i
                         className="fas fa-phone"
                         style={{ transform: "scaleX(-1)" }}
@@ -263,9 +279,11 @@ const FooterOne = () => {
                       </a>
                     </div>
                   </div>
+
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>

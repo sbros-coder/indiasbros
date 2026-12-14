@@ -216,8 +216,8 @@ const DigitalMarketing = () => {
             {/* Replace this image with your preferred course banner */}
             <div className="dm-image-frame">
               <img
-                src="/assets/images/happy.jpg"
-                alt="Digital marketing and modern technology"
+                src="/assets/images/happy.webp"
+                alt="SBros Tech team workplace in Nagercoil"
               />
 
               <div className="dm-image-overlay">

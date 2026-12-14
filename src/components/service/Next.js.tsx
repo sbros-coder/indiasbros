@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 
-const courseImage = "/assets/images/Training.jpg";
+const courseImage = "/assets/images/Training.webp";
 
 const benefits = [
   {
@@ -332,7 +332,7 @@ const NextJsCourse = () => {
                 <div className="sbros-nx-frame__inner">
                   <img
                     src={courseImage}
-                    alt="Full Stack Development with Next.js, React and PostgreSQL"
+                    alt="Professional IT training in Nagercoil"
                   />
                 </div>
 

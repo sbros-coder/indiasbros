@@ -768,7 +768,7 @@ const css = `
 /* ------------------------------------------------------------------ */
 /*  CONFIG – inga mattum maathina podhum                               */
 /* ------------------------------------------------------------------ */
-const HERO_IMAGE = "/assets/images/girl.jpg"; // <-- unga image path
+const HERO_IMAGE = "/assets/images/girl.webp"; // <-- unga image path
 const BROCHURE_LINK = "#"; // <-- brochure PDF link
 const ENROLL_LINK = "/contact-us";
 
@@ -923,7 +923,7 @@ const PythonCourse = () => {
                   <div className="pyc-heroImage">
                     <Image
                       src={HERO_IMAGE}
-                      alt="Python Programming Course - SBros Tech"
+                      alt="Proffesional Digital marketing service "
                       width={640}
                       height={480}
                       priority

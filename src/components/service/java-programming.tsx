@@ -252,8 +252,8 @@ Build Powerful Applications with the World&apos;s Most Popular
               >
                 <img
                   className="java-hero__card-img"
-                  src="/assets/images/modern.jpg"
-                  alt="Java Programming Course"
+                  src="/assets/images/modern.webp"
+                  alt="Professional team discussing business technology "
                   loading="lazy"
                   style={{
                     display: "block",

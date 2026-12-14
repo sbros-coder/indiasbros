@@ -13,6 +13,9 @@ import React from 'react';
 
 export const metadata = {
   title: "SBros | Digital Marketing Services | SMM | Contact Us",
+  description:
+    "Contact SBros Tech in Nagercoil for web development, software development, ERP, digital marketing, graphic design and IT solutions. Get in touch today.",
+  
   alternates: {
     canonical: "https://sbrostech.com/contact-us",
   },

@@ -240,8 +240,8 @@ const SoftwareDevelopment = () => {
                 </div>
 
                 <Image
-                  src="/assets/images/lifestyle.jpg"
-                  alt="Software development solutions by SBros Tech"
+                  src="/assets/images/lifestyle.webp"  
+                  alt="digital technology and software innovation"
                   width={720}
                   height={600}
                   priority={false}

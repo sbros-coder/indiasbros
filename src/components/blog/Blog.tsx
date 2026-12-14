@@ -14,6 +14,7 @@ type BlogPost = {
   image: string;
   tag: string;
   slug: string;
+  alt: string;
 };
 
 const blogPosts: BlogPost[] = [
@@ -26,8 +27,9 @@ const blogPosts: BlogPost[] = [
     title: "Modern Web Development Trends Every Business Should Know",
     description:
       "Explore modern frameworks, responsive design, performance optimization, and the technologies shaping business websites.",
-    image: "/assets/images/website-hosting.jpg",
-    tag: "TRENDING",
+    image: "/assets/images/website-hosting.webp",
+    alt: "Website hosting and website services",
+    tag: "",
   },
   {
     id: 2,
@@ -38,8 +40,9 @@ const blogPosts: BlogPost[] = [
     title: "How AI Is Transforming the Future of Business",
     description:
       "Discover how artificial intelligence and automation can improve productivity, customer experience, and business operations.",
-    image: "/assets/images/artificial.jpg",
-    tag: "FEATURED",
+    image: "/assets/images/artificial.webp",
+    alt: "Artificial intelligence technology and smart automation",
+    tag: "",
   },
   {
     id: 3,
@@ -50,7 +53,8 @@ const blogPosts: BlogPost[] = [
     title: "How IoT Connects Smart Devices and Businesses",
     description:
       "Learn how connected devices, sensors, and real-time data can support automation and smarter business decisions.",
-    image: "/assets/images/business.jpg",
+    image: "/assets/images/business.webp",
+    alt: "Digital marketing services for business",
     tag: "",
   },
   {
@@ -62,7 +66,8 @@ const blogPosts: BlogPost[] = [
     title: "Essential Cybersecurity Practices for Modern Businesses",
     description:
       "Understand practical ways to protect business data, secure networks, and reduce common digital security risks.",
-    image: "/assets/images/abstract.jpg",
+    image: "/assets/images/abstract.webp",
+    alt: "Cybersecurity technology and digital data protection",
     tag: "",
   },
   {
@@ -74,7 +79,8 @@ const blogPosts: BlogPost[] = [
     title: "Choosing the Right Software for Your Business",
     description:
       "A practical guide to selecting scalable software solutions that support your team's workflow and long-term goals.",
-    image: "/assets/images/side.jpg",
+    image: "/assets/images/side.webp",
+    alt: "Website Development in Nagercoil",
     tag: "",
   },
   {
@@ -86,7 +92,8 @@ const blogPosts: BlogPost[] = [
     title: "Digital Marketing Strategies That Drive Business Growth",
     description:
       "Learn how SEO, content marketing, social media, and paid campaigns can strengthen your online presence.",
-    image: "/assets/images/futures.jpg",
+    image: "/assets/images/futures.webp",
+    alt: "Innovative software solutions",
     tag: "",
   },
   {
@@ -98,7 +105,8 @@ const blogPosts: BlogPost[] = [
     title: "Smart Networking and CCTV Solutions for Better Security",
     description:
       "Discover how reliable networks, CCTV cameras, and secure monitoring help protect business environments.",
-    image: "/assets/images/portrait.jpg",
+    image: "/assets/images/portrait.webp",
+    alt: "IT security professional monitoring network",
     tag: "",
   },
   {
@@ -110,7 +118,8 @@ const blogPosts: BlogPost[] = [
     title: "The Power of Graphic Design in Building a Strong Brand",
     description:
       "Explore how visual identity, typography, colours, and creative content help businesses build brand recognition.",
-    image: "/assets/images/editing.jpg",
+    image: "/assets/images/editing.webp",
+    alt: "Professional video editing and design services",
     tag: "",
   },
   {
@@ -122,7 +131,8 @@ const blogPosts: BlogPost[] = [
     title: "Understanding Trading Basics and Market Trends",
     description:
       "Learn about market movements, trading plans, research, and risk management. Trading involves financial risk.",
-    image: "/assets/images/trading1.jpg",
+    image: "/assets/images/trading1.webp",
+    alt: "Trading market trends and financial technology",
     tag: "",
   },
 ];
@@ -243,7 +253,7 @@ const Blog = () => {
                   <div className="sbros-blog-image">
                     <img
                       src={post.image}
-                      alt={post.title}
+                      alt={post.alt}
                       loading="lazy"
                     />
 

@@ -189,8 +189,8 @@ const WebsiteDevelopment = () => {
                 </div>
 
                 <Image
-                  src="/assets/images/Showcase.jpg"
-                  alt="Website development and responsive web design by SBros Tech"
+                  src="/assets/images/Showcase.webp"
+                  alt="SBros Tech business technology solutions "
                   width={720}
                   height={600}
                   sizes="(max-width: 991px) 100vw, 50vw"

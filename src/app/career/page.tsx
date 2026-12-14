@@ -6,9 +6,9 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "IT Solutions Company in Nagercoil | Contact SBros Tech",
+  title: "SBros | Digital Marketing Services | SEO | SMM| Job Opening",
   description:
-    "Contact SBros Tech in Nagercoil for web development, software development, ERP, digital marketing, graphic design and IT solutions. Get in touch today.",
+    "Explore IT job opportunities at SBros Tech in Nagercoil. Join our team in software development, web development, digital marketing and graphic design .",
     alternates: {
     canonical: "https://sbrostech.com/career",
   },

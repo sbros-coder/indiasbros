@@ -19,6 +19,7 @@ type BlogTopic = {
   date: string;
   readTime: string;
   image: string;
+  alt: string;
   intro: string;
   sections: BlogSection[];
   conclusion: string;
@@ -39,7 +40,8 @@ const blogTopics: BlogTopic[] = [
     category: "WEB DEVELOPMENT",
     date: "October 18, 2026",
     readTime: "6 min read",
-    image: "/assets/images/website-hosting.jpg",
+    image: "/assets/images/website-hosting.webp",
+    alt: "Website hosting and website services",
     intro:
       "Modern website development combines responsive design, speed, accessibility and secure technology. A professional website helps businesses present their services, connect with customers and create a strong digital presence.",
     sections: [
@@ -84,7 +86,8 @@ const blogTopics: BlogTopic[] = [
     category: "ARTIFICIAL INTELLIGENCE",
     date: "October 15, 2026",
     readTime: "8 min read",
-    image: "/assets/images/artificial.jpg",
+    image: "/assets/images/artificial.webp",
+    alt: "Artificial intelligence technology and smart automation",
     intro:
       "Artificial intelligence is helping businesses analyze information, automate repetitive tasks and improve customer experiences. The best results come from using AI to solve clearly defined problems while keeping people involved in important decisions.",
     sections: [
@@ -129,7 +132,8 @@ const blogTopics: BlogTopic[] = [
     category: "IOT PROGRAM",
     date: "October 5, 2026",
     readTime: "4 min read",
-    image: "/assets/images/business.jpg",
+    image: "/assets/images/business.webp",
+    alt: "Digital marketing services for business ",
     intro:
       "The Internet of Things connects sensors, devices and software so they can collect and exchange information. IoT solutions can help businesses monitor equipment, automate tasks and understand conditions in real time.",
     sections: [
@@ -174,7 +178,8 @@ const blogTopics: BlogTopic[] = [
     category: "CYBERSECURITY",
     date: "October 10, 2026",
     readTime: "7 min read",
-    image: "/assets/images/abstract.jpg",
+    image: "/assets/images/abstract.webp",
+    alt: "Cybersecurity technology and digital data protection",
     intro:
       "Businesses rely on digital systems to manage customer information, communication and everyday operations. Strong cybersecurity practices help reduce the risk of unauthorized access, data loss and service disruption.",
     sections: [
@@ -219,7 +224,8 @@ const blogTopics: BlogTopic[] = [
     category: "SOFTWARE DEVELOPMENT",
     date: "October 8, 2026",
     readTime: "6 min read",
-    image: "/assets/images/side.jpg",
+    image: "/assets/images/side.webp",
+    alt: "Website Development in Nagercoil",
     intro:
       "The right software can reduce manual work, organize business information and help teams make better decisions. Selecting a solution starts with understanding existing workflows, user needs and long-term goals.",
     sections: [
@@ -264,7 +270,8 @@ const blogTopics: BlogTopic[] = [
     category: "DIGITAL MARKETING",
     date: "October 12, 2026",
     readTime: "5 min read",
-    image: "/assets/images/futures.jpg",
+    image: "/assets/images/futures.webp",
+    alt: "Innovative software solutions   ",
     intro:
       "Digital marketing helps businesses reach potential customers through search engines, social media, useful content and online advertising. A focused strategy connects the right audience with the right message and measures meaningful results.",
     sections: [
@@ -309,7 +316,8 @@ const blogTopics: BlogTopic[] = [
     category: "NETWORKING & CCTV SECURITY",
     date: "October 12, 2026",
     readTime: "5 min read",
-    image: "/assets/images/portrait.jpg",
+    image: "/assets/images/portrait.webp",
+    alt: "IT security professional monitoring network ",
     intro:
       "Reliable networking and CCTV systems help organizations connect devices, monitor important areas and manage security. Careful planning ensures that network capacity, camera placement and secure access work together.",
     sections: [
@@ -354,7 +362,8 @@ const blogTopics: BlogTopic[] = [
     category: "GRAPHIC DESIGN",
     date: "October 12, 2026",
     readTime: "5 min read",
-    image: "/assets/images/editing.jpg",
+    image: "/assets/images/editing.webp",
+    alt: "Professional video editing and design services",
     intro:
       "Graphic design helps a business communicate its identity through logos, colours, typography, images and layouts. Consistent visual communication makes a brand easier to recognize across websites, social media and printed materials.",
     sections: [
@@ -399,7 +408,8 @@ const blogTopics: BlogTopic[] = [
     category: "TRADING",
     date: "October 12, 2026",
     readTime: "5 min read",
-    image: "/assets/images/trading1.jpg",
+    image: "/assets/images/trading1.webp",
+    alt: "Trading market trends and financial technology",
     intro:
       "Trading involves buying and selling financial instruments in markets. Learning the basics requires understanding market prices, order types, research, risk and the fact that losses are possible. No strategy can guarantee a profit.",
     sections: [
@@ -548,7 +558,10 @@ function BlogDetailsContent() {
 
           <div className="sbros-blog-feature">
             <div className="sbros-blog-topic-image">
-              <img src={activeTopic.image} alt={activeTopic.title} />
+              <img
+                src={activeTopic.image}
+                alt={activeTopic.alt}
+              />
             </div>
 
             <div className="sbros-blog-feature-content">

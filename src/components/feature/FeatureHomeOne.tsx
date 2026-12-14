@@ -21,9 +21,7 @@ const FeatureHomeOne = () => {
           </h2>
 
           <p className="sbros-feature-description">
-            We provide reliable, innovative and scalable IT solutions
-            that help businesses simplify operations and achieve
-            sustainable digital growth.
+           Choosing the right technology partner can make a difference in your business growth. SBros Tech brings together development, design, marketing and IT services to help businesses manage their technology requirements effectively.
           </p>
         </div>
 
@@ -58,9 +56,8 @@ const FeatureHomeOne = () => {
                 </h4>
 
                 <p>
-                  Smart and scalable technology solutions designed
-                  to simplify your business, improve productivity
-                  and strengthen your digital presence.
+                 Get access to software development, website development, digital marketing, graphic design and networking services through one technology partner.
+
                 </p>
 
               </div>
@@ -94,13 +91,11 @@ const FeatureHomeOne = () => {
               <div className="sbros-feature-content">
 
                 <h4>
-                  Digital Transformation
+                  Solutions Based on Your Requirements
                 </h4>
 
                 <p>
-                  Modern web, software and digital solutions that
-                  help businesses connect with customers, optimize
-                  processes and grow with confidence.
+                 We understand your business needs and focus on providing relevant solutions that match your objectives.
                 </p>
 
               </div>
@@ -134,13 +129,13 @@ const FeatureHomeOne = () => {
               <div className="sbros-feature-content">
 
                 <h4>
-                  Reliable Technology Support
+                   Complete Digital Support
+
                 </h4>
 
                 <p>
-                  Dependable technology and security services
-                  focused on protecting your business and keeping
-                  your digital operations running smoothly.
+                  From establishing your online presence to supporting your IT infrastructure, we help businesses manage their digital requirements.
+
                 </p>
 
               </div>

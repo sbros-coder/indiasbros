@@ -9,7 +9,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Digital Marketing|Google Ads|SEO|SM|Email Marketing",
+  title: "SBros | Digital Marketing | SEO | SEM | SMO | SMM",
 
   description:
     "Grow your business with SBros Tech’s digital marketing services, including SEO, Google Ads, social media and email marketing in Nagercoil.",

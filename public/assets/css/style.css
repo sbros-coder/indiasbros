@@ -10073,7 +10073,7 @@ p.checkout-coupon input[type=text]:focus {
   left: 0;
   height: 100%;
   width: 100%;
-  background: url(../img/service/Details-1-1.png);
+  /* background: url(../img/service/Details-1-1.png); */
   position: absolute;
   z-index: 1;
 }

@@ -8,7 +8,7 @@ import Wrapper from '@/layouts/Wrapper';
 import React from 'react';
 
 export const metadata = {
-  title: "Blog | SBros Tech Pvt Ltd",
+  title: "SBros Tech Blog | IT, SEO, Web Development & Digital Marketing",
   description: "SBros is a leading software development company offering web development, mobile app development, custom software solutions, and digital transformation services to help businesses grow.",
    alternates: {
     canonical: "https://sbrostech.com/blog",

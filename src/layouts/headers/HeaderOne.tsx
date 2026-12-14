@@ -44,8 +44,8 @@ const HeaderOne = () => {
                 >
 
                   <img
-                    src="/assets/images/SBROS-logo.png"
-                    alt="SBros Tech"
+                    src="/assets/images/SBROS-logo.webp"
+                    alt="SBros Tech company logo"
                     className="sbros-logo"
                   />
 

@@ -6,7 +6,7 @@ import Wrapper from "@/layouts/Wrapper";
 import React from "react";
 
 export const metadata = {
-  title: "Java Programming Course in Nagercoil | SBros Tech",
+  title: "Full Stack Java Development Course in Nagercoil | SBros Tech",
   description:
     "Join SBros Tech's Java programming course in Nagercoil to learn Java fundamentals, develop practical coding skills, prepare for a career in software development.",
     alternates: {

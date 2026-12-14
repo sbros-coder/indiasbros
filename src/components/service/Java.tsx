@@ -180,8 +180,8 @@ const JavaCourse = () => {
             <div className="sbros-java-hero__visual">
               <div className="sbros-java-hero__image">
                 <img
-                  src="/assets/images/sales.jpg"
-                  alt="Java Full Stack Development training"
+                  src="/assets/images/sales.webp"
+                  alt="Business sales team collaboration and software "
                 />
               </div>
 

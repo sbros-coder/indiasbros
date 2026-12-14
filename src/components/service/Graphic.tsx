@@ -280,8 +280,8 @@ export default function Graphic() {
                 </div>
 
                 <Image
-                  src="/assets/images/strategy.jpg"
-                  alt="Graphic design, branding and creative visual identity"
+                  src="/assets/images/strategy.webp"
+                  alt="Website design and development for businesses"
                   width={900}
                   height={700}
                   priority

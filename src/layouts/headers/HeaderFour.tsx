@@ -36,8 +36,8 @@ const HeaderFour = () => {
                   className="sbros-navbar-four-logo-link"
                 >
                   <img
-                    src="/assets/images/SBROS-logo.png"
-                    alt="SBros Tech"
+                    src="/assets/images/SBROS-logo.webp"
+                    alt="SBros Tech company logo"
                     className="sbros-navbar-four-logo-img"
                   />
                 </Link>

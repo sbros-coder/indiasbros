@@ -7,7 +7,7 @@ import HeaderFour from "@/layouts/headers/HeaderFour";
 import Wrapper from "@/layouts/Wrapper";
 
 export const metadata = {
-  title: "Network|Security Systems|CCTV Installation & Maintenance",
+  title: "SBros | Security System | CCTV | Bio-Metric | Automatic Gate",
   description:
     "Explore professional IT networking, security systems, CCTV installation, maintenance and technical support services with SBros Tech in Nagercoil.",
   alternates: {

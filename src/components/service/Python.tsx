@@ -319,8 +319,8 @@ const PythonCourse = () => {
                   and change the src below. Recommended size: 800 x 600 px
                 */}
                 <Image
-                  src="/assets/images/us.jpg"
-                  alt="Full Stack Development in Python"
+                  src="/assets/images/us.webp"
+                  alt="IT solutions in Nagercoil"
                   fill
                   priority
                   sizes="(max-width: 991px) 100vw, 40vw"

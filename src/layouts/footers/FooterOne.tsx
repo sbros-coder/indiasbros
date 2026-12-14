@@ -142,7 +142,9 @@ const FooterOne = () => {
                   <li><Link href="/">Home</Link></li>
                   <li><Link href="/about-us">About Us</Link></li>
                   <li><Link href="/services">Services</Link></li>
+                  <li><Link href="/training-services">Training Services</Link></li>
                   <li><Link href="/career">Career</Link></li>
+                  <li><Link href="/blog">Blog</Link></li>
                   <li><Link href="/contact-us">Contact Us</Link></li>
                 </ul>
               </div>
@@ -155,13 +157,18 @@ const FooterOne = () => {
 
                 <ul>
                   <li>
-                    <Link href="/website-development">
-                      Web Development
+                    <Link href="/training-services">
+                      ERP Solutions
                     </Link>
                   </li>
                   <li>
                     <Link href="/software-development">
                       Software Development
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/website-development">
+                      Website Development
                     </Link>
                   </li>
                   <li>
@@ -172,11 +179,6 @@ const FooterOne = () => {
                   <li>
                     <Link href="/graphic-design">
                       Graphic Design
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/training-services">
-                      Training Services
                     </Link>
                   </li>
                   <li>

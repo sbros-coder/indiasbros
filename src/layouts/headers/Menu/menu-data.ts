@@ -24,30 +24,36 @@ const menu_data = [
     sub_menus: [
       {
         id: 31,
+        title: "ERP Solutions",
+        link: "/software-development",
+      },
+
+      {
+        id: 32,
         title: "Software Development",
         link: "/software-development",
       },
      
       {
-        id: 32,
+        id: 33,
         title: "Website Development",
         link: "/website-development",
       },
 
       {
-        id: 33,
+        id: 34,
         title: "Digital Marketing",
         link: "/digital-marketing",
       },
 
       {
-        id: 34,
+        id: 35,
         title: "Graphic Design",
         link: "/graphic-design",
       },
 
       {
-        id: 35,
+        id: 36,
         title: "Network & Security System",
         link: "/network-security",
       },

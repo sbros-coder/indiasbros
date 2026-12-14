@@ -614,7 +614,7 @@ const AboutHomeOne = ({ style_2 }: any) => {
                     and delivering practical results.
                   </p>
 
-                  <Link href="/project" className="sbros-project-btn">
+                  <Link href="#projects" className="sbros-project-btn">
                     Explore Our Projects
                     <i className="fa-solid fa-arrow-right"></i>
                   </Link>

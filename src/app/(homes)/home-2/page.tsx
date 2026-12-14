@@ -17,7 +17,7 @@ import TeamHomeTwo from '@/components/team/TeamHomeTwo';
 import FaqHomeTwo from '@/components/faq/FaqHomeTwo';
 import CtaHomeTwo from '@/components/cta/CtaHomeTwo';
 import BlogHomeTwo from '@/components/blog/BlogHomeTwo';
-import BrandHomeTwo from '@/components/brand/BrandHomeTwo';
+//import BrandHomeTwo from '@/components/brand/BrandHomeTwo';
 import FooterOne from '@/layouts/footers/FooterOne';
 
 
@@ -40,7 +40,7 @@ const index = () => {
         <FaqHomeTwo />
         <CtaHomeTwo />
         <BlogHomeTwo />
-        <BrandHomeTwo />
+        
       </main>
       {/* <FooterOne style_2={true} /> */}
     </Wrapper>

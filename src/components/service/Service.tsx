@@ -8,7 +8,7 @@ type ServiceItem = {
   id: number;
   number: string;
   title: string;
-  listHeading: string;
+  // listHeading: string;
   items: string[];
   buttonText: string;
   image: string;
@@ -23,7 +23,7 @@ const servicesData: ServiceItem[] = [
     id: 1,
     number: "01",
     title: "ERP Software Solutions",
-    listHeading: "Our ERP Solutions Include:",
+    // listHeading: "Our ERP Solutions Include:",
     items: [
       "Business Process Management",
       "Inventory and Stock Management",
@@ -45,7 +45,7 @@ const servicesData: ServiceItem[] = [
     id: 2,
     number: "02",
     title: "Software Development",
-    listHeading: "Our Software Development Services Include:",
+    // listHeading: "Our Software Development Services Include:",
     items: [
       "Custom Software Development",
       "HRM and Payroll Solutions",
@@ -66,9 +66,9 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 3,
-    number: "04",
+    number: "03",
     title: "Digital Marketing",
-    listHeading: "Our Digital Marketing Services Include:",
+    // listHeading: "Our Digital Marketing Services Include:",
     items: [
       "Search Engine Optimization (SEO)",
       "Local SEO",
@@ -90,9 +90,9 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 4,
-    number: "03",
+    number: "04",
     title: "Website Development",
-    listHeading: "Our Website Development Services Include:",
+    // listHeading: "Our Website Development Services Include:",
     items: [
       "Business Website Development",
       "Corporate Website Design",
@@ -114,9 +114,9 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 5,
-    number: "06",
+    number: "05",
     title: "Network & Security System",
-    listHeading: "Our Network and Security Services Include:",
+    // listHeading: "Our Network and Security Services Include:",
     items: [
       "Network Installation and Setup",
       "CCTV Camera Installation",
@@ -133,9 +133,9 @@ const servicesData: ServiceItem[] = [
   },
   {
     id: 6,
-    number: "05",
+    number: "06",
     title: "Graphic Design",
-    listHeading: "Our Graphic Design Services Include:",
+    // listHeading: "Our Graphic Design Services Include:",
     items: [
       "Logo Design",
       "Brand Identity Design",
@@ -412,9 +412,9 @@ const Service = () => {
                       </div>
 
                       <div className="sbros-overlay-details">
-                        <strong className="sbros-overlay-list-heading">
+                        {/* <strong className="sbros-overlay-list-heading">
                           {service.listHeading}
-                        </strong>
+                        </strong> */}
 
                         <ul className="sbros-overlay-list">
                           {service.items.map((item, index) => (
@@ -595,7 +595,7 @@ const Service = () => {
               </p>
 
               <Link
-                href="/contact"
+                href="/contact-us"
                 className="sbros-location-button"
               >
                 Contact Our Team
@@ -736,7 +736,7 @@ const Service = () => {
               into practical solutions.
             </p>
 
-            <Link href="/contact" className="sbros-final-cta-button">
+            <Link href="/contact-us" className="sbros-final-cta-button">
               Get in Touch
               <i className="fas fa-arrow-right"></i>
             </Link>

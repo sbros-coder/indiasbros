@@ -44,7 +44,7 @@ const ProjectHomeOne = () => {
 
   return (
     <>
-      <div className="it-project__area fix">
+      <div id="projects" className="it-project__area fix">
         <div className="container-fluid">
 
           <div className="row">

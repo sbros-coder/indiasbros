@@ -83,6 +83,7 @@ const NavMenu = () => {
 
               {menu.has_dropdown &&
                 menu.sub_menus &&
+                
                 menu.sub_menus.length > 0 && (
 
                   <ul className="sbros-submenu">

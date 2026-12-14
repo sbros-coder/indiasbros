@@ -244,20 +244,20 @@ const ContactForm = () => {
                             <option value="" disabled>
                               Select a service
                             </option>
-                            <option value="Website Development">
-                              Website Development
+                            <option value="ERP Solutions">
+                              ERP Solutions
                             </option>
                             <option value="Software Development">
                               Software Development
+                            </option>
+                            <option value="Website Development">
+                              Website Development
                             </option>
                             <option value="Digital Marketing">
                               Digital Marketing
                             </option>
                             <option value="Graphic Design">
                               Graphic Design
-                            </option>
-                            <option value="Training Program">
-                              Training Program
                             </option>
                             <option value="Network & Security">
                               Network & Security System

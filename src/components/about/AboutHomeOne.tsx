@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from "react";
@@ -56,7 +57,7 @@ const faqGroups = [
           "Yes. We provide ERP software solutions to help businesses manage their operations, organise business processes and improve overall efficiency.",
       },
       {
-     question: "Can SBros Tech help improve my business&apos;s online presence?",
+        question: "Can SBros Tech help improve my business&apos;s online presence?",
         answer:
           "Yes. Our digital marketing services, including SEO, Social Media Marketing (SMM) and Search Engine Marketing (SEM), help businesses improve online visibility and reach their target audience.",
       },
@@ -203,11 +204,9 @@ const AboutHomeOne = ({ style_2 }: any) => {
 
         <section className="sbros-company-intro">
           <div className="container">
-
             <div className="row align-items-center">
 
               <div className="col-lg-7">
-
                 <div className="sbros-intro-content">
 
                   <div className="sbros-section-label left">
@@ -252,11 +251,9 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   </Link>
 
                 </div>
-
               </div>
 
               <div className="col-lg-5">
-
                 <div className="sbros-intro-visual">
 
                   <div className="sbros-intro-image">
@@ -277,26 +274,20 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   <div className="sbros-intro-decoration"></div>
 
                 </div>
-
               </div>
 
             </div>
-
           </div>
         </section>
 
-
         {/* =========================================
             02 - EXISTING GUIDING PRINCIPLES
-            EXISTING CONTENT PRESERVED
         ========================================= */}
 
         <section className="sbros-about-area">
-
           <div className="container">
 
             <div className="row justify-content-center">
-
               <div className="col-xl-9 col-lg-10">
 
                 <div className="sbros-about-heading text-center">
@@ -320,23 +311,18 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   </p>
 
                 </div>
-
               </div>
-
             </div>
 
             <div className="row align-items-center">
 
-              {/* LEFT IMAGE */}
-
               <div className="col-xl-6 col-lg-6">
-
                 <div className="sbros-about-image-wrapper">
 
                   <div className="sbros-about-image">
                     <img
                       src="/assets/images/family.webp"
-                      alt="Professional team collaboration  support"
+                      alt="Professional team collaboration support"
                     />
                   </div>
 
@@ -348,109 +334,76 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   </div>
 
                 </div>
-
               </div>
 
-              {/* RIGHT CONTENT */}
-
               <div className="col-xl-6 col-lg-6">
-
                 <div className="sbros-about-content">
 
-                  {/* VISION */}
-
                   <div className="sbros-about-info">
-
                     <div className="sbros-about-info-icon">
                       <i className="fa-regular fa-eye"></i>
                     </div>
 
                     <div className="sbros-about-info-content">
-
                       <span>OUR VISION</span>
 
-                      <h4>
-                        Empowering People &amp; Businesses
-                      </h4>
+                      <h4>Empowering People &amp; Businesses</h4>
 
                       <p>
                         To make people and businesses realize
                         and expand their potential.
                       </p>
-
                     </div>
-
                   </div>
 
-                  {/* MISSION */}
-
                   <div className="sbros-about-info">
-
                     <div className="sbros-about-info-icon">
                       <i className="fa-regular fa-bullseye"></i>
                     </div>
 
                     <div className="sbros-about-info-content">
-
                       <span>OUR MISSION</span>
 
-                      <h4>
-                        Developing Talent Through Technology
-                      </h4>
+                      <h4>Developing Talent Through Technology</h4>
 
                       <p>
-                      Educate and develop people&apos;s talents to
+                        Educate and develop people&apos;s talents to
                         empower them to achieve beyond their
                         imagination.
                       </p>
-
                     </div>
-
                   </div>
 
-                  {/* VALUES */}
-
                   <div className="sbros-about-info">
-
                     <div className="sbros-about-info-icon">
                       <i className="fa-regular fa-handshake"></i>
                     </div>
 
                     <div className="sbros-about-info-content">
-
                       <span>OUR VALUES</span>
 
                       <h4>What We Stand For</h4>
 
                       <p>Respect individuals .</p>
-
                     </div>
-
                   </div>
 
                 </div>
-
               </div>
 
             </div>
-
           </div>
-
         </section>
-
 
         {/* =========================================
             03 - OUR APPROACH
-            DIFFERENT DESIGN - TIMELINE MODEL
         ========================================= */}
 
         <section className="sbros-approach-section">
           <div className="container">
-
             <div className="row align-items-center">
 
               <div className="col-lg-5">
-
                 <div className="sbros-approach-heading">
 
                   <div className="sbros-section-label left">
@@ -474,16 +427,14 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   <div className="sbros-approach-image">
                     <img
                       src="/assets/images/image5.webp"
-                      alt=" team collaboration and project  in Nagercoil"
+                      alt="Team collaboration and project in Nagercoil"
                     />
                   </div>
 
                 </div>
-
               </div>
 
               <div className="col-lg-7">
-
                 <div className="sbros-approach-timeline">
 
                   {approaches.map((item) => (
@@ -503,18 +454,14 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   ))}
 
                 </div>
-
               </div>
 
             </div>
-
           </div>
         </section>
 
-
         {/* =========================================
             04 - OUR EXPERTISE
-            DIFFERENT DESIGN - SERVICE CARD MODEL
         ========================================= */}
 
         <section className="sbros-expertise-section">
@@ -549,7 +496,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   <div className="sbros-service-card">
 
                     <div className="sbros-service-card-top">
-
                       <span className="sbros-service-number">
                         {item.number}
                       </span>
@@ -557,7 +503,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
                       <div className="sbros-service-icon">
                         <i className={item.icon}></i>
                       </div>
-
                     </div>
 
                     <h3>{item.title}</h3>
@@ -575,23 +520,18 @@ const AboutHomeOne = ({ style_2 }: any) => {
               ))}
 
             </div>
-
           </div>
         </section>
 
-
         {/* =========================================
             05 - OUR PROJECTS
-            DIFFERENT DESIGN - PROJECT INTRO MODEL
         ========================================= */}
 
         <section className="sbros-project-intro-section">
           <div className="container">
-
             <div className="row align-items-center">
 
               <div className="col-lg-7">
-
                 <div className="sbros-project-intro-content">
 
                   <div className="sbros-section-label left">
@@ -620,11 +560,9 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   </Link>
 
                 </div>
-
               </div>
 
               <div className="col-lg-5">
-
                 <div className="sbros-project-visual">
 
                   <div className="sbros-project-visual-icon">
@@ -645,18 +583,14 @@ const AboutHomeOne = ({ style_2 }: any) => {
                   </div>
 
                 </div>
-
               </div>
 
             </div>
-
           </div>
         </section>
 
-
         {/* =========================================
             06 - OUR ACHIEVEMENTS
-            DIFFERENT DESIGN - FOUR VALUE CARDS
         ========================================= */}
 
         <section className="sbros-achievements-section">
@@ -710,14 +644,12 @@ const AboutHomeOne = ({ style_2 }: any) => {
               ))}
 
             </div>
-
           </div>
         </section>
 
-
         {/* =========================================
             07 - FREQUENTLY ASKED QUESTIONS
-            DIFFERENT DESIGN - ACCORDION MODEL
+            VERTICAL CATEGORY BOX MODEL
         ========================================= */}
 
         <section className="sbros-faq-section">
@@ -752,35 +684,83 @@ const AboutHomeOne = ({ style_2 }: any) => {
             <div className="row justify-content-center">
               <div className="col-lg-10">
 
-                {faqGroups.map((group, groupIndex) => (
-                  <div className="sbros-faq-group" key={group.category}>
+                <div className="sbros-faq-category-list">
 
-                    <h3 className="sbros-faq-category">
-                      <span>0{groupIndex + 1}</span>
-                      {group.category}
-                    </h3>
+                  {faqGroups.map((group, groupIndex) => (
 
-                    {group.questions.map((item, index) => (
-                      <details
-                        className="sbros-faq-item"
-                        key={item.question}
-                        open={groupIndex === 0 && index === 0}
-                      >
+                    <details
+                      className="sbros-faq-category-box"
+                      key={group.category}
+                      name="sbros-faq-categories"
+                    >
 
-                        <summary>
-                          <span>{item.question}</span>
-                          <i className="fa-solid fa-plus"></i>
-                        </summary>
+                      {/* CATEGORY HEADER */}
 
-                        <div className="sbros-faq-answer">
-                          <p>{item.answer}</p>
+                      <summary className="sbros-faq-category-header">
+
+                        <div className="sbros-faq-category-left">
+
+                          <span className="sbros-faq-category-number">
+                            0{groupIndex + 1}
+                          </span>
+
+                          <div className="sbros-faq-category-title">
+                            <h3>{group.category}</h3>
+
+                            <span>
+                              {group.questions.length} Questions
+                            </span>
+                          </div>
+
                         </div>
 
-                      </details>
-                    ))}
+                        <div className="sbros-faq-category-toggle">
+                          <i className="fa-solid fa-plus"></i>
+                        </div>
 
-                  </div>
-                ))}
+                      </summary>
+
+                      {/* QUESTIONS INSIDE CATEGORY */}
+
+                      <div className="sbros-faq-category-content">
+
+                        {group.questions.map((item, index) => (
+
+                          <details
+                            className="sbros-faq-item"
+                            key={item.question}
+                            name={`sbros-faq-${groupIndex}`}
+                          >
+
+                            <summary>
+
+                              <span className="sbros-faq-question-number">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+
+                              <span className="sbros-faq-question-text">
+                                {item.question}
+                              </span>
+
+                              <i className="fa-solid fa-plus"></i>
+
+                            </summary>
+
+                            <div className="sbros-faq-answer">
+                              <p>{item.answer}</p>
+                            </div>
+
+                          </details>
+
+                        ))}
+
+                      </div>
+
+                    </details>
+
+                  ))}
+
+                </div>
 
               </div>
             </div>
@@ -790,10 +770,8 @@ const AboutHomeOne = ({ style_2 }: any) => {
 
       </main>
 
-
       {/* =========================================
           COMPLETE ABOUT PAGE STYLES
-          SAME FILE - NO SEPARATE SCSS
       ========================================= */}
 
       <style jsx global>{`
@@ -854,7 +832,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           font-size: 15px;
           line-height: 1.9;
         }
-
 
         /* 01 - COMPANY INTRO */
 
@@ -968,7 +945,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           font-size: 11px;
           margin-top: 4px;
         }
-
 
         /* 02 - EXISTING PRINCIPLES */
 
@@ -1123,7 +1099,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           margin: 0;
         }
 
-
         /* 03 - APPROACH TIMELINE */
 
         .sbros-approach-section {
@@ -1219,7 +1194,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           margin: 0;
         }
 
-
         /* 04 - EXPERTISE CARDS */
 
         .sbros-expertise-section {
@@ -1311,7 +1285,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           width: 80px;
         }
 
-
         /* 05 - PROJECT INTRO */
 
         .sbros-project-intro-section {
@@ -1381,7 +1354,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           border-radius: 50%;
         }
 
-
         /* 06 - ACHIEVEMENTS */
 
         .sbros-achievements-section {
@@ -1439,79 +1411,210 @@ const AboutHomeOne = ({ style_2 }: any) => {
           margin: 0;
         }
 
-
-        /* 07 - FAQ */
+        /* =========================================
+           07 - FAQ VERTICAL CATEGORY BOX MODEL
+        ========================================= */
 
         .sbros-faq-section {
           padding: 100px 0;
           background: white;
         }
 
-        .sbros-faq-group {
-          margin-bottom: 35px;
-        }
-
-        .sbros-faq-category {
+        .sbros-faq-category-list {
           display: flex;
-          align-items: center;
-          gap: 15px;
-          color: var(--sbros-navy);
-          font-size: 16px;
-          font-weight: 800;
-          letter-spacing: 1px;
-          margin-bottom: 18px;
+          flex-direction: column;
+          gap: 18px;
         }
 
-        .sbros-faq-category span {
-          color: var(--sbros-blue);
-          font-size: 24px;
-        }
+        /* CATEGORY MAIN BOX */
 
-        .sbros-faq-item {
-          margin-bottom: 12px;
-          border: 1px solid #e7edf4;
-          border-radius: 8px;
+        .sbros-faq-category-box {
+          width: 100%;
+          background: #ffffff;
+          border: 1px solid #e3edf5;
+          border-radius: 12px;
           overflow: hidden;
-          background: white;
-          transition: .3s;
+          transition: all .3s ease;
         }
 
-        .sbros-faq-item[open] {
+        .sbros-faq-category-box:hover {
           border-color: var(--sbros-blue);
+          box-shadow: 0 8px 25px rgba(23, 29, 112, .07);
         }
 
-        .sbros-faq-item summary {
-          padding: 21px 25px;
+        .sbros-faq-category-box[open] {
+          border-color: var(--sbros-blue);
+          box-shadow: 0 10px 30px rgba(23, 29, 112, .08);
+        }
+
+        /* CATEGORY HEADER */
+
+        .sbros-faq-category-header {
           display: flex;
           align-items: center;
           justify-content: space-between;
           gap: 20px;
+          padding: 25px 30px;
           cursor: pointer;
-          color: var(--sbros-navy);
-          font-size: 15px;
-          font-weight: 700;
           list-style: none;
+          background: #ffffff;
+          transition: .3s;
+        }
+
+        .sbros-faq-category-header::-webkit-details-marker {
+          display: none;
+        }
+
+        .sbros-faq-category-box[open] > .sbros-faq-category-header {
+          background: var(--sbros-light);
+          border-bottom: 1px solid #e3edf5;
+        }
+
+        .sbros-faq-category-left {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+        }
+
+        /* CATEGORY NUMBER */
+
+        .sbros-faq-category-number {
+          min-width: 55px;
+          height: 55px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: var(--sbros-navy);
+          color: var(--sbros-blue);
+          border-radius: 9px;
+          font-size: 20px;
+          font-weight: 800;
+          transition: .3s;
+        }
+
+        .sbros-faq-category-box[open] .sbros-faq-category-number {
+          background: var(--sbros-blue);
+          color: #ffffff;
+        }
+
+        /* CATEGORY TITLE */
+
+        .sbros-faq-category-title h3 {
+          color: var(--sbros-navy);
+          font-size: 17px;
+          font-weight: 800;
+          margin: 0 0 6px;
+          letter-spacing: .5px;
+        }
+
+        .sbros-faq-category-title span {
+          color: var(--sbros-text);
+          font-size: 12px;
+        }
+
+        /* CATEGORY TOGGLE */
+
+        .sbros-faq-category-toggle {
+          min-width: 42px;
+          height: 42px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #eaf7ff;
+          color: var(--sbros-blue);
+          border-radius: 50%;
+          font-size: 16px;
+          transition: .3s;
+        }
+
+        .sbros-faq-category-box[open] .sbros-faq-category-toggle {
+          background: var(--sbros-blue);
+          color: #ffffff;
+        }
+
+        .sbros-faq-category-toggle i {
+          transition: transform .3s;
+        }
+
+        .sbros-faq-category-box[open] .sbros-faq-category-toggle i {
+          transform: rotate(45deg);
+        }
+
+        /* INNER QUESTIONS */
+
+        .sbros-faq-category-content {
+          padding: 15px 25px 20px;
+          background: #ffffff;
+        }
+
+        /* INDIVIDUAL QUESTION BOX */
+
+        .sbros-faq-item {
+          margin-bottom: 10px;
+          border: 1px solid #e9eef5;
+          border-radius: 8px;
+          overflow: hidden;
+          background: #ffffff;
+          transition: .3s;
+        }
+
+        .sbros-faq-item:last-child {
+          margin-bottom: 0;
+        }
+
+        .sbros-faq-item:hover {
+          border-color: var(--sbros-blue);
+        }
+
+        .sbros-faq-item[open] {
+          border-color: #c5eafa;
+          background: var(--sbros-light);
+        }
+
+        /* QUESTION HEADER */
+
+        .sbros-faq-item summary {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          padding: 18px 20px;
+          cursor: pointer;
+          list-style: none;
+          color: var(--sbros-navy);
+          font-size: 14px;
+          font-weight: 700;
         }
 
         .sbros-faq-item summary::-webkit-details-marker {
           display: none;
         }
 
-        .sbros-faq-item summary i {
+        .sbros-faq-question-number {
+          min-width: 30px;
           color: var(--sbros-blue);
-          transition: .3s;
+          font-size: 13px;
+          font-weight: 800;
         }
 
-        .sbros-faq-item[open] summary {
-          background: var(--sbros-light);
+        .sbros-faq-question-text {
+          flex: 1;
+          line-height: 1.6;
+        }
+
+        .sbros-faq-item summary i {
+          color: var(--sbros-blue);
+          font-size: 13px;
+          transition: .3s;
         }
 
         .sbros-faq-item[open] summary i {
           transform: rotate(45deg);
         }
 
+        /* ANSWER */
+
         .sbros-faq-answer {
-          padding: 0 25px 22px;
+          padding: 0 20px 20px 65px;
           background: var(--sbros-light);
         }
 
@@ -1522,7 +1625,7 @@ const AboutHomeOne = ({ style_2 }: any) => {
           margin: 0;
         }
 
-        /* FAQ CONTACT LINK (BLUE) */
+        /* FAQ CONTACT LINK */
 
         .sbros-faq-answer a.sbros-faq-link {
           color: var(--sbros-blue);
@@ -1535,7 +1638,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           color: var(--sbros-navy);
           text-decoration: underline;
         }
-
 
         /* 08 - FINAL CTA */
 
@@ -1642,7 +1744,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           color: var(--sbros-blue);
         }
 
-
         /* RESPONSIVE TABLET */
 
         @media (max-width: 991px) {
@@ -1676,7 +1777,6 @@ const AboutHomeOne = ({ style_2 }: any) => {
           }
 
         }
-
 
         /* RESPONSIVE MOBILE */
 
@@ -1799,22 +1899,64 @@ const AboutHomeOne = ({ style_2 }: any) => {
             padding: 28px 20px;
           }
 
-          .sbros-faq-category {
+          /* FAQ MOBILE */
+
+          .sbros-faq-category-list {
+            gap: 14px;
+          }
+
+          .sbros-faq-category-header {
+            padding: 18px 15px;
+            gap: 10px;
+          }
+
+          .sbros-faq-category-left {
+            gap: 12px;
+          }
+
+          .sbros-faq-category-number {
+            min-width: 43px;
+            height: 43px;
+            font-size: 16px;
+          }
+
+          .sbros-faq-category-title h3 {
             font-size: 13px;
-            letter-spacing: .5px;
+            line-height: 1.5;
+          }
+
+          .sbros-faq-category-title span {
+            font-size: 11px;
+          }
+
+          .sbros-faq-category-toggle {
+            min-width: 34px;
+            height: 34px;
+            font-size: 13px;
+          }
+
+          .sbros-faq-category-content {
+            padding: 12px;
           }
 
           .sbros-faq-item summary {
-            padding: 17px;
-            font-size: 13px;
+            padding: 15px 12px;
+            gap: 10px;
+            font-size: 12px;
+          }
+
+          .sbros-faq-question-number {
+            min-width: 25px;
+            font-size: 11px;
           }
 
           .sbros-faq-answer {
-            padding: 0 17px 18px;
+            padding: 0 12px 16px 47px;
           }
 
           .sbros-faq-answer p {
-            font-size: 13px;
+            font-size: 12px;
+            line-height: 1.8;
           }
 
           .sbros-cta-content h2 {
@@ -1848,6 +1990,18 @@ const AboutHomeOne = ({ style_2 }: any) => {
 
           .sbros-about-info-content h4 {
             font-size: 15px;
+          }
+
+          .sbros-faq-category-title h3 {
+            font-size: 11px;
+          }
+
+          .sbros-faq-category-header {
+            padding: 15px 10px;
+          }
+
+          .sbros-faq-category-left {
+            gap: 9px;
           }
 
         }

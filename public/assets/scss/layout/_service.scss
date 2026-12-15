@@ -18055,3 +18055,549 @@ $ease: cubic-bezier(0.22, 0.61, 0.36, 1);
     font-size: 23px;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================
+   ERP SOLUTIONS PAGE  (matches SBros Tech theme)
+   Component: ERP-solution.tsx
+========================================================= */
+
+// ---------- Tokens ----------
+$navy: #1a1f6e;
+$navy-deep: #0f1450;
+$sky: #38b1ea;
+$sky-dark: #1f95d0;
+$pale: #f4f8ff;
+$line: #dbe6f7;
+$text: #6b6f80;
+$white: #fff;
+
+$radius: 10px;
+$radius-lg: 18px;
+$heading-font: "Montserrat", sans-serif;
+
+$bp-lg: 991px;
+$bp-sm: 600px;
+
+@mixin lg {
+  @media (max-width: $bp-lg) {
+    @content;
+  }
+}
+@mixin sm {
+  @media (max-width: $bp-sm) {
+    @content;
+  }
+}
+@mixin focus-ring($color: $navy) {
+  &:focus-visible {
+    outline: 3px solid $color;
+    outline-offset: 3px;
+  }
+}
+
+// ---------- Page base ----------
+.sbros-erp-page {
+  color: $text;
+  font-size: 17px;
+  line-height: 1.8;
+  overflow-x: hidden;
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: $heading-font;
+    color: $navy;
+    margin: 0;
+    line-height: 1.2;
+    font-weight: 800;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+  }
+  h2 {
+    font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+}
+
+.sbros-erp-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sbros-erp-section {
+  padding: 90px 0;
+  background: $white;
+
+  @include sm {
+    padding: 60px 0;
+  }
+}
+
+.sbros-erp-alt {
+  background: $pale;
+}
+
+.sbros-erp-accent {
+  color: $sky;
+}
+
+// ---------- Section heading ----------
+.sbros-erp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+  color: $sky;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    width: 48px;
+    height: 2px;
+    background: $sky;
+  }
+
+  @include sm {
+    font-size: 13px;
+    gap: 10px;
+
+    &::before,
+    &::after {
+      width: 24px;
+    }
+  }
+}
+
+.sbros-erp-head {
+  max-width: 860px;
+  margin: 0 auto 48px;
+  text-align: center;
+
+  &-left {
+    margin: 0;
+    text-align: left;
+
+    .sbros-erp-eyebrow::before {
+      display: none;
+    }
+  }
+}
+
+.sbros-erp-sub {
+  margin-top: 20px;
+}
+
+// ---------- Button ----------
+.sbros-erp-btn {
+  display: inline-block;
+  padding: 15px 32px;
+  border-radius: 6px;
+  background: $sky;
+  color: $white;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+  @include focus-ring;
+
+  &:hover {
+    background: $navy;
+    color: $white;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba($navy, 0.2);
+  }
+}
+
+// ---------- Hero ----------
+.sbros-erp-hero {
+  position: relative;
+  padding: 70px 0 90px;
+  background: $pale;
+
+  // soft dotted grid, gives an "ERP dashboard" feel without extra images
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba($navy, 0.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    pointer-events: none;
+  }
+
+  .sbros-erp-eyebrow::after {
+    display: none;
+  }
+
+  &-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 48px;
+    align-items: center;
+
+    @include lg {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &-text {
+    margin: 22px 0 32px !important;
+  }
+
+  &-art {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 28px 36px rgba($navy, 0.15));
+  }
+}
+
+.sbros-erp-float {
+  animation: sbrosErpFloat 6s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes sbrosErpFloat {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+// ---------- Modules (tabs) ----------
+.sbros-erp-tabs {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 28px;
+  align-items: stretch;
+
+  @include lg {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sbros-erp-tab-list {
+  display: grid;
+  gap: 10px;
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sbros-erp-tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid $line;
+  border-radius: $radius;
+  background: $white;
+  color: $navy;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s;
+  @include focus-ring;
+
+  &:hover {
+    border-color: $sky;
+    transform: translateX(4px);
+  }
+
+  &-code {
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    height: 36px;
+    border-radius: 8px;
+    background: $pale;
+    color: $sky;
+    font-size: 12px;
+    font-weight: 800;
+    transition: all 0.25s;
+  }
+
+  &-on {
+    background: $navy;
+    border-color: $navy;
+    color: $white;
+    transform: none !important;
+
+    .sbros-erp-tab-code {
+      background: $sky;
+      color: $white;
+    }
+  }
+}
+
+.sbros-erp-panel {
+  padding: 40px;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  background: $pale;
+  border-top: 4px solid $sky;
+
+  @include sm {
+    padding: 26px;
+  }
+
+  h3 {
+    margin-bottom: 14px;
+    font-size: 1.6rem;
+  }
+}
+
+.sbros-erp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 6px 16px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: $white;
+    color: $navy;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+// ---------- Benefits (navy band) ----------
+.sbros-erp-band {
+  background: linear-gradient(135deg, $navy 0%, $navy-deep 100%);
+  color: #cfd6f5;
+
+  h2,
+  h3 {
+    color: $white;
+  }
+}
+
+.sbros-erp-benefits {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid rgba($white, 0.2);
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sbros-erp-benefit {
+  padding: 28px 22px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+
+  h3 {
+    color: $sky;
+    font-size: 1.02rem;
+  }
+}
+
+// ---------- Small business (split) ----------
+.sbros-erp-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+
+  @include lg {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  &-text {
+    padding-left: 32px;
+    border-left: 3px solid $sky;
+
+    p + p {
+      margin-top: 16px;
+    }
+  }
+}
+
+// ---------- Why SBros cards ----------
+.sbros-erp-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+
+  @include lg {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sbros-erp-card {
+  padding: 30px;
+  border-radius: 14px;
+  border-bottom: 3px solid $sky;
+  background: $pale;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+
+  &:hover {
+    transform: translateY(-6px);
+    background: $white;
+    box-shadow: 0 18px 36px rgba($navy, 0.1);
+  }
+}
+
+// ---------- FAQ ----------
+.sbros-erp-faq-wrap {
+  max-width: 900px;
+}
+
+.sbros-erp-faq {
+  margin-top: 34px;
+
+  h3 {
+    margin-bottom: 14px;
+    font-size: 1.25rem;
+  }
+
+  details {
+    margin-bottom: 10px;
+    border: 1px solid $line;
+    border-radius: $radius;
+    background: $white;
+    transition: border-color 0.25s, box-shadow 0.25s;
+
+    &[open] {
+      border-color: $sky;
+      box-shadow: 0 10px 24px rgba($navy, 0.07);
+
+      summary::after {
+        content: "\2212";
+      }
+    }
+
+    p {
+      padding: 0 22px 20px;
+    }
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    color: $navy;
+    font-weight: 700;
+    list-style: none;
+    cursor: pointer;
+    @include focus-ring;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "+";
+      color: $sky;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+  }
+}
+
+// ---------- CTA ----------
+.sbros-erp-cta {
+  padding: 0 0 90px;
+  background: $white;
+
+  @include sm {
+    padding-bottom: 60px;
+  }
+
+  &-box {
+    position: relative;
+    overflow: hidden;
+    padding: 64px 32px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, $navy 0%, $navy-deep 100%);
+    text-align: center;
+
+    // decorative sky-blue glow
+    &::after {
+      content: "";
+      position: absolute;
+      top: -90px;
+      right: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba($sky, 0.45), transparent 70%);
+      pointer-events: none;
+    }
+
+    h2 {
+      position: relative;
+      max-width: 820px;
+      margin: 0 auto 18px;
+      color: $white;
+    }
+
+    p {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto 30px;
+      color: #cfd6f5;
+    }
+
+    .sbros-erp-btn {
+      position: relative;
+    }
+  }
+}

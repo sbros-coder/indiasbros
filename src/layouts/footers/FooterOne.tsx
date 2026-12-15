@@ -158,7 +158,7 @@ const FooterOne = () => {
 
                 <ul>
                   <li>
-                    <Link href="/training-services">
+                    <Link href="/erp-solutions">
                       ERP Solutions
                     </Link>
                   </li>

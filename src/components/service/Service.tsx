@@ -38,7 +38,7 @@ const servicesData: ServiceItem[] = [
     image: "/assets/images/speaker.webp",
     alt: "SBros Tech ERP Software Solutions",
     icon: "flaticon-ux-design",
-    link: "/training-services",
+    link: "/erp-solutions",
     delay: ".3s",
   },
   {

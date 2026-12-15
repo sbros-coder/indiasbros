@@ -21,7 +21,7 @@ const menu_data: MenuItem[] = [
     title: "Services",
     link: "/services",
     sub_menus: [
-      { title: "ERP Solutions", link: "/software-development" },
+      { title: "ERP Solutions", link: "/erp-solutions" },
       { title: "Software Development", link: "/software-development" },
       { title: "Website Development", link: "/website-development" },
     { title: "Digital Marketing", link: "/digital-marketing" },

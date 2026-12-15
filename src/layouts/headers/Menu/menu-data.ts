@@ -25,7 +25,7 @@ const menu_data = [
       {
         id: 31,
         title: "ERP Solutions",
-        link: "/software-development",
+        link: "/erp-solutions",
       },
 
       {

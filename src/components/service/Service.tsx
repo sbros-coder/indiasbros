@@ -1,8 +1,8 @@
-
 "use client";
 
 import Link from "next/link";
 import React, { useState } from "react";
+
 
 type ServiceItem = {
   id: number;
@@ -222,15 +222,25 @@ const processData = [
   },
 ];
 
-const faqData = [
+const faqData: {
+  category: string;
+  icon: string;
+  questions: { question: string; answer: React.ReactNode }[];
+}[] = [
   {
     category: "Our IT Services",
     icon: "fas fa-laptop-code",
     questions: [
       {
         question: "What services does SBros Tech provide?",
-        answer:
-          "SBros Tech provides ERP software solutions, software development, website development, digital marketing, graphic design, network and security solutions, and training programs.",
+        answer: (
+          <>
+            <Link href="/contact-us">SBros Tech</Link> provides ERP software
+            solutions, software development, website development, digital
+            marketing, graphic design, network and security solutions, and
+            training programs.
+          </>
+        ),
       },
       {
         question: "Can I get multiple IT services from SBros Tech?",
@@ -251,8 +261,13 @@ const faqData = [
     questions: [
       {
         question: "Does SBros Tech provide ERP software solutions?",
-        answer:
-          "Yes. We provide ERP software solutions to help businesses organise their operations, manage business processes and improve operational efficiency.",
+        answer: (
+          <>
+            Yes. We provide <Link href="/contact-us">ERP software solutions</Link>{" "}
+            to help businesses organise their operations, manage business
+            processes and improve operational efficiency.
+          </>
+        ),
       },
       {
         question: "How can ERP software help my business?",
@@ -272,8 +287,13 @@ const faqData = [
     questions: [
       {
         question: "Does SBros Tech provide website development services?",
-        answer:
-          "Yes. We develop business websites, corporate websites, e-commerce websites and WordPress websites based on your requirements.",
+        answer: (
+          <>
+            Yes. We develop <Link href="/contact-us">business websites</Link>,
+            corporate websites, e-commerce websites and WordPress websites based
+            on your requirements.
+          </>
+        ),
       },
       {
         question: "Does SBros Tech offer SEO and digital marketing services?",
@@ -291,10 +311,16 @@ const faqData = [
 
 const Service = () => {
   const [activeCard, setActiveCard] = useState<number | null>(null);
+  const [activeCategory, setActiveCategory] = useState<number | null>(null);
   const [activeFaq, setActiveFaq] = useState<string | null>(null);
 
   const toggleCard = (id: number) => {
     setActiveCard((current) => (current === id ? null : id));
+  };
+
+  const toggleCategory = (index: number) => {
+    setActiveCategory((current) => (current === index ? null : index));
+    setActiveFaq(null);
   };
 
   const toggleFaq = (id: string) => {
@@ -303,7 +329,7 @@ const Service = () => {
 
   return (
     <>
-      <div className="it-service-2__area pt-120 pb-90 sbros-service-page">
+      <div className="it-service-2__area pt-120 pb-90 sbros-service-page sbros-theme">
         <div className="container">
 
           {/* SECTION TITLE */}
@@ -450,7 +476,7 @@ const Service = () => {
       {/* =====================================
           WHY CHOOSE SBROS TECH
       ===================================== */}
-      <section className="sbros-why-section">
+      <section className="sbros-why-section sbros-theme">
         <div className="container">
 
           <div className="sbros-section-heading text-center">
@@ -506,7 +532,7 @@ const Service = () => {
       {/* =====================================
           OUR WORKING PROCESS
       ===================================== */}
-      <section className="sbros-process-section">
+      <section className="sbros-process-section sbros-theme">
         <div className="container">
 
           <div className="sbros-section-heading text-center">
@@ -561,7 +587,7 @@ const Service = () => {
       {/* =====================================
           OUR SERVICE LOCATIONS
       ===================================== */}
-      <section className="sbros-location-section">
+      <section className="sbros-location-section sbros-theme">
         <div className="container">
 
           <div className="sbros-location-box">
@@ -611,7 +637,7 @@ const Service = () => {
       {/* =====================================
           FREQUENTLY ASKED QUESTIONS
       ===================================== */}
-      <section className="sbros-faq-section">
+      <section className="sbros-faq-section sbros-theme">
         <div className="container">
 
           <div className="sbros-section-heading text-center">
@@ -629,119 +655,66 @@ const Service = () => {
             </p>
           </div>
 
-          <div className="sbros-faq-wrapper">
-            {faqData.map((category, categoryIndex) => (
-              <div
-                className="sbros-faq-category"
-                key={category.category}
-              >
+          <div className="sbros-fq-grid">
+            {faqData.map((category, categoryIndex) => {
+              const isOpen = activeCategory === categoryIndex;
 
-                <div className="sbros-faq-category-heading">
-                  <div className="sbros-faq-category-icon">
+              return (
+                <React.Fragment key={category.category}>
+
+                  {/* SQUARE BOX */}
+                  <button
+                    type="button"
+                    className={`sbros-fq-box ${isOpen ? "is-open" : ""}`}
+                    onClick={() => toggleCategory(categoryIndex)}
+                    aria-expanded={isOpen}
+                  >
                     <i className={category.icon}></i>
-                  </div>
+                    <span>
+                      {categoryIndex + 1}. {category.category}
+                    </span>
+                  </button>
 
-                  <h3>{categoryIndex + 1}. {category.category}</h3>
-                </div>
+                  {/* 3 QUESTIONS */}
+                  {isOpen && (
+                    <div className="sbros-fq-panel">
+                      {category.questions.map((faq, questionIndex) => {
+                        const faqId = `${categoryIndex}-${questionIndex}`;
+                        const isActive = activeFaq === faqId;
 
-                <div className="sbros-faq-list">
-                  {category.questions.map((faq, questionIndex) => {
-                    const faqId = `${categoryIndex}-${questionIndex}`;
-                    const isActive = activeFaq === faqId;
+                        return (
+                          <div
+                            className={`sbros-fq-item ${
+                              isActive ? "is-open" : ""
+                            }`}
+                            key={faqId}
+                          >
+                            <button
+                              type="button"
+                              onClick={() => toggleFaq(faqId)}
+                              aria-expanded={isActive}
+                            >
+                              <span>
+                                {String(questionIndex + 1).padStart(2, "0")}.{" "}
+                                {faq.question}
+                              </span>
+                              <i
+                                className={
+                                  isActive ? "fas fa-minus" : "fas fa-plus"
+                                }
+                              ></i>
+                            </button>
 
-                    return (
-                      <div
-                        className={`sbros-faq-item ${
-                          isActive ? "sbros-faq-active" : ""
-                        }`}
-                        key={faqId}
-                      >
-
-                        <button
-                          type="button"
-                          className="sbros-faq-question"
-                          onClick={() => toggleFaq(faqId)}
-                          aria-expanded={isActive}
-                        >
-                          <span className="sbros-faq-question-text">
-                            <span className="sbros-faq-question-number">
-                              {String(questionIndex + 1).padStart(2, "0")}
-                            </span>
-
-                            {faq.question}
-                          </span>
-
-                          <span className="sbros-faq-toggle">
-                            <i
-                              className={
-                                isActive
-                                  ? "fas fa-minus"
-                                  : "fas fa-plus"
-                              }
-                            ></i>
-                          </span>
-                        </button>
-
-                        <div
-                          className={`sbros-faq-answer ${
-                            isActive ? "sbros-faq-answer-open" : ""
-                          }`}
-                        >
-                          <div className="sbros-faq-answer-inner">
-                            <p>{faq.answer}</p>
+                            {isActive && <p>{faq.answer}</p>}
                           </div>
-                        </div>
+                        );
+                      })}
+                    </div>
+                  )}
 
-                      </div>
-                    );
-                  })}
-                </div>
-
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* =====================================
-          FINAL CALL TO ACTION
-      ===================================== */}
-      <section className="sbros-final-cta">
-        <div className="container">
-
-          <div className="sbros-final-cta-content">
-
-            <div className="sbros-cta-icon">
-              <i className="fas fa-headset"></i>
-            </div>
-
-            <span className="sbros-cta-subtitle">
-            LET&apos;S BUILD SOMETHING GREAT
-            </span>
-
-            <h2>
-              Looking for the Right IT and ERP Solutions for Your Business?
-            </h2>
-
-            <p>
-              Whether you need ERP software, custom software development,
-              website development, digital marketing or other IT services,
-              SBros Tech is ready to help you find the right technology
-              solutions.
-            </p>
-
-            <p>
-             Let&apos;s understand your business requirements and turn your ideas
-into 
-              into practical solutions.
-            </p>
-
-            <Link href="/contact-us" className="sbros-final-cta-button">
-              Get in Touch
-              <i className="fas fa-arrow-right"></i>
-            </Link>
-
+                </React.Fragment>
+              );
+            })}
           </div>
 
         </div>

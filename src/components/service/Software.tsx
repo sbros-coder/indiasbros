@@ -81,15 +81,7 @@ const softwareServices: Service[] = [
     description:
       "Our ERP software development focuses on connecting important business activities through an integrated system. These ERP software solutions can help businesses organise information, coordinate workflows and manage operations more efficiently.",
     icon: "erp",
-    points: [
-      "Business Process Management",
-      "Inventory and Stock Management",
-      "Sales and Purchase Workflows",
-      "Employee and HR Management",
-      "Financial and Accounts Processes",
-      "Business Reports and Data Management",
-      "Workflow Coordination",
-    ],
+   
   },
   {
     number: "02",

@@ -1,107 +1,133 @@
+
 "use client";
 
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-// import "./graphic.scss";
-
-/* =========================================================
-   DATA
-========================================================= */
 
 const services = [
   {
     number: "01",
-    icon: "✦",
+    icon: "✳",
     title: "Logo Design",
+    subtitle: "Create a Logo That Represents Your Brand",
     description:
-      "Create a distinctive logo that reflects your business identity and makes your brand memorable.",
+      "Your logo is an important part of your brand identity. We create distinctive logo designs that reflect your business values and help your brand become recognisable.",
+    tag: "Brand Identity",
   },
   {
     number: "02",
     icon: "◈",
-    title: "Brand Identity",
+    title: "Brand Identity Design",
+    subtitle: "Build a Consistent and Recognisable Brand",
     description:
-      "Build a consistent brand with carefully selected colours, typography and visual elements.",
+      "Create a professional visual identity with consistent colours, typography and design elements that can be used across your marketing materials.",
+    tag: "Visual Identity",
   },
   {
     number: "03",
     icon: "▧",
     title: "Social Media Design",
+    subtitle: "Make Your Social Media Presence More Engaging",
     description:
-      "Engage your audience with professional posts, campaign creatives and promotional graphics.",
+      "Communicate your brand message through creative social media designs, promotional posts and visual content for your audience.",
+    tag: "Digital Creative",
   },
   {
     number: "04",
     icon: "▤",
-    title: "Brochure & Flyer",
+    title: "Brochure & Flyer Design",
+    subtitle: "Present Your Business Information Professionally",
     description:
-      "Present your products and services through polished, easy-to-understand marketing materials.",
+      "Promote your products and services through well-organised brochures and flyers that communicate important information clearly.",
+    tag: "Print Design",
   },
   {
     number: "05",
     icon: "▣",
-    title: "Poster & Banner",
+    title: "Poster & Banner Design",
+    subtitle: "Promote Your Business, Events and Offers",
     description:
-      "Promote your business, events and offers with impactful print and digital designs.",
+      "Make your promotions more noticeable with creative poster and banner designs for campaigns, events and advertisements.",
+    tag: "Promotional Design",
   },
   {
     number: "06",
     icon: "⌘",
     title: "Digital Ad Creatives",
+    subtitle: "Create Visuals for Your Advertising Campaigns",
     description:
-      "Create attention-grabbing advertising graphics for websites and digital campaigns.",
+      "We create advertising graphics suitable for websites and digital marketing campaigns to communicate your message effectively.",
+    tag: "Ad Creative",
   },
   {
     number: "07",
-    icon: "❖",
+    icon: "▦",
     title: "Business Cards & Stationery",
+    subtitle: "Give Your Business a Professional Identity",
     description:
-      "Letterheads, business cards, envelopes and ID cards that present your company professionally.",
+      "Present your business consistently through professionally designed business cards, letterheads, envelopes and ID cards.",
+    tag: "Business Essentials",
   },
   {
     number: "08",
-    icon: "◉",
+    icon: "⬡",
     title: "Packaging & Label Design",
+    subtitle: "Make Your Products Stand Out",
     description:
-      "Product packaging and label designs that attract attention and communicate quality.",
+      "Create attractive packaging and label designs that communicate product information and strengthen your product presentation.",
+    tag: "Product Design",
   },
 ];
 
 const pillars = [
   {
-    title: "Tell Your Story",
+    number: "01",
+    icon: "✳",
+    title: "Tell Your Brand Story",
     description:
-      "Every colour, shape and typeface is chosen to communicate who you are and what you stand for.",
+      "Every design element communicates something about your business. We create visuals that represent your identity and message.",
   },
   {
-    title: "Build Recognition",
+    number: "02",
+    icon: "◎",
+    title: "Build Brand Recognition",
     description:
-      "Consistent visuals help customers recognise and remember your business everywhere they see it.",
+      "Consistent colours, typography and design elements help customers recognise and remember your business.",
   },
   {
-    title: "Create Trust",
+    number: "03",
+    icon: "✦",
+    title: "Create a Professional Impression",
     description:
-      "Professional design builds credibility and gives customers confidence in your brand.",
+      "Well-planned designs help present your products and services clearly and build confidence in your brand.",
   },
 ];
 
 const deliverables = [
   {
+    number: "01",
+    icon: "⌘",
     title: "Source Files",
     description: "Editable working files of your approved designs.",
   },
   {
+    number: "02",
+    icon: "▧",
     title: "Print-Ready Artwork",
     description: "High-resolution files prepared for professional printing.",
   },
   {
-    title: "Web & Social Formats",
-    description: "Optimised sizes for websites and social media platforms.",
+    number: "03",
+    icon: "▣",
+    title: "Web & Social Media Formats",
+    description: "Design files in suitable sizes for websites and social platforms.",
   },
   {
+    number: "04",
+    icon: "◈",
     title: "Brand Guidelines",
-    description: "Colours, fonts and usage rules to keep your brand consistent.",
+    description: "Colour, font and usage guidelines for consistent branding.",
   },
 ];
 
@@ -110,496 +136,451 @@ const process = [
     number: "01",
     title: "Understand",
     description:
-      "We learn about your business, target audience and design goals.",
+      "We learn about your business, target audience, brand identity and design requirements.",
   },
   {
     number: "02",
     title: "Create",
     description:
-      "We develop creative concepts that communicate your brand message.",
+      "We develop creative design concepts based on your ideas and business goals.",
   },
   {
     number: "03",
     title: "Refine",
     description:
-      "We use your feedback to improve the design and final details.",
+      "We review your feedback and make the required improvements to the design.",
   },
   {
     number: "04",
     title: "Deliver",
     description:
-      "We prepare your approved design for digital or print use.",
+      "We prepare and deliver the approved designs in suitable digital or print formats.",
   },
 ];
 
-/* Colour themes for the brand panel (one per swatch, in swatch order) */
-const panelThemes = [
+const themes = [
   {
     name: "Sky Blue",
-    swatch: "#3cb4f0",
-    background: "linear-gradient(135deg, #3cb4f0 0%, #1f86c8 100%)",
-    label: "#ffffff",
-    text: "#ffffff",
-    highlight: "#0f1650",
-    markBg: "#ffffff",
-    markColor: "#3cb4f0",
-    line: "#ffffff",
+    color: "#35aee8",
+    background: "linear-gradient(135deg, #35aee8, #1356a6)",
+    accent: "#bceeff",
   },
   {
-    name: "Dark Maroon",
-    swatch: "#7a1020",
-    background: "linear-gradient(135deg, #8b1a2b 0%, #4a0a14 100%)",
-    label: "#fbbf24",
-    text: "#ffffff",
-    highlight: "#fbbf24",
-    markBg: "#fbbf24",
-    markColor: "#5a0f1b",
-    line: "#fbbf24",
+    name: "Creative Coral",
+    color: "#f16b59",
+    background: "linear-gradient(135deg, #f16b59, #a82d47)",
+    accent: "#ffe0d6",
   },
   {
-    name: "Dark Yellow",
-    swatch: "#b8860b",
-    background: "linear-gradient(135deg, #c9950c 0%, #8a6508 100%)",
-    label: "#ffffff",
-    text: "#ffffff",
-    highlight: "#2b1a00",
-    markBg: "#ffffff",
-    markColor: "#8a6508",
-    line: "#ffffff",
+    name: "Fresh Green",
+    color: "#269c78",
+    background: "linear-gradient(135deg, #269c78, #075b50)",
+    accent: "#c8ffdf",
   },
   {
-    name: "Midnight Navy",
-    swatch: "#111a5a",
-    background: "linear-gradient(135deg, #1a2270 0%, #0d1347 100%)",
-    label: "#3cb4f0",
-    text: "#ffffff",
-    highlight: "#3cb4f0",
-    markBg: "#3cb4f0",
-    markColor: "#ffffff",
-    line: "#3cb4f0",
+    name: "Royal Purple",
+    color: "#8b5cf6",
+    background: "linear-gradient(135deg, #8b5cf6, #43218f)",
+    accent: "#e9d5ff",
   },
   {
-    name: "Dark Pink",
-    swatch: "#be185d",
-    background: "linear-gradient(135deg, #be185d 0%, #831843 100%)",
-    label: "#ffffff",
-    text: "#ffffff",
-    highlight: "#fbcfe8",
-    markBg: "#ffffff",
-    markColor: "#9d174d",
-    line: "#ffffff",
+    name: "Midnight",
+    color: "#172554",
+    background: "linear-gradient(135deg, #253b78, #090e2b)",
+    accent: "#91dfff",
   },
 ];
 
-/* =========================================================
-   COMPONENT
-========================================================= */
+const faqGroups = [
+  {
+    category: "Graphic Design Services",
+    questions: [
+      {
+        question: "How can I choose the right graphic design service for my business?",
+        answer:
+          "The right design depends on your business goals, brand identity and target audience. Our team can understand your requirements and help you identify a suitable design solution. Contact our team to discuss your ideas.",
+      },
+      {
+        question: "What graphic design services does SBros Tech provide?",
+        answer:
+          "SBros Tech provides logo design, brand identity design, social media design, brochure and flyer design, poster and banner design, digital ad creatives, business cards, stationery, packaging and label design.",
+      },
+      {
+        question: "Does SBros Tech create designs for both digital and print use?",
+        answer:
+          "Yes. We prepare designs for digital platforms and print materials based on the intended use and project requirements.",
+      },
+    ],
+  },
+  {
+    category: "Branding & Creative Design",
+    questions: [
+      {
+        question: "Can SBros Tech help create a brand identity for a new business?",
+        answer:
+          "Yes. We create logo designs and visual identity elements that help new businesses establish a consistent and recognisable brand image.",
+      },
+      {
+        question: "Does SBros Tech design social media posts and advertising creatives?",
+        answer:
+          "Yes. We create social media graphics and digital advertising creatives to help businesses communicate promotions, services and brand messages.",
+      },
+      {
+        question: "Can I get brochures, flyers and business cards designed?",
+        answer:
+          "Yes. We provide brochure, flyer, business card, letterhead, envelope and other business stationery design services.",
+      },
+    ],
+  },
+  {
+    category: "Projects & Design Delivery",
+    questions: [
+      {
+        question: "How can I start a graphic design project with SBros Tech?",
+        answer:
+          "You can share your design ideas, business details and project requirements with our team. We will understand your needs and discuss the next steps. Contact our team to get started.",
+      },
+      {
+        question: "Will I receive high-quality files for my completed designs?",
+        answer:
+          "Yes. Approved designs can be prepared in suitable formats for digital use and professional printing. Editable source files and other deliverables can be discussed based on the project.",
+      },
+      {
+        question: "Can SBros Tech redesign my existing brand materials?",
+        answer:
+          "Yes. We can work on refreshing existing design materials based on your requirements, helping maintain a more consistent and professional visual identity.",
+      },
+    ],
+  },
+];
 
 export default function Graphic() {
-  // null = default look. Clicking a swatch applies that theme,
-  // clicking the same swatch again goes back to the default look.
-  const [activeTheme, setActiveTheme] = useState<number | null>(null);
+  const [activeTheme, setActiveTheme] = useState(0);
+  const [activeFaq, setActiveFaq] = useState<string | null>("0-0");
 
-  const theme = activeTheme !== null ? panelThemes[activeTheme] : null;
+  const selectedTheme = themes[activeTheme];
 
-  const handleSwatchClick = (index: number) => {
-    setActiveTheme((prev) => (prev === index ? null : index));
+  const toggleFaq = (id: string) => {
+    setActiveFaq((current) => (current === id ? null : id));
   };
 
   return (
-    <div className="sbros-graphic-page">
+    <main className="sbros-graphic-page">
       {/* HERO */}
-      <section className="sbros-graphic-hero">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-hero-grid">
-            <div className="sbros-graphic-hero-content">
-              <span className="sbros-graphic-eyebrow">
-                CREATIVE DESIGN SOLUTIONS
-              </span>
+      <section className="sg-hero">
+        <div className="sg-container sg-hero-grid">
+          <div className="sg-hero-content">
+            <span className="sg-eyebrow">
+              <span className="sg-eyebrow-dot" />
+              CREATIVE DESIGN STUDIO · SBROS TECH
+            </span>
 
-              <h1>
-                Design That Defines
-                <span> Your Brand Identity</span>
-              </h1>
+            <h1>
+              Creative Graphic Design
+              <span> That Makes Your Brand Unforgettable.</span>
+            </h1>
 
-              <p className="sbros-graphic-lead">
-                At <strong>SBros Tech</strong>, we transform ideas into
-                meaningful visual experiences. From logo design to
-                digital creatives, we help your business communicate
-                clearly, build recognition and stand out from the
-                competition.
-              </p>
+            <p className="sg-hero-description">
+              Create a memorable brand identity with professional graphic
+              design services from SBros Tech. We transform your ideas into
+              meaningful visual designs that help businesses communicate
+              their message, build recognition and connect with their audience.
+            </p>
 
-              <p className="sbros-graphic-sub">
-                Whether you are launching a new brand or refreshing an
-                existing one, our designs are created around your
-                audience, your message and your business goals.
-              </p>
+            <p className="sg-hero-location">
+              Serving businesses in <strong>Nagercoil</strong>,{" "}
+              <strong>Kanyakumari</strong> and beyond.
+            </p>
 
-              <div className="sbros-graphic-actions">
-                <Link
-                  href="/contact-us"
-                  className="sbros-graphic-btn sbros-graphic-btn-primary"
-                >
-                  Start Your Project <span>↗</span>
-                </Link>
-              </div>
-
-              <div className="sbros-graphic-features">
-  <div className="sbros-graphic-feature">
-    <span className="sbros-graphic-check">✓</span>
-    <div className="sbros-graphic-feature-content">
-      <h4>Brand-Focused Creativity</h4>
-      <p>Designs aligned with your identity.</p>
-    </div>
-  </div>
-
-  <div className="sbros-graphic-feature">
-    <span className="sbros-graphic-check">✓</span>
-    <div className="sbros-graphic-feature-content">
-      <h4>Professional Execution</h4>
-      <p>Clean layouts and fine details.</p>
-    </div>
-  </div>
-
-  <div className="sbros-graphic-feature">
-    <span className="sbros-graphic-check">✓</span>
-    <div className="sbros-graphic-feature-content">
-      <h4>Digital &amp; Print Ready</h4>
-      <p>Artwork prepared for every use.</p>
-    </div>
-  </div>
-</div>
+            <div className="sg-hero-actions">
+              <Link href="/contact-us" className="sg-btn sg-btn-primary">
+                Start Your Design Project <span>↗</span>
+              </Link>
+              
             </div>
 
-            <div className="sbros-graphic-hero-visual">
-              <div className="sbros-graphic-image-frame">
-                <div className="sbros-graphic-image-label">
-                  <span className="sbros-graphic-status-dot" />
-                  CREATIVE BY DESIGN
-                </div>
-
-                <Image
-                  src="/assets/images/strategy.webp"
-                  alt="Website design and development for businesses"
-                  width={900}
-                  height={700}
-                  priority
-                  className="sbros-graphic-main-image"
-                  sizes="(max-width: 991px) 100vw, 50vw"
-                />
-
-                <div className="sbros-graphic-image-caption">
-                  <span className="sbros-graphic-caption-icon">✦</span>
-                  <div>
-                    <strong>Creative by Design</strong>
-                    <p>Visuals with a purpose</p>
-                  </div>
-                </div>
-              </div>
-
-              <span className="sbros-graphic-orb sbros-graphic-orb-one" />
-              <span className="sbros-graphic-orb sbros-graphic-orb-two" />
+            <div className="sg-hero-points">
+              <span><i>✓</i> Brand-focused creativity</span>
+              <span><i>✓</i> Digital & print designs</span>
+              <span><i>✓</i> Professional execution</span>
             </div>
           </div>
+
+          <div className="sg-hero-art">
+            <div className="sg-art-orbit sg-orbit-one" />
+            <div className="sg-art-orbit sg-orbit-two" />
+
+            <div className="sg-art-main">
+              <div className="sg-art-topline">
+                <span>SBROS CREATIVE LAB</span>
+                <span>01 / 05</span>
+              </div>
+
+              <div className="sg-art-poster">
+                <span className="sg-poster-small">IDEAS INTO IMPACT</span>
+                <div className="sg-poster-shape shape-one" />
+                <div className="sg-poster-shape shape-two" />
+                <div className="sg-poster-shape shape-three" />
+                <strong>MAKE IT<br />MATTER<span>.</span></strong>
+                <div className="sg-poster-bottom">
+                  <span>DESIGN · BRAND · CREATE</span>
+                  <span>SB / 2026</span>
+                </div>
+              </div>
+
+              <div className="sg-art-footer">
+                <span>VISUAL IDENTITY</span>
+                <span className="sg-art-footer-mark">✳</span>
+                <span>CREATIVE DIRECTION</span>
+              </div>
+            </div>
+
+            <div className="sg-floating-card sg-floating-top">
+              <span>✳</span>
+              <div><strong>Creative</strong><small>By design</small></div>
+            </div>
+
+            <div className="sg-floating-card sg-floating-bottom">
+              <span className="sg-floating-colours">
+                <i /><i /><i /><i />
+              </span>
+              <div><strong>Brand colours</strong><small>Made consistent</small></div>
+            </div>
+          </div>
+        </div>
+        <div className="sg-hero-bottom">
+          <span>DESIGN WITH PURPOSE</span>
+          <span>SCROLL TO EXPLORE ↓</span>
         </div>
       </section>
 
       {/* INTRODUCTION */}
-      <section className="sbros-graphic-intro">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-intro-grid">
+      <section className="sg-intro">
+        <div className="sg-container">
+          <div className="sg-intro-heading">
             <div>
-              <span className="sbros-graphic-eyebrow">
-                DESIGN WITH PURPOSE
-              </span>
+              <span className="sg-eyebrow">DESIGN WITH PURPOSE</span>
               <h2>
-                More Than Design
-                <span> a Stronger Brand</span>
+                More Than Design.
+                <span> Build a Stronger Brand.</span>
               </h2>
             </div>
-
             <p>
-              Great design is more than appearance. It tells your
-              story, builds recognition and creates a consistent
-              experience across every place your customers see your
-              brand.
+              Good graphic design is not just about appearance. It helps
+              communicate your brand story, create recognition and build trust
+              with your customers.
             </p>
           </div>
 
-          <div className="sbros-graphic-pillars">
-            {pillars.map((item, index) => (
-              <div className="sbros-graphic-pillar" key={item.title}>
-                <span className="sbros-graphic-pillar-number">
-                  0{index + 1}
-                </span>
+          <div className="sg-pillar-grid">
+            {pillars.map((item) => (
+              <article className="sg-pillar-card" key={item.number}>
+                <div className="sg-pillar-top">
+                  <span className="sg-pillar-icon">{item.icon}</span>
+                  <span className="sg-pillar-number">{item.number}</span>
+                </div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="sbros-graphic-services" id="graphic-services">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-section-heading">
-            <div>
-              <span className="sbros-graphic-eyebrow">WHAT WE CREATE</span>
-              <h2>
-                Graphic Design Services
-                <span> For Your Business</span>
-              </h2>
-            </div>
-
-            <p>
-              From the first concept to the final artwork, our
-              creative solutions help your business look professional
-              and communicate with confidence.
-            </p>
-          </div>
-
-          <div className="sbros-graphic-service-grid">
-            {services.map((service) => (
-              <article
-                className="sbros-graphic-service-card"
-                key={service.number}
-              >
-                <div className="sbros-graphic-card-top">
-                  <span className="sbros-graphic-service-icon">
-                    {service.icon}
-                  </span>
-                  <span className="sbros-graphic-service-number">
-                    {service.number}
-                  </span>
-                </div>
-
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-                <span className="sbros-graphic-card-line" />
+                <span className="sg-pillar-arrow">↗</span>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* WHY CHOOSE US */}
-      <section className="sbros-graphic-why">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-why-grid">
-            <div className="sbros-graphic-why-visual">
-              <div
-                className="sbros-graphic-brand-panel"
-                style={{
-                  transition: "background 0.4s ease",
-                  ...(theme ? { background: theme.background } : {}),
-                }}
-              >
-                <span
-                  className="sbros-graphic-panel-label"
-                  style={{
-                    transition: "color 0.4s ease",
-                    ...(theme ? { color: theme.label } : {}),
-                  }}
-                >
-                  SBROS TECH · CREATIVE STUDIO
-                </span>
-
-                <div
-                  className="sbros-graphic-brand-mark"
-                  style={{
-                    transition: "background 0.4s ease, color 0.4s ease",
-                    ...(theme
-                      ? { background: theme.markBg, color: theme.markColor }
-                      : {}),
-                  }}
-                >
-                  B
-                </div>
-
-                <span
-                  className="sbros-graphic-panel-line"
-                  style={{
-                    transition: "background 0.4s ease",
-                    ...(theme ? { background: theme.line } : {}),
-                  }}
-                />
-
-                <h3
-                  style={{
-                    transition: "color 0.4s ease",
-                    ...(theme ? { color: theme.text } : {}),
-                  }}
-                >
-                  Make Your Brand
-                </h3>
-                <h3
-                  className="sbros-graphic-panel-highlight"
-                  style={{
-                    transition: "color 0.4s ease",
-                    ...(theme ? { color: theme.highlight } : {}),
-                  }}
-                >
-                  Impossible to Ignore.
-                </h3>
-
-                <div className="sbros-graphic-colour-swatches">
-                  {panelThemes.map((item, index) => (
-                    <span
-                      key={item.name}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Change colour theme to ${item.name}`}
-                      aria-pressed={activeTheme === index}
-                      onClick={() => handleSwatchClick(index)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          handleSwatchClick(index);
-                        }
-                      }}
-                      style={{
-                        cursor: "pointer",
-                        background: item.swatch,
-                        transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                        transform:
-                          activeTheme === index ? "scale(1.12)" : undefined,
-                        boxShadow:
-                          activeTheme === index
-                            ? "0 0 0 3px rgba(60, 180, 240, 0.9)"
-                            : undefined,
-                      }}
-                    />
-                  ))}
-                </div>
-              </div>
-
-              <div className="sbros-graphic-floating-label">
-                <span>✦</span> Ideas Made Visual
-              </div>
-            </div>
-
-            <div className="sbros-graphic-why-content">
-              <span className="sbros-graphic-eyebrow">WHY SBROS TECH</span>
-
+      {/* SERVICES */}
+      <section className="sg-services" id="graphic-services">
+        <div className="sg-container">
+          <div className="sg-section-heading">
+            <div>
+              <span className="sg-eyebrow">OUR CREATIVE CAPABILITIES</span>
               <h2>
-                Creative Solutions.
-                <span> Consistent Quality.</span>
+                Graphic Design Services
+                <span> For Every Brand.</span>
               </h2>
+            </div>
+            <p>
+              From creative concepts to final artwork, we create visual
+              solutions that help your business communicate effectively
+              across digital and print platforms.
+            </p>
+          </div>
 
-              <p>
-                We combine creativity, attention to detail and your
-                business objectives to produce designs that represent
-                your brand professionally.
-              </p>
-
-              <div className="sbros-graphic-benefits">
-                <div className="sbros-graphic-benefit">
-                  <span>✓</span>
-                  <div>
-                    <h3>Brand-Focused Creativity</h3>
-                    <p>Designs aligned with your identity and goals.</p>
-                  </div>
+          <div className="sg-service-grid">
+            {services.map((service) => (
+              <article className="sg-service-card" key={service.number}>
+                <div className="sg-service-card-top">
+                  <span className="sg-service-icon">{service.icon}</span>
+                  <span className="sg-service-number">{service.number}</span>
                 </div>
+                <span className="sg-service-tag">{service.tag}</span>
+                <h3>{service.title}</h3>
+                <h4>{service.subtitle}</h4>
+                <p>{service.description}</p>
+                <Link
+                  href="/contact-us"
+                  className="sg-service-link"
+                  aria-label={`Enquire about ${service.title}`}
+                >
+                  Discuss this service <span>↗</span>
+                </Link>
+                <span className="sg-service-decoration">{service.icon}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <div className="sbros-graphic-benefit">
-                  <span>✓</span>
-                  <div>
-                    <h3>Professional Visual Quality</h3>
-                    <p>Clean layouts and thoughtful design details.</p>
-                  </div>
-                </div>
-
-                <div className="sbros-graphic-benefit">
-                  <span>✓</span>
-                  <div>
-                    <h3>Digital &amp; Print Designs</h3>
-                    <p>Artwork prepared for your intended use.</p>
-                  </div>
-                </div>
-
-                <div className="sbros-graphic-benefit">
-                  <span>✓</span>
-                  <div>
-                    <h3>Collaborative Approach</h3>
-                    <p>Your feedback remains part of the process.</p>
-                  </div>
-                </div>
+      {/* BRAND EXPERIENCE */}
+      <section className="sg-brand-section">
+        <div className="sg-container sg-brand-grid">
+          <div className="sg-brand-visual">
+            <div
+              className="sg-brand-panel"
+              style={{ background: selectedTheme.background }}
+            >
+              <div className="sg-brand-panel-top">
+                <span>SBROS TECH · BRAND STUDIO</span>
+                <span>✳</span>
               </div>
 
-              <Link
-                href="/contact-us"
-                className="sbros-graphic-btn sbros-graphic-btn-primary"
-              >
-                Work With Us <span>↗</span>
-              </Link>
+              <div className="sg-brand-symbol">B<span>.</span></div>
+
+              <div className="sg-brand-panel-copy">
+                <span>YOUR BRAND. YOUR STORY.</span>
+                <h3>
+                  Make Your Brand
+                  <strong style={{ color: selectedTheme.accent }}>
+                    Impossible to Ignore.
+                  </strong>
+                </h3>
+              </div>
+
+              <div className="sg-brand-panel-bottom">
+                <span>VISUAL IDENTITY</span>
+                <span>EST. SBROS TECH</span>
+              </div>
             </div>
+
+            <div className="sg-theme-picker">
+              <span>EXPLORE BRAND COLOURS</span>
+              <div className="sg-theme-options">
+                {themes.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.name}
+                    aria-label={`Preview ${item.name} theme`}
+                    aria-pressed={activeTheme === index}
+                    title={item.name}
+                    className={activeTheme === index ? "active" : ""}
+                    style={{ background: item.color }}
+                    onClick={() => setActiveTheme(index)}
+                  />
+                ))}
+              </div>
+              <strong>{selectedTheme.name}</strong>
+            </div>
+          </div>
+
+          <div className="sg-brand-content">
+            <span className="sg-eyebrow">WHY SBROS TECH?</span>
+            <h2>
+              Creative Solutions.
+              <span> Consistent Quality.</span>
+            </h2>
+            <p>
+              Choosing the right graphic design partner helps your business
+              maintain a professional and consistent brand identity. At SBros
+              Tech, we combine creativity, attention to detail and your
+              business objectives to create meaningful designs.
+            </p>
+
+            <div className="sg-benefit-list">
+              <div>
+                <span>01</span>
+                <section>
+                  <h3>Brand-Focused Creativity</h3>
+                  <p>Designs that reflect your identity, message and goals.</p>
+                </section>
+              </div>
+              <div>
+                <span>02</span>
+                <section>
+                  <h3>Professional Visual Quality</h3>
+                  <p>Clean layouts and thoughtful design details.</p>
+                </section>
+              </div>
+              <div>
+                <span>03</span>
+                <section>
+                  <h3>Digital and Print Designs</h3>
+                  <p>Artwork prepared for your intended requirements.</p>
+                </section>
+              </div>
+              <div>
+                <span>04</span>
+                <section>
+                  <h3>Collaborative Approach</h3>
+                  <p>Your ideas and feedback remain part of the process.</p>
+                </section>
+              </div>
+            </div>
+
+            <Link href="/contact-us" className="sg-text-link">
+              Create with SBros Tech <span>↗</span>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* DELIVERABLES */}
-      <section className="sbros-graphic-deliver">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-section-heading sbros-graphic-center">
-            <div>
-              <span className="sbros-graphic-eyebrow">WHAT YOU GET</span>
-              <h2>
-                Everything You Need,
-                <span> Ready To Use</span>
-              </h2>
-            </div>
-
+      <section className="sg-deliverables">
+        <div className="sg-container">
+          <div className="sg-deliver-heading">
+            <span className="sg-eyebrow">THE FINISHING TOUCH</span>
+            <h2>
+              Your Designs.
+              <span> Ready for the Real World.</span>
+            </h2>
             <p>
-              Every project is delivered in the right formats so you
-              can use your designs immediately, online or in print.
+              We prepare approved designs in suitable formats so you can use
+              them across different platforms, online and in print.
             </p>
           </div>
 
-          <div className="sbros-graphic-deliver-grid">
+          <div className="sg-deliver-grid">
             {deliverables.map((item) => (
-              <div className="sbros-graphic-deliver-item" key={item.title}>
-                <span className="sbros-graphic-deliver-icon">✓</span>
+              <article className="sg-deliver-card" key={item.number}>
+                <span className="sg-deliver-number">{item.number}</span>
+                <span className="sg-deliver-icon">{item.icon}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* PROCESS */}
-      <section className="sbros-graphic-process">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-process-heading">
-            <span className="sbros-graphic-eyebrow">
-              OUR CREATIVE WORKFLOW
-            </span>
-
+      <section className="sg-process">
+        <div className="sg-container">
+          <div className="sg-process-heading">
+            <span className="sg-eyebrow">FROM CONCEPT TO CREATION</span>
             <h2>
-              From Your Idea
-              <span> To The Final Design</span>
+              A Creative Process.
+              <span> A Clear Direction.</span>
             </h2>
-
             <p>
-              A clear, collaborative process helps keep your project
-              organised from the initial discussion to delivery.
+              A clear, collaborative process helps keep your project organised
+              from the initial discussion to final delivery.
             </p>
           </div>
 
-          <div className="sbros-graphic-process-grid">
+          <div className="sg-process-grid">
             {process.map((step) => (
-              <article
-                className="sbros-graphic-process-card"
-                key={step.number}
-              >
-                <span className="sbros-graphic-process-number">
-                  {step.number}
-                </span>
-
-                <span className="sbros-graphic-process-dot" />
-
+              <article className="sg-process-card" key={step.number}>
+                <div className="sg-process-number">{step.number}</div>
+                <span className="sg-process-line" />
                 <h3>{step.title}</h3>
                 <p>{step.description}</p>
               </article>
@@ -608,38 +589,93 @@ export default function Graphic() {
         </div>
       </section>
 
-      {/* FINAL CTA */}
-      <section className="sbros-graphic-cta">
-        <div className="sbros-graphic-container">
-          <div className="sbros-graphic-cta-inner">
-            <div className="sbros-graphic-cta-decoration">✳</div>
-
-            <div className="sbros-graphic-cta-content">
-              <span className="sbros-graphic-eyebrow">
-                LET&apos;S CREATE SOMETHING GREAT
-              </span>
-
-              <h2>
-                Ready to Elevate
-                <span> Your Brand Identity?</span>
-              </h2>
-
-              <p>
-                Share your ideas with SBros Tech. Let&apos;s create
-                thoughtful, professional visuals that help your
-                business make a lasting impression.
-              </p>
-            </div>
-
-            <Link
-              href="/contact-us"
-              className="sbros-graphic-btn sbros-graphic-btn-light"
-            >
-              Get In Touch <span>↗</span>
+      {/* LOCAL SEO */}
+      <section className="sg-local">
+        <div className="sg-container sg-local-inner">
+          <div className="sg-local-symbol">✳</div>
+          <div>
+            <span className="sg-eyebrow">LOCAL CREATIVE PARTNER</span>
+            <h2>
+              Graphic Design Services in
+              <span> Nagercoil & Kanyakumari.</span>
+            </h2>
+            <p>
+              SBros Tech provides graphic design services for businesses
+              looking to build a strong and consistent brand identity. From
+              logo and branding to social media creatives, brochures, posters
+              and packaging designs, we help turn your ideas into professional
+              visuals.
+            </p>
+            <p>
+              We serve businesses in Nagercoil, Kanyakumari and surrounding
+              areas with creative design solutions based on their requirements.
+              Whether you are launching a new business or refreshing your
+              existing brand, our team is ready to help.
+            </p>
+            <Link href="/contact-us" className="sg-btn sg-btn-primary">
+              Talk About Your Project <span>↗</span>
             </Link>
           </div>
         </div>
       </section>
-    </div>
+
+      {/* FAQ */}
+      <section className="sg-faq">
+        <div className="sg-container sg-faq-grid">
+          <div className="sg-faq-intro">
+            <span className="sg-eyebrow">NEED TO KNOW?</span>
+            <h2>
+              Frequently Asked
+              <span> Questions.</span>
+            </h2>
+            <p>
+              Find answers to common questions about our graphic design
+              services, branding and project delivery.
+            </p>
+            <div className="sg-faq-contact">
+              <span>Still have questions?</span>
+              <Link href="/contact-us">Talk to our team ↗</Link>
+            </div>
+          </div>
+
+          <div className="sg-faq-content">
+            {faqGroups.map((group, groupIndex) => (
+              <div className="sg-faq-group" key={group.category}>
+                <h3>
+                  <span>0{groupIndex + 1}</span>
+                  {group.category}
+                </h3>
+
+                {group.questions.map((item, questionIndex) => {
+                  const id = `${groupIndex}-${questionIndex}`;
+                  const isOpen = activeFaq === id;
+
+                  return (
+                    <div
+                      className={`sg-faq-item ${isOpen ? "is-open" : ""}`}
+                      key={item.question}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        onClick={() => toggleFaq(id)}
+                      >
+                        <span>{item.question}</span>
+                        <i>{isOpen ? "−" : "+"}</i>
+                      </button>
+                      <div className="sg-faq-answer">
+                        <p>{item.answer}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+     
+    </main>
   );
 }

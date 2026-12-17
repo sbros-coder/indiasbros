@@ -34,11 +34,11 @@ const whyPoints: [string, string][] = [
   ["Reliable Team Support", "Get guidance from the SBros Tech team regarding available ERP features and business requirements."],
 ];
 
-const faqs: { group: string; items: [string, string][] }[] = [
+const faqs: { group: string; items: [string, React.ReactNode][] }[] = [
   {
     group: "ERP Software Basics",
     items: [
-      ["How can I find the right ERP solution for my business?", "You can contact the SBros Tech team to discuss your business requirements and understand which available ERP features may be suitable for your operations."],
+      ["How can I find the right ERP solution for my business?", <>Discuss your business requirements with our team and understand which ERP features may suit your operations. <Link href="/contact-us" className="sbros-erp-faq-contact">Contact Us <span aria-hidden="true">→</span></Link></>],
       ["What is ERP Software?", "ERP Software, also known as Enterprise Resource Planning Software, is a business management system that connects different business functions, such as HR, sales, procurement, finance and recruitment, through an integrated platform."],
       ["Is ERP software suitable for small businesses?", "Yes. ERP Software for Small Businesses can help organise daily activities, maintain business records and manage operations more efficiently."],
     ],
@@ -46,7 +46,7 @@ const faqs: { group: string; items: [string, string][] }[] = [
   {
     group: "ERP Features and Benefits",
     items: [
-      ["What features should I look for in an ERP system?", "You can contact the SBros Tech team to understand the available ERP modules and identify the functions that match your business requirements."],
+      ["What features should I look for in an ERP system?", <>Discuss the modules and functions that match your business requirements with our team. <Link href="/contact-us" className="sbros-erp-faq-contact">Contact Us <span aria-hidden="true">→</span></Link></>],
       ["Can ERP software manage sales and procurement?", "Yes. ERP software can help manage sales activities, quotations, sales orders, suppliers, purchase orders and procurement workflows."],
       ["How does ERP software improve business operations?", "ERP software connects important business activities, reduces separate record-keeping and helps teams access organised business information."],
     ],
@@ -54,12 +54,25 @@ const faqs: { group: string; items: [string, string][] }[] = [
   {
     group: "ERP Implementation and Business Support",
     items: [
-      ["How can I get started with ERP solutions from SBros Tech?", "Contact the SBros Tech team and share your business requirements. The team can guide you regarding the available ERP solutions and the next steps."],
+      ["How can I get started with ERP solutions from SBros Tech?", <>Share your business requirements with SBros Tech to learn about suitable ERP solutions and the next steps. <Link href="/contact-us" className="sbros-erp-faq-contact">Contact Us <span aria-hidden="true">→</span></Link></>],
       ["Can ERP software help manage multiple departments?", "Yes. ERP systems can bring information from different departments together, helping businesses coordinate their activities through an integrated platform."],
       ["Can ERP software support a growing business?", "ERP software can help growing businesses organise their operations and manage increasing business information through a structured system."],
     ],
   },
 ];
+
+// Highlight one keyword only in the first question of each FAQ group.
+const renderFaqQuestion = (question: string, groupIndex: number, questionIndex: number) => {
+  if (questionIndex !== 0) return question;
+
+  const highlightedQuestions = [
+    <>How can I find the right ERP solution for my business?</>,
+    <>What features should I look for in an ERP system?</>,
+    <>How can I get started with ERP solutions from SBros Tech?</>,
+  ];
+
+  return highlightedQuestions[groupIndex] ?? question;
+};
 
 const bars: [number, number, number][] = [
   [190, 300, 34], [216, 286, 48], [242, 270, 64], [268, 278, 56], [294, 256, 78],
@@ -452,47 +465,61 @@ export default function ErpSolutions() {
       </section>
 
       {/* FAQ (one open at a time) */}
-      <section className="sbros-erp-section sbros-erp-alt">
+      <section className="sbros-erp-section sbros-erp-alt sbros-erp-faq-section">
         <div className="sbros-erp-container sbros-erp-faq-wrap">
-          <SectionHead eyebrow="FAQ" title="Frequently Asked" accent="Questions" />
-          {faqs.map((g, gi) => (
-            <div key={g.group} className="sbros-erp-faq">
-              <h3>{g.group}</h3>
-              {g.items.map(([q, a], qi) => {
-                const faqId = `${gi}-${qi}`;
-                return (
-                  <details key={faqId} open={activeFaq === faqId}>
-                    <summary
-                      onClick={(e) => {
-                        e.preventDefault();
-                        toggleFaq(faqId);
-                      }}
-                    >
-                      {q}
-                    </summary>
-                    <p>{a}</p>
-                  </details>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
+          <SectionHead
+            eyebrow="FAQ"
+            title="Frequently Asked"
+            accent="Questions"
+            text="Find answers to common questions about ERP software, its features and implementation."
+          />
 
-      {/* CTA */}
-      <section className="sbros-erp-cta">
-        <div className="sbros-erp-container">
-          <div className="sbros-erp-cta-box">
-            <h2>Manage Your Business Operations with ERP Software Solutions</h2>
-            <p>
-              Bring important business activities together with ERP Software Solutions from SBros Tech. Get in touch with the team to understand the available ERP features and find a suitable solution for your business requirements.
-            </p>
-            <Link href="/contact-us" className="sbros-erp-btn">
-              Contact SBros Tech
-            </Link>
+          <div className="sbros-erp-faq-grid">
+            {faqs.map((g, gi) => (
+              <article key={g.group} className="sbros-erp-faq-card">
+                <div className="sbros-erp-faq-card-head">
+                  <span className="sbros-erp-faq-number">0{gi + 1}</span>
+                  <h3>{g.group}</h3>
+                </div>
+
+                <div className="sbros-erp-faq-list">
+                  {g.items.map(([q, a], qi) => {
+                    const faqId = `${gi}-${qi}`;
+                    const isOpen = activeFaq === faqId;
+
+                    return (
+                      <details
+                        key={faqId}
+                        className={`sbros-erp-faq-item ${isOpen ? "is-open" : ""}`}
+                        open={isOpen}
+                      >
+                        <summary
+                          onClick={(e) => {
+                            e.preventDefault();
+                            toggleFaq(faqId);
+                          }}
+                        >
+                          <span className="sbros-erp-faq-question">
+                            {renderFaqQuestion(q, gi, qi)}
+                          </span>
+                          <span className="sbros-erp-faq-toggle" aria-hidden="true">
+                            {isOpen ? "−" : "+"}
+                          </span>
+                        </summary>
+                        <div className="sbros-erp-faq-answer">
+                          <p>{a}</p>
+                        </div>
+                      </details>
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
+
+     
     </div>
   );
 }

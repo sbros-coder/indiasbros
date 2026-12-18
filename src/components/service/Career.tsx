@@ -3,7 +3,7 @@
 import React, { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import ReCAPTCHA from "react-google-recaptcha";
-// import "./career.scss";
+// import "./Career.scss";
 
 /* =========================================================
    EMAILJS CONFIGURATION
@@ -30,44 +30,186 @@ interface CareerForm {
   message: string;
 }
 
+/* =========================================================
+   CONTENT
+========================================================= */
+
+const brandTags = ["INNOVATION", "TEAMWORK", "GROWTH"];
+
+const values = [
+  {
+    icon: "book",
+    number: "01",
+    title: "Continuous Learning",
+    description:
+      "Learn new skills, improve your knowledge and explore opportunities to develop your career.",
+  },
+  {
+    icon: "users",
+    number: "02",
+    title: "Team Collaboration",
+    description:
+      "Work with team members, share ideas and achieve better results through teamwork.",
+  },
+  {
+    icon: "trend",
+    number: "03",
+    title: "Career Development",
+    description:
+      "Take on new challenges, gain experience and move forward in your professional journey.",
+  },
+];
+
 const jobPositions = [
   {
     number: "01",
-    title: "Python Developer",
+    icon: "megaphone",
+    title: "Marketing Manager",
     type: "Full Time",
-    category: "Software Development",
+    department: "Digital Marketing",
     description:
-      "Build reliable applications, develop backend solutions, and work with our team to deliver quality software.",
-    skills: ["Python", "Problem Solving", "Development"],
+      "Plan and manage marketing strategies, lead marketing campaigns and improve brand visibility. Use your leadership and marketing skills to develop effective strategies and support business growth.",
+    skills: ["Marketing Strategy", "Leadership", "Campaign Management"],
   },
   {
     number: "02",
-    title: "Customer Service Representative",
+    icon: "briefcase",
+    title: "Business Development Executive",
     type: "Full Time",
-    category: "Customer Support",
+    department: "Business Development",
     description:
-      "Assist customers, understand their requirements, and deliver a professional and helpful customer experience.",
-    skills: ["Communication", "Customer Care", "Teamwork"],
+      "Identify new business opportunities, connect with potential clients and build strong business relationships. Help the company grow by understanding customer requirements and promoting our services.",
+    skills: ["Communication", "Sales", "Client Relationship"],
   },
   {
     number: "03",
-    title: "Digital Marketing Executive",
+    icon: "store",
+    title: "Shop Keeper",
     type: "Full Time",
-    category: "Digital Marketing",
+    department: "Retail Operations",
     description:
-      "Support digital campaigns, create marketing strategies, and help strengthen our clients' online presence.",
-    skills: ["Digital Marketing", "Creativity", "Analytics"],
+      "Manage daily shop activities, assist customers and maintain product displays. Handle sales, manage stock and ensure a smooth shopping experience for customers.",
+    skills: ["Customer Service", "Stock Management", "Sales"],
   },
   {
     number: "04",
-    title: "CCTV Technician",
+    icon: "network",
+    title: "Networking Engineer",
     type: "Full Time",
-    category: "Security Systems",
+    department: "Networking & IT Support",
     description:
-      "Install, configure, and maintain CCTV cameras and security systems while ensuring reliable performance.",
-    skills: ["Installation", "Troubleshooting", "Networking"],
+      "Install, configure and maintain computer networks and networking equipment. Troubleshoot network issues, monitor connectivity and help ensure reliable network performance.",
+    skills: ["Networking", "Troubleshooting", "Network Configuration"],
   },
 ];
+
+const steps = [
+  {
+    number: "01",
+    title: "Tell Us About Yourself",
+    description:
+      "Share your basic contact details and information about your skills and experience.",
+  },
+  {
+    number: "02",
+    title: "Choose Your Opportunity",
+    description:
+      "Select the job position that best matches your interests and qualifications.",
+  },
+  {
+    number: "03",
+    title: "Start the Conversation",
+    description:
+      "Submit your enquiry and connect with our team about the next steps in your career.",
+  },
+];
+
+/* =========================================================
+   ICONS
+========================================================= */
+
+function CareerIcon({ type }: { type: string }) {
+  const common = {
+    width: 28,
+    height: 28,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 1.7,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  switch (type) {
+    case "book":
+      return (
+        <svg {...common}>
+          <path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z" />
+          <path d="M4 19a2 2 0 0 1 2-2h13M9 8h6" />
+        </svg>
+      );
+    case "users":
+      return (
+        <svg {...common}>
+          <circle cx="9" cy="8" r="3.2" />
+          <path d="M3 20a6 6 0 0 1 12 0M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.5a6 6 0 0 1 3 5.5" />
+        </svg>
+      );
+    case "trend":
+      return (
+        <svg {...common}>
+          <path d="M3 17 9 11l4 4 8-8" />
+          <path d="M15 7h6v6" />
+        </svg>
+      );
+    case "megaphone":
+      return (
+        <svg {...common}>
+          <path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1Z" />
+          <path d="M19 9a4 4 0 0 1 0 6M7 15l1 5h3l-1-4.5" />
+        </svg>
+      );
+    case "briefcase":
+      return (
+        <svg {...common}>
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18" />
+        </svg>
+      );
+    case "store":
+      return (
+        <svg {...common}>
+          <path d="M4 9 5.5 4h13L20 9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 12v8h14v-8M10 20v-5h4v5" />
+        </svg>
+      );
+    case "network":
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="5" cy="19" r="2" />
+          <circle cx="19" cy="19" r="2" />
+          <path d="M12 7v5M12 12 6 17.5M12 12l6 5.5" />
+        </svg>
+      );
+    case "spark":
+      return (
+        <svg {...common}>
+          <path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3" />
+        </svg>
+      );
+    default:
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      );
+  }
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
 
 const Career = () => {
   const captchaRef = useRef<ReCAPTCHA>(null);
@@ -97,14 +239,10 @@ const Career = () => {
     });
   };
 
-  /* =========================================================
-     FORM INPUT HANDLER
-  ========================================================= */
+  /* ---------- Form input handler ---------- */
 
   const handleChange = (
-    event: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement
-    >
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = event.target;
 
@@ -117,13 +255,9 @@ const Career = () => {
     setErrorMessage("");
   };
 
-  /* =========================================================
-     EMAILJS FORM SUBMISSION
-  ========================================================= */
+  /* ---------- EmailJS submission ---------- */
 
-  const handleSubmit = async (
-    event: React.FormEvent<HTMLFormElement>
-  ) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
     if (isSending) return;
@@ -213,274 +347,252 @@ const Career = () => {
   };
 
   return (
-    <div className="sbros-career-page">
-      {/* Introduction */}
-      <section className="sbros-career-intro">
-        <div className="container">
-          <div className="sbros-career-intro-inner">
-            <div className="sbros-career-intro-content">
-              <span className="sbros-career-eyebrow">
-                BUILD YOUR FUTURE WITH US
+    <div className="sbros-career">
+      {/* 1. HERO / INTRODUCTION */}
+      <section className="sbros-career__hero">
+        <div className="sbros-career__container sbros-career__hero-grid">
+          <div className="sbros-career__hero-content">
+            <span className="sbros-career__eyebrow">
+              <span />
+              BUILD YOUR FUTURE WITH US
+            </span>
+
+            <h1>
+              Join Our Team at
+              <span> SBros Tech Pvt Ltd!</span>
+            </h1>
+
+            <p className="sbros-career__lead">
+              Turn your passion into a career with SBros Tech. Learn new
+              skills, work on meaningful projects and grow with a team that
+              values innovation and teamwork.
+            </p>
+
+            <p>
+              At SBros Tech Pvt Ltd, we focus on Digital Marketing, Software
+              Development, Graphic Design, Web Design and Development, CCTV
+              Installation and Security Systems.
+            </p>
+
+            <p>
+              We are looking for talented and motivated people who are ready
+              to learn, take on new challenges and contribute to our
+              projects. If you are looking for a new career opportunity, we
+              would love to hear from you.
+            </p>
+
+            <a href="#career-openings" className="sbros-career__button">
+              Explore Open Positions
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div className="sbros-career__hero-visual">
+            <span className="sbros-career__orbit sbros-career__orbit--one" aria-hidden="true" />
+            <span className="sbros-career__orbit sbros-career__orbit--two" aria-hidden="true" />
+
+            <span className="sbros-career__float sbros-career__float--one" aria-hidden="true">
+              <CareerIcon type="users" />
+            </span>
+            <span className="sbros-career__float sbros-career__float--two" aria-hidden="true">
+              <CareerIcon type="trend" />
+            </span>
+            <span className="sbros-career__float sbros-career__float--three" aria-hidden="true">
+              <CareerIcon type="book" />
+            </span>
+
+            <div className="sbros-career__card">
+              <span className="sbros-career__card-icon">
+                <CareerIcon type="spark" />
+              </span>
+
+              <span className="sbros-career__card-label">
+                YOUR NEXT CHAPTER STARTS HERE
               </span>
 
               <h2>
-                Join Our Team at{" "}
-                <span>SBros Tech Pvt Ltd!</span>
+                Grow Your Talent.
+                <span> Shape Your Future.</span>
               </h2>
 
-              <p className="sbros-career-lead">
-                Turn your passion into progress. Build your skills,
-                work on meaningful projects, and grow with a team
-                that believes in innovation and collaboration.
+              <p>
+                Bring your ideas, improve your skills and build your career
+                with SBros Tech. We believe in creating opportunities where
+                people can learn, work together and develop their
+                professional skills.
               </p>
 
-              <p className="sbros-career-description">
-                At SBros Tech Pvt Ltd, we work with a focus on
-                innovation, teamwork, and continuous growth. Our
-                services include Digital Marketing, Software
-                Development, Graphic Design, Web Design and
-                Development, CCTV Installation, and Security Systems.
-              </p>
-
-              <p className="sbros-career-description">
-                We are looking for talented and passionate people
-                who are ready to learn, take on new challenges, and
-                contribute to exciting projects. If you are ready
-                for your next career opportunity, we would love to
-                hear from you.
-              </p>
-
-              <a href="#career-openings" className="sbros-career-primary-btn">
-                Explore Open Positions
-                <span aria-hidden="true">→</span>
-              </a>
+              <ul className="sbros-career__card-tags">
+                {brandTags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
             </div>
+          </div>
+        </div>
+      </section>
 
-            <div className="sbros-career-visual">
-              <div className="sbros-career-visual-card">
-                <div className="sbros-career-visual-icon">
-                  <span aria-hidden="true">✦</span>
-                </div>
-
-                <span className="sbros-career-visual-label">
-                  YOUR NEXT CHAPTER STARTS HERE
+      {/* 2. VALUES */}
+      <section className="sbros-career__values">
+        <div className="sbros-career__container">
+          <div className="sbros-career__values-grid">
+            {values.map((item) => (
+              <article className="sbros-career__value" key={item.title}>
+                <span className="sbros-career__value-icon">
+                  <CareerIcon type={item.icon} />
                 </span>
-
-                <h3>
-                  Grow Your Talent.
-                  <br />
-                  Shape Your Future.
-                </h3>
-
-                <p>
-                  Bring your ideas, develop your skills, and make
-                  an impact with SBros Tech.
-                </p>
-
-                <div className="sbros-career-visual-line" />
-
-                <div className="sbros-career-visual-footer">
-                  <span>INNOVATION</span>
-                  <span>•</span>
-                  <span>TEAMWORK</span>
-                  <span>•</span>
-                  <span>GROWTH</span>
+                <div>
+                  <small>{item.number}</small>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="sbros-career-values">
-        <div className="container">
-          <div className="sbros-career-values-grid">
-            <div className="sbros-career-value">
-              <span className="sbros-career-value-icon">01</span>
-              <div>
-                <h3>Continuous Learning</h3>
-                <p>Develop your skills and expand your knowledge.</p>
-              </div>
-            </div>
-
-            <div className="sbros-career-value">
-              <span className="sbros-career-value-icon">02</span>
-              <div>
-                <h3>Team Collaboration</h3>
-                <p>Work together and turn great ideas into results.</p>
-              </div>
-            </div>
-
-            <div className="sbros-career-value">
-              <span className="sbros-career-value-icon">03</span>
-              <div>
-                <h3>Career Development</h3>
-                <p>Take on challenges that help you move forward.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Open Positions */}
-      <section
-        className="sbros-career-openings"
-        id="career-openings"
-      >
-        <div className="container">
-          <div className="sbros-career-section-heading">
-            <span className="sbros-career-eyebrow">
+      {/* 3. OPEN POSITIONS */}
+      <section className="sbros-career__openings" id="career-openings">
+        <div className="sbros-career__container">
+          <div className="sbros-career__heading">
+            <span className="sbros-career__eyebrow">
+              <span />
               CAREER OPPORTUNITIES
+              <span />
             </span>
-
             <h2>
-              Find Your <span>Place With Us</span>
+              Find Your
+              <span> Place With Us</span>
             </h2>
-
             <p>
-              Explore our current openings and take the next step
-              towards a rewarding career at SBros Tech.
+              Explore our current job openings at SBros Tech. Find a position
+              that matches your skills, experience and interests, and take
+              the next step in your career.
             </p>
           </div>
 
-          <div className="sbros-career-jobs-grid">
+          <div className="sbros-career__jobs">
             {jobPositions.map((job) => (
-              <article
-                className="sbros-career-job-card"
-                key={job.number}
-              >
-                <div className="sbros-career-job-top">
-                  <span className="sbros-career-job-number">
-                    {job.number}
-                  </span>
+              <article className="sbros-career__job" key={job.number}>
+                <span className="sbros-career__job-ghost" aria-hidden="true">
+                  {job.number}
+                </span>
 
-                  <span className="sbros-career-job-type">
-                    {job.type}
+                <div className="sbros-career__job-top">
+                  <span className="sbros-career__job-icon">
+                    <CareerIcon type={job.icon} />
+                  </span>
+                  <span className="sbros-career__job-type">
+                    Job Type: {job.type}
                   </span>
                 </div>
 
-                <span className="sbros-career-job-category">
-                  {job.category}
+                <span className="sbros-career__job-dept">
+                  Department: {job.department}
                 </span>
-
                 <h3>{job.title}</h3>
+                <p className="sbros-career__job-desc">{job.description}</p>
 
-                <p className="sbros-career-job-description">
-                  {job.description}
-                </p>
-
-                <div className="sbros-career-skills">
-                  {job.skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
-                  ))}
+                <div className="sbros-career__job-skills">
+                  <small>Skills</small>
+                  <ul>
+                    {job.skills.map((skill) => (
+                      <li key={skill}>{skill}</li>
+                    ))}
+                  </ul>
                 </div>
 
                 <button
                   type="button"
-                  className="sbros-career-apply-btn"
+                  className="sbros-career__apply"
                   onClick={() => handleApply(job.title)}
                 >
-                  Apply for this role
+                  Apply for This Role
                   <span aria-hidden="true">↗</span>
                 </button>
               </article>
             ))}
           </div>
 
-          <div className="sbros-career-note">
+          <div className="sbros-career__note">
             <div>
-              <h3>Don&apos;t see the right role?</h3>
+              <h3>Don&apos;t See the Right Role?</h3>
               <p>
-                Tell us about your skills and interests. We would
-                be happy to hear from you.
+                We are always interested in hearing from talented people.
+                Tell us about your skills, experience and career interests.
+                Our team would be happy to hear from you.
               </p>
             </div>
 
-            <a href="#career-appointment">
-              Contact Our Team <span aria-hidden="true">→</span>
+            <a href="#career-appointment" className="sbros-career__button sbros-career__button--light">
+              Contact Our Team
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* Appointment / Application Form */}
-      <section
-        className="sbros-career-appointment"
-        id="career-appointment"
-      >
-        <div className="container">
-          <div className="sbros-career-form-layout">
-            <div className="sbros-career-form-info">
-              <span className="sbros-career-eyebrow">
-                TAKE THE NEXT STEP
-              </span>
+      {/* 4. APPLICATION FORM */}
+      <section className="sbros-career__apply-section" id="career-appointment">
+        <div className="sbros-career__container sbros-career__form-layout">
+          <div className="sbros-career__form-info">
+            <span className="sbros-career__eyebrow">
+              <span />
+              TAKE THE NEXT STEP
+            </span>
 
-              <h2>
-                Let&apos;s Talk About Your{" "}
-                <span>Future.</span>
-              </h2>
+            <h2>
+              Let&apos;s Talk About
+              <span> Your Future.</span>
+            </h2>
 
-              <p>
-                Interested in joining SBros Tech? Share your details
-                and the role you are interested in. Our team can
-                review your enquiry and follow up with you.
-              </p>
+            <p>
+              Interested in starting your career with SBros Tech? Share your
+              details and let us know which position you are interested in.
+              Our team can review your application and get in touch with you.
+            </p>
 
-              <div className="sbros-career-contact-item">
-                <span className="sbros-career-contact-icon">01</span>
-                <div>
-                  <h3>Tell Us About Yourself</h3>
-                  <p>Share your contact details and interests.</p>
-                </div>
-              </div>
+            <ol className="sbros-career__steps">
+              {steps.map((step) => (
+                <li key={step.number}>
+                  <span className="sbros-career__step-number">
+                    {step.number}
+                  </span>
+                  <div>
+                    <h3>{step.title}</h3>
+                    <p>{step.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-              <div className="sbros-career-contact-item">
-                <span className="sbros-career-contact-icon">02</span>
-                <div>
-                  <h3>Choose Your Opportunity</h3>
-                  <p>Tell us which position suits your skills.</p>
-                </div>
-              </div>
-
-              <div className="sbros-career-contact-item">
-                <span className="sbros-career-contact-icon">03</span>
-                <div>
-                  <h3>Start the Conversation</h3>
-                  <p>Submit your enquiry to get in touch.</p>
-                </div>
-              </div>
+          <div className="sbros-career__form-card">
+            <div className="sbros-career__form-heading">
+              <span>CAREER ENQUIRY</span>
+              <h3>Make an Appointment</h3>
+              <p>Fill in the details below to express your interest.</p>
             </div>
 
-            <div className="sbros-career-form-card">
-              <div className="sbros-career-form-heading">
-                <span>CAREER ENQUIRY</span>
-                <h3>Make an Appointment</h3>
-                <p>
-                  Fill in the details below to express your interest.
-                </p>
+            <form className="sbros-career__form" onSubmit={handleSubmit}>
+              <div className="sbros-career__field">
+                <label htmlFor="career-name">Full Name *</label>
+                <input
+                  type="text"
+                  id="career-name"
+                  name="name"
+                  placeholder="Enter your full name"
+                  autoComplete="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  maxLength={100}
+                  required
+                />
               </div>
 
-              <form
-                className="sbros-career-form"
-                onSubmit={handleSubmit}
-              >
-                <div className="sbros-career-field">
-                  <label htmlFor="career-name">Full Name *</label>
-                  <input
-                    type="text"
-                    id="career-name"
-                    name="name"
-                    placeholder="Enter your full name"
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={handleChange}
-                    maxLength={100}
-                    required
-                  />
-                </div>
-
-                <div className="sbros-career-field">
+              <div className="sbros-career__row">
+                <div className="sbros-career__field">
                   <label htmlFor="career-email">Email Address *</label>
                   <input
                     type="email"
@@ -495,7 +607,7 @@ const Career = () => {
                   />
                 </div>
 
-                <div className="sbros-career-field">
+                <div className="sbros-career__field">
                   <label htmlFor="career-phone">Phone Number *</label>
                   <input
                     type="tel"
@@ -509,8 +621,10 @@ const Career = () => {
                     required
                   />
                 </div>
+              </div>
 
-                <div className="sbros-career-field">
+              <div className="sbros-career__row">
+                <div className="sbros-career__field">
                   <label htmlFor="career-position">
                     Position Applying For *
                   </label>
@@ -537,7 +651,7 @@ const Career = () => {
                   </select>
                 </div>
 
-                <div className="sbros-career-field">
+                <div className="sbros-career__field">
                   <label htmlFor="career-date">
                     Preferred Appointment Date
                   </label>
@@ -549,90 +663,77 @@ const Career = () => {
                     onChange={handleChange}
                   />
                 </div>
+              </div>
 
-                <div className="sbros-career-field">
-                  <label htmlFor="career-message">
-                    Additional Information
-                  </label>
-                  <textarea
-                    id="career-message"
-                    name="message"
-                    rows={4}
-                    placeholder="Tell us about your skills, experience, or availability..."
-                    value={form.message}
-                    onChange={handleChange}
-                    maxLength={2000}
-                  />
-                </div>
+              <div className="sbros-career__field">
+                <label htmlFor="career-message">Additional Information</label>
+                <textarea
+                  id="career-message"
+                  name="message"
+                  rows={4}
+                  placeholder="Tell us about your skills, experience, or availability..."
+                  value={form.message}
+                  onChange={handleChange}
+                  maxLength={2000}
+                />
+              </div>
 
-                {/* GOOGLE RECAPTCHA */}
-                <div
-                  className="sbros-career-recaptcha"
-                  style={{ marginBottom: "20px" }}
+              {/* GOOGLE RECAPTCHA */}
+              <div className="sbros-career__recaptcha">
+                <ReCAPTCHA
+                  ref={captchaRef}
+                  sitekey={CAPTCHA_SITE_KEY}
+                  onChange={(token) => {
+                    setCaptchaToken(token);
+                    setErrorMessage("");
+                  }}
+                  onExpired={() => {
+                    setCaptchaToken(null);
+                  }}
+                  onErrored={() => {
+                    setCaptchaToken(null);
+                    setSubmitted(false);
+                    setErrorMessage(
+                      "CAPTCHA loading failed. Please refresh and try again."
+                    );
+                  }}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="sbros-career__submit"
+                disabled={isSending}
+                aria-busy={isSending}
+              >
+                {isSending ? "Sending Application..." : "Submit Your Application"}
+                <span aria-hidden="true">→</span>
+              </button>
+
+              {submitted && (
+                <p
+                  role="status"
+                  className="sbros-career__message sbros-career__message--success"
                 >
-                  <ReCAPTCHA
-                    ref={captchaRef}
-                    sitekey={CAPTCHA_SITE_KEY}
-                    onChange={(token) => {
-                      setCaptchaToken(token);
-                      setErrorMessage("");
-                    }}
-                    onExpired={() => {
-                      setCaptchaToken(null);
-                    }}
-                    onErrored={() => {
-                      setCaptchaToken(null);
-                      setSubmitted(false);
-                      setErrorMessage(
-                        "CAPTCHA loading failed. Please refresh and try again."
-                      );
-                    }}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="sbros-career-submit-btn"
-                  disabled={isSending}
-                  aria-busy={isSending}
-                >
-                  {isSending ? "Sending Enquiry..." : "Submit Enquiry"}
-                  <span aria-hidden="true">→</span>
-                </button>
-
-                {submitted && (
-                  <p
-                    role="status"
-                    style={{
-                      color: "#16a34a",
-                      marginTop: "14px",
-                      fontWeight: 500,
-                    }}
-                  >
-                    Thank you! Your enquiry has been sent
-                    successfully. Our team will contact you shortly.
-                  </p>
-                )}
-
-                {errorMessage && (
-                  <p
-                    role="alert"
-                    style={{
-                      color: "#dc2626",
-                      marginTop: "14px",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {errorMessage}
-                  </p>
-                )}
-
-                <p className="sbros-career-form-disclaimer">
-                  Please ensure your contact details are correct
-                  before submitting.
+                  Thank you! Your enquiry has been sent successfully. Our
+                  team will contact you shortly.
                 </p>
-              </form>
-            </div>
+              )}
+
+              {errorMessage && (
+                <p
+                  role="alert"
+                  className="sbros-career__message sbros-career__message--error"
+                >
+                  {errorMessage}
+                </p>
+              )}
+
+              <p className="sbros-career__disclaimer">
+                Please ensure your contact details are correct before
+                submitting.
+              </p>
+            </form>
           </div>
         </div>
       </section>

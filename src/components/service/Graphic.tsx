@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -256,6 +255,7 @@ const faqGroups = [
 
 export default function Graphic() {
   const [activeTheme, setActiveTheme] = useState(0);
+  const [activeGroup, setActiveGroup] = useState(0);
   const [activeFaq, setActiveFaq] = useState<string | null>("0-0");
 
   const selectedTheme = themes[activeTheme];
@@ -620,10 +620,10 @@ export default function Graphic() {
       </section>
 
       {/* FAQ */}
-      <section className="sg-faq">
-        <div className="sg-container sg-faq-grid">
-          <div className="sg-faq-intro">
-            <span className="sg-eyebrow">NEED TO KNOW?</span>
+      <section className="sgq" id="graphic-faq">
+        <div className="sgq-wrap">
+          <header className="sgq-head">
+            <span className="sgq-eyebrow">NEED TO KNOW?</span>
             <h2>
               Frequently Asked
               <span> Questions.</span>
@@ -632,45 +632,78 @@ export default function Graphic() {
               Find answers to common questions about our graphic design
               services, branding and project delivery.
             </p>
-            <div className="sg-faq-contact">
-              <span>Still have questions?</span>
-              <Link href="/contact-us">Talk to our team ↗</Link>
-            </div>
-          </div>
+          </header>
 
-          <div className="sg-faq-content">
-            {faqGroups.map((group, groupIndex) => (
-              <div className="sg-faq-group" key={group.category}>
-                <h3>
-                  <span>0{groupIndex + 1}</span>
-                  {group.category}
-                </h3>
+          <div className="sgq-board" data-group={activeGroup}>
+            <aside className="sgq-side">
+              <div className="sgq-swatches">
+                {faqGroups.map((group, groupIndex) => (
+                  <button
+                    type="button"
+                    key={group.category}
+                    className={`sgq-swatch ${
+                      activeGroup === groupIndex ? "is-active" : ""
+                    }`}
+                    aria-pressed={activeGroup === groupIndex}
+                    onClick={() => {
+                      setActiveGroup(groupIndex);
+                      setActiveFaq(`${groupIndex}-0`);
+                    }}
+                  >
+                    <b>0{groupIndex + 1}</b>
+                    <span>{group.category}</span>
+                    <small>{group.questions.length} questions</small>
+                    <em aria-hidden="true">↗</em>
+                  </button>
+                ))}
+              </div>
 
-                {group.questions.map((item, questionIndex) => {
-                  const id = `${groupIndex}-${questionIndex}`;
-                  const isOpen = activeFaq === id;
+              <div className="sgq-help">
+                <strong>Still have questions?</strong>
+                <Link href="/contact-us">Talk to our team ↗</Link>
+              </div>
+            </aside>
 
-                  return (
-                    <div
-                      className={`sg-faq-item ${isOpen ? "is-open" : ""}`}
-                      key={item.question}
+            <div className="sgq-panel">
+              <div className="sgq-panel-top">
+                <h3>{faqGroups[activeGroup].category}</h3>
+                <span>{faqGroups[activeGroup].questions.length} questions</span>
+              </div>
+
+              {faqGroups[activeGroup].questions.map((item, questionIndex) => {
+                const id = `${activeGroup}-${questionIndex}`;
+                const isOpen = activeFaq === id;
+
+                return (
+                  <div
+                    className={`sgq-item ${isOpen ? "is-open" : ""}`}
+                    key={item.question}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => toggleFaq(id)}
                     >
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => toggleFaq(id)}
-                      >
-                        <span>{item.question}</span>
-                        <i>{isOpen ? "−" : "+"}</i>
-                      </button>
-                      <div className="sg-faq-answer">
+                      <span className="sgq-qno">Q{questionIndex + 1}</span>
+                      <span>{item.question}</span>
+                      <i className="sgq-toggle" aria-hidden="true" />
+                    </button>
+
+                    <div className="sgq-answer">
+                      <div>
                         <p>{item.answer}</p>
+
+                        {questionIndex === 0 && (
+                          <Link href="/contact-us" className="sgq-cta">
+                            Contact Us <span>↗</span>
+                          </Link>
+                        )}
                       </div>
                     </div>
-                  );
-                })}
-              </div>
-            ))}
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>

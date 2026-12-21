@@ -10821,7 +10821,964 @@ $sb-border: #e3eefa;
     width: 100%;
   }
 }
+/* =========================================================
+   TRAINING PAGE STYLES
+   Import in Training.tsx:  import "./training.scss";
+========================================================= */
 
+$primary: #3eb3ec;
+$primary-dark: #249fdb;
+$navy: #1a1c72;
+$text: #6b7691;
+$muted: #8590a8;
+$border: #dde8f3;
+$bg-soft: #f4f9fd;
+$white: #ffffff;
+$success: #1c9a5a;
+$danger: #d93a3a;
+$radius: 14px;
+
+@mixin section-space {
+  padding: 80px 0;
+
+  @media (max-width: 767px) {
+    padding: 56px 0;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.sbros-tr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+  &--fill {
+    background: $primary;
+    border-color: $primary;
+    color: $white;
+
+    &:hover:not(:disabled) {
+      background: $primary-dark;
+      border-color: $primary-dark;
+      color: $white;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: $primary;
+    color: $primary;
+
+    &:hover {
+      background: $primary;
+      color: $white;
+    }
+  }
+
+  &--white {
+    background: $white;
+    border-color: $white;
+    color: $navy;
+
+    &:hover {
+      background: transparent;
+      color: $white;
+    }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($primary, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Column spacing (keeps every card the same gap) ---------- */
+
+.sbros-tr-courses,
+.sbros-tr-approach,
+.sbros-tr-steps {
+  .row > [class*="col-"] {
+    margin-bottom: 30px;
+  }
+}
+
+/* ---------- Section label (line – text – line) ---------- */
+
+.sbros-tr-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  color: $primary;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    flex-shrink: 0;
+    width: 60px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  &--left {
+    justify-content: flex-start;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  &--light {
+    color: $primary;
+  }
+
+  @media (max-width: 575px) {
+    gap: 10px;
+    letter-spacing: 2px;
+
+    &::before,
+    &::after {
+      width: 30px;
+    }
+  }
+}
+
+/* ---------- Section heading ---------- */
+
+.sbros-tr-heading {
+  max-width: 760px;
+  margin: 0 auto 44px;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 14px;
+    color: $navy;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    @media (max-width: 767px) {
+      font-size: 28px;
+    }
+  }
+
+  p {
+    margin: 0;
+    color: $text;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  &--light {
+    .sbros-tr-heading__title {
+      color: $white;
+    }
+
+    p {
+      color: rgba($white, 0.85);
+    }
+  }
+}
+
+/* ---------- Intro ---------- */
+
+.sbros-tr-intro {
+  padding: 70px 0 30px;
+
+  &__box {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+
+    p {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+  }
+
+  &__title {
+    margin: 0 0 22px;
+    color: $navy;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    @media (max-width: 767px) {
+      font-size: 29px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+  }
+}
+
+/* ---------- Stats ---------- */
+
+.sbros-tr-stats {
+  padding: 30px 0 20px;
+
+  &__box {
+    overflow: hidden;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+    box-shadow: 0 10px 30px rgba($navy, 0.06);
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 100%;
+    padding: 28px 24px;
+    border-right: 1px solid $border;
+
+    > i {
+      color: $primary;
+      font-size: 34px;
+    }
+
+    h3 {
+      margin: 0;
+      color: $navy;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    span {
+      color: $muted;
+      font-size: 14px;
+    }
+
+    @media (max-width: 575px) {
+      padding: 20px 14px;
+      gap: 10px;
+
+      > i {
+        font-size: 26px;
+      }
+
+      h3 {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .col-lg-3:last-child .sbros-tr-stats__item {
+    border-right: 0;
+  }
+}
+
+/* ---------- Courses ---------- */
+
+.sbros-tr-courses {
+  @include section-space;
+}
+
+.sbros-tr-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+
+  &__btn {
+    padding: 10px 24px;
+    background: $white;
+    border: 1.5px solid $border;
+    border-radius: 50px;
+    color: $navy;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: $primary;
+    }
+
+    &.active {
+      background: $primary;
+      border-color: $primary;
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.sbros-tr-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 32px 28px;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: $primary;
+    box-shadow: 0 14px 34px rgba($navy, 0.1);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 20px;
+    background: rgba($primary, 0.12);
+    border-radius: 14px;
+    color: $primary;
+    font-size: 28px;
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    color: $navy;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__desc {
+    margin: 0 0 18px;
+    color: $text;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  &__subtitle {
+    margin: 0 0 10px;
+    color: $navy;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__list {
+    flex-grow: 1;
+    margin: 0 0 22px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 9px;
+      color: $text;
+      font-size: 15px;
+
+      i {
+        margin-top: 4px;
+        color: $primary;
+        font-size: 14px;
+      }
+    }
+  }
+
+  &__meta {
+    margin-bottom: 22px;
+    padding: 14px 0;
+    border-top: 1px dashed $border;
+    border-bottom: 1px dashed $border;
+  }
+
+  &__hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $navy;
+    font-size: 15px;
+    font-weight: 600;
+
+    i {
+      color: $primary;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: $primary;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary-dark;
+    }
+  }
+}
+
+/* ---------- Why choose ---------- */
+
+.sbros-tr-why {
+  @include section-space;
+  background: $bg-soft;
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: stretch;
+    gap: 30px;
+  }
+
+  &__cell {
+    display: flex;
+    flex: 0 1 calc((100% - 60px) / 3);
+    max-width: calc((100% - 60px) / 3);
+
+    @media (max-width: 991px) {
+      flex-basis: calc((100% - 30px) / 2);
+      max-width: calc((100% - 30px) / 2);
+    }
+
+    @media (max-width: 575px) {
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+  }
+
+  &__item {
+    width: 100%;
+    padding: 34px 30px;
+    border: 1px solid $border;
+    background: $white;
+    border-radius: $radius;
+
+    h3 {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+    background: $primary;
+    border-radius: 50%;
+    color: $white;
+    font-size: 22px;
+  }
+}
+
+/* ---------- Learning approach ---------- */
+
+.sbros-tr-approach {
+  @include section-space;
+
+  &__item {
+    position: relative;
+    height: 100%;
+    padding: 28px 24px;
+    border-left: 3px solid $primary;
+    background: $white;
+
+    h3 {
+      margin: 0 0 10px;
+      color: $navy;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+  }
+
+  &__no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    background: rgba($primary, 0.12);
+    border-radius: 50%;
+    color: $primary;
+    font-size: 16px;
+    font-weight: 700;
+  }
+}
+
+/* ---------- Enrollment steps ---------- */
+
+.sbros-tr-steps {
+  @include section-space;
+  background: $navy;
+}
+
+.sbros-tr-step {
+  height: 100%;
+  padding: 32px 24px;
+  background: rgba($white, 0.06);
+  border: 1px solid rgba($white, 0.14);
+  border-radius: $radius;
+  text-align: center;
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 18px;
+    background: $primary;
+    border-radius: 50%;
+    color: $white;
+    font-size: 26px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: $white;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: rgba($white, 0.8);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+
+/* ---------- Location ---------- */
+
+.sbros-tr-location {
+  @include section-space;
+
+  &__box {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 44px 40px;
+    background: $bg-soft;
+    border-radius: $radius;
+    text-align: center;
+
+    p {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.75;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    @media (max-width: 767px) {
+      padding: 30px 20px;
+    }
+  }
+}
+
+/* ---------- FAQ ---------- */
+
+.sbros-tr-faq {
+  @include section-space;
+  background: $bg-soft;
+
+  &__group {
+    margin-bottom: 30px;
+  }
+
+  &__group-title {
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid $primary;
+    color: $navy;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  &__item {
+    margin-bottom: 10px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: 10px;
+
+    h4 {
+      margin: 0;
+    }
+
+    &.is-open {
+      border-color: $primary;
+    }
+  }
+
+  &__question {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px 18px;
+    background: transparent;
+    border: 0;
+    color: $navy;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+
+    i {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: $primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: -2px;
+      border-radius: 10px;
+    }
+  }
+
+  &__answer {
+    padding: 0 18px 18px;
+
+    a {
+      color: $primary;
+      font-weight: 600;
+      text-decoration: underline;
+
+      &:hover {
+        color: $primary-dark;
+      }
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+}
+
+/* ---------- Apply / form ---------- */
+
+.sbros-tr-apply {
+  @include section-space;
+  scroll-margin-top: 90px;
+
+  &__content {
+    padding-right: 30px;
+
+    p {
+      margin: 0 0 22px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 991px) {
+      margin-bottom: 36px;
+      padding-right: 0;
+    }
+  }
+
+  &__points {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: $navy;
+      font-size: 16px;
+      font-weight: 500;
+
+      i {
+        color: $primary;
+      }
+    }
+  }
+}
+
+.sbros-tr-form {
+  padding: 36px 34px;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+  box-shadow: 0 14px 40px rgba($navy, 0.08);
+
+  h3 {
+    margin: 0 0 24px;
+    color: $navy;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 575px) {
+    padding: 26px 18px;
+  }
+
+  &__group {
+    margin-bottom: 18px;
+
+    label,
+    .sbros-tr-form__label {
+      display: block;
+      margin-bottom: 8px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: $white;
+      border: 1.5px solid $border;
+      border-radius: 8px;
+      color: $navy;
+      font-size: 15px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+
+      &::placeholder {
+        color: #98a6b3;
+      }
+
+      &:focus {
+        border-color: $primary;
+        outline: 0;
+        box-shadow: 0 0 0 3px rgba($primary, 0.18);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  &__success,
+  &__error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+
+    i {
+      margin-top: 3px;
+    }
+  }
+
+  &__success {
+    background: rgba($success, 0.1);
+    color: $success;
+  }
+
+  &__error {
+    background: rgba($danger, 0.1);
+    color: $danger;
+  }
+}
+
+/* ---------- Course chips ---------- */
+
+.sbros-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sbros-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 16px;
+  background: $white;
+  border: 1.5px solid $border;
+  border-radius: 50px;
+  color: $navy;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: $primary;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:focus-within {
+    outline: 2px solid $primary;
+    outline-offset: 2px;
+  }
+
+  i {
+    display: none;
+    font-size: 12px;
+  }
+
+  &.is-on {
+    background: $primary;
+    border-color: $primary;
+    color: $white;
+
+    i {
+      display: inline-block;
+    }
+  }
+}
+
+/* ---------- CTA ---------- */
+
+.sbros-tr-cta {
+  padding: 0 0 80px;
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 50px 54px;
+    background: linear-gradient(120deg, $navy, #2a5db8);
+    border-radius: 18px;
+
+    @media (max-width: 991px) {
+      flex-direction: column;
+      padding: 36px 24px;
+      text-align: center;
+    }
+  }
+
+  &__text {
+    max-width: 680px;
+
+    .sbros-tr-label {
+      @media (max-width: 991px) {
+        justify-content: center;
+
+        &::before {
+          display: block;
+        }
+      }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: $white;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+
+      @media (max-width: 767px) {
+        font-size: 26px;
+      }
+    }
+
+    p {
+      margin: 0 0 8px;
+      color: rgba($white, 0.85);
+      font-size: 16px;
+      line-height: 1.7;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .sbros-tr-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbros-tr-btn,
+  .sbros-tr-card,
+  .sbros-chip,
+  .sbros-tr-filters__btn {
+    transition: none;
+  }
+}
 
 
 
@@ -12079,6 +13036,900 @@ $cd-border: #e3eefa;
     transform: none !important;
   }
 }
+
+
+/* =========================================================
+   PYTHON COURSE PAGE STYLES
+   Import in PythonCourse.tsx:  import "./python-course.scss";
+   Colours are the same website theme used on the Training page.
+========================================================= */
+
+$primary: #3eb3ec;
+$primary-dark: #249fdb;
+$navy: #1a1c72;
+$text: #6b7691;
+$muted: #8590a8;
+$border: #dde8f3;
+$bg-soft: #f4f9fd;
+$white: #ffffff;
+$radius: 14px;
+
+@mixin section-space {
+  padding: 80px 0;
+
+  @media (max-width: 767px) {
+    padding: 56px 0;
+  }
+}
+
+/* ---------- Buttons ---------- */
+
+.sbros-cd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+  &--fill {
+    background: $primary;
+    border-color: $primary;
+    color: $white;
+
+    &:hover {
+      background: $primary-dark;
+      border-color: $primary-dark;
+      color: $white;
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: $primary;
+    color: $primary;
+
+    &:hover {
+      background: $primary;
+      color: $white;
+    }
+  }
+
+  &--white {
+    background: $white;
+    border-color: $white;
+    color: $navy;
+
+    &:hover {
+      background: transparent;
+      color: $white;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid rgba($primary, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Section label (line – text – line) ---------- */
+
+.sbros-cd-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 14px;
+  color: $primary;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    content: "";
+    flex-shrink: 0;
+    width: 60px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  &--left {
+    justify-content: flex-start;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  @media (max-width: 575px) {
+    gap: 10px;
+    letter-spacing: 2px;
+
+    &::before,
+    &::after {
+      width: 30px;
+    }
+  }
+}
+
+/* ---------- Layout helpers ---------- */
+
+.sbros-cd-section {
+  @include section-space;
+
+  &--white {
+    background: $white;
+  }
+
+  &--light {
+    background: $bg-soft;
+  }
+}
+
+/* Equal-height cards with an even 30px gap */
+.sbros-cd-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+
+  @media (max-width: 991px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 575px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &--narrow {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+}
+
+.sbros-cd-heading {
+  max-width: 800px;
+  margin: 0 auto 44px;
+  text-align: center;
+
+  &__title {
+    margin: 0 0 14px;
+    color: $navy;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.25;
+
+    @media (max-width: 767px) {
+      font-size: 28px;
+    }
+  }
+
+  p {
+    margin: 0 0 10px;
+    color: $text;
+    font-size: 17px;
+    line-height: 1.7;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &--light {
+    .sbros-cd-heading__title {
+      color: $white;
+    }
+
+    p {
+      color: rgba($white, 0.85);
+    }
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.sbros-cd-hero {
+  padding: 80px 0;
+  background: linear-gradient(135deg, $bg-soft 0%, $white 100%);
+
+  @media (max-width: 767px) {
+    padding: 56px 0;
+  }
+
+  &__content {
+    @media (max-width: 991px) {
+      margin-bottom: 40px;
+    }
+  }
+
+  &__title {
+    margin: 0 0 18px;
+    color: $navy;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+
+    @media (max-width: 767px) {
+      font-size: 30px;
+    }
+  }
+
+  &__text {
+    margin: 0 0 14px;
+    color: $text;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0 28px;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      background: $white;
+      border: 1px solid $border;
+      border-radius: 50px;
+      color: $navy;
+      font-size: 14px;
+      font-weight: 500;
+
+      i {
+        color: $primary;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  &__image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: $bg-soft;
+    border-radius: 18px;
+    box-shadow: 0 18px 44px rgba($navy, 0.14);
+
+    img {
+      object-fit: cover;
+    }
+  }
+}
+
+/* ---------- Why learn cards ---------- */
+
+.sbros-cd-why {
+  padding: 34px 30px;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    border-color: $primary;
+    box-shadow: 0 14px 34px rgba($navy, 0.1);
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+    background: rgba($primary, 0.12);
+    border-radius: 14px;
+    color: $primary;
+    font-size: 24px;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+    color: $navy;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+    color: $text;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* ---------- Panels (who / prerequisites / assessment) ---------- */
+
+.sbros-cd-panel {
+  padding: 36px 34px;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  @media (max-width: 575px) {
+    padding: 26px 20px;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+
+    h2,
+    h3 {
+      margin: 0;
+      color: $navy;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: $primary;
+    border-radius: 50%;
+    color: $white;
+    font-size: 22px;
+  }
+
+  &__intro {
+    margin: 0 0 14px;
+    color: $text;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  &__lead {
+    margin: 0 0 12px;
+    color: $navy;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  > p {
+    margin: 0;
+    color: $text;
+    font-size: 16px;
+    line-height: 1.75;
+
+    strong {
+      color: $navy;
+    }
+  }
+
+  &--cert {
+    margin: 0;
+    transform: none;
+    border-color: $primary;
+    background: linear-gradient(135deg, rgba($primary, 0.08), $white);
+  }
+}
+
+/* Panel headings: higher specificity so older/global h2-h3 rules
+   (e.g. a white heading left over from the old cert panel) cannot override */
+.sbros-cd-panel .sbros-cd-panel__head h2,
+.sbros-cd-panel .sbros-cd-panel__head h3,
+.sbros-cd-panel.sbros-cd-panel--cert .sbros-cd-panel__head h3 {
+  color: $navy;
+}
+
+.sbros-cd-panel.sbros-cd-panel--cert > p,
+.sbros-cd-panel.sbros-cd-panel--cert > p strong {
+  color: $text;
+}
+
+.sbros-cd-panel.sbros-cd-panel--cert > p strong {
+  color: $navy;
+}
+
+.sbros-cd-check {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: $text;
+    font-size: 15px;
+    line-height: 1.6;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    i {
+      flex-shrink: 0;
+      margin-top: 4px;
+      color: $primary;
+    }
+
+    strong {
+      color: $navy;
+    }
+  }
+}
+
+/* ---------- Curriculum accordion ---------- */
+
+.sbros-cd-accordion {
+  &__item {
+    margin-bottom: 14px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: 12px;
+    transition: border-color 0.2s;
+
+    &.open {
+      border-color: $primary;
+
+      .sbros-cd-accordion__arrow {
+        transform: rotate(180deg);
+      }
+
+      .sbros-cd-accordion__body {
+        grid-template-rows: 1fr;
+      }
+    }
+  }
+
+  &__heading {
+    margin: 0;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 22px;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid $primary;
+      outline-offset: -2px;
+    }
+
+    @media (max-width: 575px) {
+      gap: 10px;
+      padding: 14px;
+    }
+  }
+
+  &__no {
+    flex-shrink: 0;
+    color: $primary;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    background: rgba($primary, 0.12);
+    border-radius: 12px;
+    color: $primary;
+    font-size: 20px;
+
+    @media (max-width: 575px) {
+      display: none;
+    }
+  }
+
+  &__title {
+    flex-grow: 1;
+    color: $navy;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+
+    small {
+      display: block;
+      margin-bottom: 2px;
+      color: $muted;
+      font-size: 13px;
+      font-weight: 500;
+    }
+  }
+
+  &__arrow {
+    flex-shrink: 0;
+    color: $navy;
+    transition: transform 0.25s;
+  }
+
+  &__body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.3s ease;
+  }
+
+  &__inner {
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 22px;
+
+    p {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    h4 {
+      margin: 0 0 10px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    ul {
+      margin: 0 0 22px;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: $text;
+      font-size: 15px;
+
+      i {
+        margin-top: 4px;
+        color: $primary;
+      }
+    }
+  }
+
+  &__item:not(.open) &__inner {
+    visibility: hidden;
+  }
+}
+
+/* ---------- Outcomes ---------- */
+
+.sbros-cd-outcomes {
+  @include section-space;
+  background: $navy;
+}
+
+.sbros-cd-outcome {
+  padding: 32px 28px;
+  background: rgba($white, 0.06);
+  border: 1px solid rgba($white, 0.14);
+  border-radius: $radius;
+
+  &__no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+    background: $primary;
+    border-radius: 50%;
+    color: $white;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: $white;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+    color: rgba($white, 0.8);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* ---------- Schedule ---------- */
+
+.sbros-cd-schedule {
+  overflow: hidden;
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 22px 28px;
+    background: $navy;
+
+    > span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      background: $primary;
+      border-radius: 50%;
+      color: $white;
+      font-size: 20px;
+    }
+
+    h3 {
+      margin: 0;
+      color: $white;
+      font-size: 21px;
+      font-weight: 700;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 8px 28px 14px;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px dashed $border;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    span {
+      color: $text;
+      font-size: 15px;
+    }
+
+    strong {
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: right;
+    }
+  }
+}
+
+/* ---------- Additional information ---------- */
+
+.sbros-cd-info {
+  padding: 32px 28px;
+  background: $bg-soft;
+  border-radius: $radius;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+    background: $primary;
+    border-radius: 50%;
+    color: $white;
+    font-size: 22px;
+  }
+
+  h3 {
+    margin: 0 0 10px;
+    color: $navy;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0;
+    color: $text;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+/* ---------- Training location ---------- */
+
+.sbros-cd-venue {
+  @include section-space;
+  background: $bg-soft;
+
+  &__box {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 44px 40px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+
+    h2 {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.3;
+
+      @media (max-width: 767px) {
+        font-size: 24px;
+      }
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: $navy;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    address {
+      margin: 0;
+      color: $text;
+      font-size: 16px;
+      font-style: normal;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 767px) {
+      flex-direction: column;
+      gap: 18px;
+      padding: 28px 20px;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    background: $primary;
+    border-radius: 50%;
+    color: $white;
+    font-size: 28px;
+  }
+}
+
+/* ---------- Final CTA ---------- */
+
+.sbros-cd-cta {
+  padding: 80px 0;
+
+  @media (max-width: 767px) {
+    padding: 56px 0;
+  }
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 36px;
+    padding: 54px;
+    background: linear-gradient(120deg, $navy, #2a5db8);
+    border-radius: 18px;
+
+    @media (max-width: 991px) {
+      flex-direction: column;
+      padding: 36px 24px;
+      text-align: center;
+    }
+  }
+
+  &__text {
+    max-width: 720px;
+
+    h2 {
+      margin: 0 0 14px;
+      color: $white;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+
+      @media (max-width: 767px) {
+        font-size: 26px;
+      }
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: rgba($white, 0.85);
+      font-size: 16px;
+      line-height: 1.7;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .sbros-cd-label {
+      @media (max-width: 991px) {
+        justify-content: center;
+
+        &::before {
+          display: block;
+        }
+      }
+    }
+  }
+
+  .sbros-cd-btn {
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbros-cd-btn,
+  .sbros-cd-why,
+  .sbros-cd-accordion__body,
+  .sbros-cd-accordion__arrow {
+    transition: none;
+  }
+}
+
+
 
 
 
@@ -13506,6 +15357,942 @@ $ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 
+/* =========================================================
+   JAVA COURSE PAGE STYLES
+   Import in JavaCourse.tsx:  import "./java-course.scss";
+   Colours are the same website theme used on the other pages.
+========================================================= */
+
+$primary: #3eb3ec;
+$primary-dark: #249fdb;
+$navy: #1a1c72;
+$text: #6b7691;
+$muted: #8590a8;
+$border: #dde8f3;
+$bg-soft: #f4f9fd;
+$white: #ffffff;
+$radius: 14px;
+
+@mixin section-space {
+  padding: 80px 0;
+
+  @media (max-width: 767px) {
+    padding: 56px 0;
+  }
+}
+
+.sbros-jc {
+  /* ---------- Buttons ---------- */
+
+  .sbros-jc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 28px;
+    background: $primary;
+    border: 2px solid $primary;
+    border-radius: 8px;
+    color: $white;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover {
+      background: $primary-dark;
+      border-color: $primary-dark;
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($primary, 0.45);
+      outline-offset: 2px;
+    }
+
+    &--outline {
+      background: transparent;
+      color: $primary;
+
+      &:hover {
+        background: $primary;
+        border-color: $primary;
+        color: $white;
+      }
+    }
+
+    &--white {
+      background: $white;
+      border-color: $white;
+      color: $navy;
+
+      &:hover {
+        background: transparent;
+        border-color: $white;
+        color: $white;
+      }
+    }
+  }
+
+  /* ---------- Section label (line – text – line) ---------- */
+
+  .sbros-jc-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: $primary;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 60px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    &--left {
+      justify-content: flex-start;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 575px) {
+      gap: 10px;
+      letter-spacing: 2px;
+
+      &::before,
+      &::after {
+        width: 30px;
+      }
+    }
+  }
+
+  /* ---------- Layout ---------- */
+
+  .sbros-jc-section {
+    @include section-space;
+
+    &--soft {
+      background: $bg-soft;
+    }
+  }
+
+  /* Equal-height cards, even 30px gap */
+  .sbros-jc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      @media (max-width: 991px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      @media (max-width: 767px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  .sbros-jc-heading {
+    max-width: 800px;
+    margin: 0 auto 44px;
+    text-align: center;
+
+    h2 {
+      margin: 0 0 14px;
+      color: $navy;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.25;
+
+      @media (max-width: 767px) {
+        font-size: 28px;
+      }
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.7;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* ---------- Hero ---------- */
+
+  .sbros-jc-hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, $bg-soft 0%, $white 100%);
+
+    @media (max-width: 767px) {
+      padding: 56px 0;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 56px;
+
+      @media (max-width: 991px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      color: $navy;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.2;
+
+      @media (max-width: 767px) {
+        font-size: 30px;
+      }
+    }
+
+    &__description {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    &__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 28px;
+      padding: 0;
+      list-style: none;
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        background: $white;
+        border: 1px solid $border;
+        border-radius: 50px;
+        color: $navy;
+        font-size: 14px;
+        font-weight: 500;
+
+        i {
+          color: $primary;
+        }
+      }
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    &__visual {
+      position: relative;
+      padding: 0 28px 28px 0;
+
+      @media (max-width: 575px) {
+        padding: 0 0 36px;
+      }
+    }
+
+    &__image {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: $bg-soft;
+      border-radius: 18px;
+      box-shadow: 0 18px 44px rgba($navy, 0.14);
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+  }
+
+  /* Floating technology tags on the hero image */
+  .sbros-jc-tech-tag {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: $white;
+    border-radius: 50px;
+    box-shadow: 0 10px 26px rgba($navy, 0.16);
+    color: $navy;
+    font-size: 14px;
+    font-weight: 600;
+
+    i {
+      color: $primary;
+      font-size: 18px;
+    }
+
+    &--java {
+      top: 18px;
+      left: -18px;
+    }
+
+    &--spring {
+      top: 42%;
+      right: 0;
+    }
+
+    &--next {
+      bottom: 0;
+      left: 12%;
+    }
+
+    &--db {
+      top: -14px;
+      right: 22%;
+    }
+
+    @media (max-width: 575px) {
+      padding: 8px 12px;
+      font-size: 13px;
+
+      &--java {
+        left: 6px;
+      }
+
+      &--spring {
+        right: 6px;
+      }
+    }
+  }
+
+  /* ---------- Benefit cards ---------- */
+
+  .sbros-jc-benefit {
+    padding: 34px 30px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      border-color: $primary;
+      box-shadow: 0 14px 34px rgba($navy, 0.1);
+      transform: translateY(-4px);
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  .sbros-jc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+    background: rgba($primary, 0.12);
+    border-radius: 14px;
+    color: $primary;
+    font-size: 24px;
+  }
+
+  /* ---------- Panels ---------- */
+
+  .sbros-jc-panel {
+    padding: 36px 34px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+
+    @media (max-width: 575px) {
+      padding: 26px 20px;
+    }
+
+    &__heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+
+      > i {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        background: $primary;
+        border-radius: 50%;
+        color: $white;
+        font-size: 22px;
+      }
+
+      h2 {
+        margin: 0;
+        color: $navy;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+    }
+
+    &__intro {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__lead {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    &__note {
+      margin: 18px 0 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  .sbros-jc-checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.6;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      i {
+        flex-shrink: 0;
+        margin-top: 4px;
+        color: $primary;
+      }
+    }
+  }
+
+  .sbros-jc-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: $bg-soft;
+      border: 1px solid $border;
+      border-radius: 50px;
+      color: $navy;
+      font-size: 14px;
+      font-weight: 500;
+
+      i {
+        color: $primary;
+        font-size: 12px;
+      }
+    }
+  }
+
+  /* ---------- Curriculum ---------- */
+
+  .sbros-jc-module {
+    padding: 32px 28px;
+    background: $white;
+    border: 1px solid $border;
+    border-left: 4px solid $primary;
+    border-radius: $radius;
+    transition: box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      box-shadow: 0 14px 34px rgba($navy, 0.1);
+      transform: translateY(-4px);
+    }
+
+    &__number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 16px;
+      background: rgba($primary, 0.12);
+      border-radius: 50%;
+      color: $primary;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: $navy;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  /* ---------- Schedule / assessment cards ---------- */
+
+  .sbros-jc-info-card {
+    overflow: hidden;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      border-color: $primary;
+      box-shadow: 0 14px 34px rgba($navy, 0.12);
+      transform: translateY(-4px);
+
+      /* text stays clearly visible on hover */
+      li span,
+      .sbros-jc-info-card__intro,
+      .sbros-jc-info-card__text {
+        color: $text;
+      }
+
+      li strong,
+      .sbros-jc-info-card__text strong {
+        color: $navy;
+      }
+
+      .sbros-jc-info-card__head h3 {
+        color: $white;
+      }
+    }
+
+    &__head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 26px;
+      background: $navy;
+
+      > span {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: $primary;
+        border-radius: 50%;
+        color: $white;
+        font-size: 18px;
+      }
+
+      h3 {
+        margin: 0;
+        color: $white;
+        font-size: 20px;
+        font-weight: 700;
+      }
+    }
+
+    &__intro {
+      margin: 0;
+      padding: 18px 26px 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__text {
+      margin: 0;
+      padding: 22px 26px 26px;
+      color: $text;
+      font-size: 16px;
+      line-height: 1.75;
+
+      strong {
+        display: inline;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        color: $navy;
+      }
+    }
+
+    ul {
+      margin: 0;
+      padding: 8px 26px 14px;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px dashed $border;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      span {
+        color: $text;
+        font-size: 15px;
+      }
+
+      strong {
+        display: inline;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        color: $navy;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: right;
+      }
+    }
+
+    &--cert {
+      border-color: $primary;
+      background: linear-gradient(135deg, rgba($primary, 0.08), $white);
+    }
+  }
+
+  /* ---------- Course information + fees ---------- */
+
+  .sbros-jc-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sbros-jc-detail {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed $border;
+
+    h3 {
+      margin: 0 0 6px;
+      color: $navy;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__address-title {
+      margin-top: 12px !important;
+      color: $navy !important;
+      font-weight: 600;
+    }
+
+    address {
+      margin: 4px 0 0;
+      color: $text;
+      font-size: 15px;
+      font-style: normal;
+      line-height: 1.8;
+    }
+  }
+
+  .sbros-jc-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      word-break: break-word;
+
+      i {
+        width: 18px;
+        color: $primary;
+        text-align: center;
+      }
+
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+
+  .sbros-jc-fee {
+    padding: 40px 34px;
+    background: linear-gradient(135deg, $navy, #2a5db8);
+    border-radius: 18px;
+    color: $white;
+
+    @media (max-width: 575px) {
+      padding: 28px 20px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: $white;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    &__price {
+      margin: 0 0 10px;
+      color: $white;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: rgba($white, 0.85);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__lead {
+      margin-bottom: 8px !important;
+      color: $white !important;
+      font-weight: 600;
+    }
+
+    &__line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba($white, 0.18);
+
+      span {
+        color: rgba($white, 0.85);
+        font-size: 15px;
+
+        i {
+          margin-right: 6px;
+          color: $primary;
+        }
+      }
+
+      strong {
+        color: $white;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: right;
+      }
+    }
+
+    .sbros-jc-btn {
+      width: 100%;
+      margin: 26px 0 16px;
+    }
+
+    &__note {
+      margin: 0 !important;
+      font-size: 14px !important;
+    }
+  }
+
+  /* ---------- Highlights ---------- */
+
+  .sbros-jc-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      background: $bg-soft;
+      border: 1px solid $border;
+      border-radius: 12px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      i {
+        flex-shrink: 0;
+        color: $primary;
+        font-size: 18px;
+      }
+    }
+  }
+
+  /* ---------- Enquiry CTA ---------- */
+
+  .sbros-jc-cta {
+    padding: 0 0 80px;
+
+    @media (max-width: 767px) {
+      padding-bottom: 56px;
+    }
+
+    &__box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      padding: 54px;
+      background: linear-gradient(120deg, $navy, #2a5db8);
+      border-radius: 18px;
+
+      @media (max-width: 991px) {
+        flex-direction: column;
+        padding: 36px 24px;
+        text-align: center;
+      }
+    }
+
+    &__text {
+      max-width: 700px;
+
+      h2 {
+        margin: 0 0 14px;
+        color: $white;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.25;
+
+        @media (max-width: 767px) {
+          font-size: 26px;
+        }
+      }
+
+      p {
+        margin: 0;
+        color: rgba($white, 0.85);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .sbros-jc-label {
+        @media (max-width: 991px) {
+          justify-content: center;
+
+          &::before {
+            display: block;
+          }
+        }
+      }
+    }
+
+    .sbros-jc-btn {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sbros-jc-btn,
+    .sbros-jc-benefit,
+    .sbros-jc-module,
+    .sbros-jc-info-card {
+      transition: none;
+      transform: none;
+    }
+  }
+}
+
+
+
+
+
 
 
 
@@ -14627,6 +17414,1232 @@ $ease: cubic-bezier(0.4, 0, 0.2, 1);
     }
   }
 }
+
+
+
+/* =========================================================
+   NEXT.JS COURSE PAGE STYLES
+   Import in NextJsCourse.tsx:  import "./nextjs-course.scss";
+   Colours are the same website theme used on the other pages.
+========================================================= */
+
+$primary: #3eb3ec;
+$primary-dark: #249fdb;
+$navy: #1a1c72;
+$text: #6b7691;
+$muted: #8590a8;
+$border: #dde8f3;
+$bg-soft: #f4f9fd;
+$white: #ffffff;
+$radius: 14px;
+
+@mixin section-space {
+  padding: 80px 0;
+
+  @media (max-width: 767px) {
+    padding: 56px 0;
+  }
+}
+
+.sbros-nc {
+  /* ---------- Buttons ---------- */
+
+  .sbros-nc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 28px;
+    background: $primary;
+    border: 2px solid $primary;
+    border-radius: 8px;
+    color: $white;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover {
+      background: $primary-dark;
+      border-color: $primary-dark;
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 3px solid rgba($primary, 0.45);
+      outline-offset: 2px;
+    }
+
+    &--outline {
+      background: transparent;
+      color: $primary;
+
+      &:hover {
+        background: $primary;
+        border-color: $primary;
+        color: $white;
+      }
+    }
+
+    &--white {
+      background: $white;
+      border-color: $white;
+      color: $navy;
+
+      &:hover {
+        background: transparent;
+        border-color: $white;
+        color: $white;
+      }
+    }
+  }
+
+  /* ---------- Section label (line – text – line) ---------- */
+
+  .sbros-nc-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 14px;
+    color: $primary;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    &::before,
+    &::after {
+      content: "";
+      flex-shrink: 0;
+      width: 60px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    &--left {
+      justify-content: flex-start;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 575px) {
+      gap: 10px;
+      letter-spacing: 2px;
+
+      &::before,
+      &::after {
+        width: 30px;
+      }
+    }
+  }
+
+  /* ---------- Layout ---------- */
+
+  .sbros-nc-section {
+    @include section-space;
+
+    &--soft {
+      background: $bg-soft;
+    }
+
+    &--tight {
+      padding-top: 0;
+    }
+  }
+
+  /* Equal-height cards, even 30px gap */
+  .sbros-nc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &--2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      @media (max-width: 991px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    &--narrow {
+      max-width: 900px;
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    &--4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      @media (max-width: 767px) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  .sbros-nc-heading {
+    max-width: 800px;
+    margin: 0 auto 44px;
+    text-align: center;
+
+    h2 {
+      margin: 0 0 14px;
+      color: $navy;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.25;
+
+      @media (max-width: 767px) {
+        font-size: 28px;
+      }
+    }
+
+    p {
+      margin: 0 0 10px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.7;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  /* ---------- Hero ---------- */
+
+  .sbros-nc-hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, $bg-soft 0%, $white 100%);
+
+    @media (max-width: 767px) {
+      padding: 56px 0;
+    }
+
+    &__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 56px;
+
+      @media (max-width: 991px) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+      }
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      color: $navy;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.2;
+
+      @media (max-width: 767px) {
+        font-size: 30px;
+      }
+    }
+
+    &__text {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    &__facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 28px;
+      padding: 0;
+      list-style: none;
+
+      li {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 16px;
+        background: $white;
+        border: 1px solid $border;
+        border-radius: 50px;
+        color: $navy;
+        font-size: 14px;
+        font-weight: 500;
+
+        i {
+          color: $primary;
+        }
+      }
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    &__visual {
+      position: relative;
+    }
+  }
+
+  /* ---------- Hero image frame (image itself is unchanged) ---------- */
+
+  .sbros-nc-frame {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    padding: 64px 38px 72px 26px;
+
+    /* corner bracket, top-left */
+    &::before {
+      content: "";
+      position: absolute;
+      top: 34px;
+      left: 0;
+      width: 96px;
+      height: 96px;
+      border-top: 6px solid $primary;
+      border-left: 6px solid $primary;
+      border-radius: 28px 0 0 0;
+      z-index: -1;
+    }
+
+    /* gradient block, bottom-right */
+    &::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 34px;
+      width: 82%;
+      height: 72%;
+      border-radius: 32px;
+      background: linear-gradient(135deg, $primary 0%, $navy 100%);
+      z-index: -1;
+    }
+
+    &__dots {
+      position: absolute;
+      top: 30px;
+      right: 14px;
+      width: 92px;
+      height: 92px;
+      background-image: radial-gradient($primary 2.2px, transparent 2.7px);
+      background-size: 15px 15px;
+      opacity: 0.55;
+      z-index: -1;
+    }
+
+    &__inner {
+      position: relative;
+      overflow: hidden;
+      background: $white;
+      border: 6px solid $white;
+      border-radius: 28px;
+      box-shadow: 0 26px 56px rgba($navy, 0.28);
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        transition: transform 0.7s ease;
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        height: 38%;
+        background: linear-gradient(180deg, rgba($navy, 0) 0%, rgba($navy, 0.22) 100%);
+        border-radius: 0 0 22px 22px;
+        pointer-events: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 34px 68px rgba($navy, 0.36);
+
+          img {
+            transform: scale(1.06);
+          }
+        }
+      }
+    }
+
+    @media (max-width: 575px) {
+      padding: 50px 24px 56px 18px;
+
+      &::before {
+        top: 26px;
+        width: 64px;
+        height: 64px;
+        border-width: 5px;
+        border-radius: 20px 0 0 0;
+      }
+
+      &::after {
+        bottom: 26px;
+        border-radius: 24px;
+      }
+
+      &__dots {
+        top: 24px;
+        right: 6px;
+        width: 64px;
+        height: 64px;
+      }
+
+      &__inner {
+        border-width: 5px;
+        border-radius: 22px;
+
+        img {
+          border-radius: 17px;
+        }
+      }
+    }
+  }
+
+  /* Floating chips (placed outside the image) */
+  .sbros-nc-chip {
+    position: absolute;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: $white;
+    border-radius: 50px;
+    box-shadow: 0 14px 30px rgba($navy, 0.22);
+    color: $navy;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    animation: sbrosNcFloat 4.5s ease-in-out infinite;
+
+    i {
+      width: 10px;
+      height: 10px;
+      background: $primary;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba($primary, 0.25);
+    }
+
+    &--right {
+      top: 12px;
+      right: 38px;
+      animation-delay: 1.2s;
+    }
+
+    &--left {
+      bottom: 12px;
+      left: 26px;
+    }
+
+    @media (max-width: 575px) {
+      padding: 8px 12px;
+      font-size: 12px;
+
+      &--right {
+        top: 8px;
+        right: 24px;
+      }
+
+      &--left {
+        bottom: 8px;
+        left: 18px;
+      }
+    }
+  }
+
+  @keyframes sbrosNcFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* ---------- Benefit cards ---------- */
+
+  .sbros-nc-benefit {
+    padding: 34px 30px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      border-color: $primary;
+      box-shadow: 0 14px 34px rgba($navy, 0.1);
+      transform: translateY(-4px);
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  .sbros-nc-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 18px;
+    background: rgba($primary, 0.12);
+    border-radius: 14px;
+    color: $primary;
+    font-size: 24px;
+  }
+
+  /* ---------- Panels ---------- */
+
+  .sbros-nc-panel {
+    padding: 36px 34px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+
+    @media (max-width: 575px) {
+      padding: 26px 20px;
+    }
+
+    &__heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+
+      > i {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        background: $primary;
+        border-radius: 50%;
+        color: $white;
+        font-size: 22px;
+      }
+
+      h2 {
+        margin: 0;
+        color: $navy;
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+    }
+
+    &__intro {
+      margin: 0 0 14px;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__lead {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    &__note {
+      margin: 18px 0 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  .sbros-nc-checklist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.6;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      i {
+        flex-shrink: 0;
+        margin-top: 4px;
+        color: $primary;
+      }
+    }
+  }
+
+  .sbros-nc-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: $bg-soft;
+      border: 1px solid $border;
+      border-radius: 50px;
+      color: $navy;
+      font-size: 14px;
+      font-weight: 500;
+
+      i {
+        color: $primary;
+        font-size: 12px;
+      }
+    }
+  }
+
+  /* ---------- Curriculum ---------- */
+
+  .sbros-nc-module {
+    padding: 32px 28px;
+    background: $white;
+    border: 1px solid $border;
+    border-left: 4px solid $primary;
+    border-radius: $radius;
+    transition: box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      box-shadow: 0 14px 34px rgba($navy, 0.1);
+      transform: translateY(-4px);
+    }
+
+    &__number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      margin-bottom: 16px;
+      background: rgba($primary, 0.12);
+      border-radius: 50%;
+      color: $primary;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      color: $navy;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+  }
+
+  /* ---------- Schedule / assessment cards ---------- */
+
+  .sbros-nc-info-card {
+    overflow: hidden;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: $radius;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+
+    &:hover {
+      border-color: $primary;
+      box-shadow: 0 14px 34px rgba($navy, 0.12);
+      transform: translateY(-4px);
+
+      /* text stays clearly visible on hover */
+      li span,
+      .sbros-nc-info-card__intro,
+      .sbros-nc-info-card__text {
+        color: $text;
+      }
+
+      li strong,
+      .sbros-nc-info-card__text strong {
+        color: $navy;
+      }
+
+      .sbros-nc-info-card__head h3 {
+        color: $white;
+      }
+    }
+
+    &__head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 26px;
+      background: $navy;
+
+      > span {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: $primary;
+        border-radius: 50%;
+        color: $white;
+        font-size: 18px;
+      }
+
+      h3 {
+        margin: 0;
+        color: $white;
+        font-size: 20px;
+        font-weight: 700;
+      }
+    }
+
+    &__intro {
+      margin: 0;
+      padding: 18px 26px 0;
+      color: $text;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__text {
+      margin: 0;
+      padding: 22px 26px 26px;
+      color: $text;
+      font-size: 16px;
+      line-height: 1.75;
+
+      strong {
+        display: inline;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        color: $navy;
+      }
+    }
+
+    ul {
+      margin: 0;
+      padding: 8px 26px 14px;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px dashed $border;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      span {
+        color: $text;
+        font-size: 15px;
+      }
+
+      strong {
+        display: inline;
+        padding: 0;
+        background: transparent;
+        border-radius: 0;
+        color: $navy;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: right;
+      }
+    }
+
+    &--cert {
+      border-color: $primary;
+      background: linear-gradient(135deg, rgba($primary, 0.08), $white);
+    }
+  }
+
+  /* ---------- Course information + fees ---------- */
+
+  .sbros-nc-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .sbros-nc-detail-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 14px 0;
+      border-bottom: 1px dashed $border;
+
+      &:first-child {
+        padding-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      strong {
+        color: $navy;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      span {
+        color: $text;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+    }
+  }
+
+  .sbros-nc-fee {
+    padding: 40px 34px;
+    background: linear-gradient(135deg, $navy, #2a5db8);
+    border-radius: 18px;
+    color: $white;
+
+    @media (max-width: 575px) {
+      padding: 28px 20px;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: $white;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    &__price {
+      margin: 0 0 10px;
+      color: $white;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 18px;
+      color: rgba($white, 0.85);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    &__lead {
+      margin-bottom: 8px !important;
+      color: $white !important;
+      font-weight: 600;
+    }
+
+    &__line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba($white, 0.18);
+
+      span {
+        color: rgba($white, 0.85);
+        font-size: 15px;
+
+        i {
+          margin-right: 6px;
+          color: $primary;
+        }
+      }
+
+      strong {
+        color: $white;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: right;
+      }
+    }
+
+    .sbros-nc-btn {
+      width: 100%;
+      margin: 26px 0 16px;
+    }
+
+    &__note {
+      margin: 0 !important;
+      font-size: 14px !important;
+    }
+  }
+
+  /* Fee list */
+  .sbros-nc-fee ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba($white, 0.18);
+      color: rgba($white, 0.9);
+      font-size: 15px;
+      line-height: 1.6;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      i {
+        flex-shrink: 0;
+        margin-top: 4px;
+        color: $primary;
+      }
+    }
+  }
+
+  /* ---------- Schedule note ---------- */
+
+  .sbros-nc-duration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0 0;
+    color: $navy;
+    font-size: 16px;
+    font-weight: 600;
+
+    i {
+      color: $primary;
+    }
+  }
+
+  /* ---------- Training location ---------- */
+
+  .sbros-nc-location {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 44px 40px;
+    background: $white;
+    border: 1px solid $border;
+    border-radius: 18px;
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width: 575px) {
+      padding: 28px 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: $navy;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.3;
+
+      @media (max-width: 767px) {
+        font-size: 24px;
+      }
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: $text;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    h3 {
+      margin: 0 0 8px;
+      color: $navy;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    address {
+      margin: 0;
+      color: $text;
+      font-size: 16px;
+      font-style: normal;
+      line-height: 1.8;
+    }
+
+    &__contact {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      padding: 28px;
+      background: $bg-soft;
+      border-radius: $radius;
+
+      a:not(.sbros-nc-btn) {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: $navy;
+        font-size: 15px;
+        font-weight: 500;
+        text-decoration: none;
+        word-break: break-word;
+
+        i {
+          width: 18px;
+          color: $primary;
+          text-align: center;
+        }
+
+        &:hover {
+          color: $primary;
+        }
+      }
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+  }
+
+  /* ---------- Related services ---------- */
+
+  .sbros-nc-services {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 22px;
+      background: $white;
+      border: 1px solid $border;
+      border-radius: 12px;
+      color: $navy;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      i {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        background: rgba($primary, 0.12);
+        border-radius: 10px;
+        color: $primary;
+        font-size: 18px;
+      }
+    }
+
+    &__action {
+      display: flex;
+      justify-content: center;
+      margin-top: 36px;
+    }
+  }
+
+  /* ---------- Highlights ---------- */
+
+  .sbros-nc-highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 991px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 575px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+      background: $bg-soft;
+      border: 1px solid $border;
+      border-radius: 12px;
+      color: $navy;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+
+      i {
+        flex-shrink: 0;
+        color: $primary;
+        font-size: 18px;
+      }
+    }
+  }
+
+  /* ---------- Enquiry CTA ---------- */
+
+  .sbros-nc-cta {
+    padding: 0 0 80px;
+
+    @media (max-width: 767px) {
+      padding-bottom: 56px;
+    }
+
+    &__box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      padding: 54px;
+      background: linear-gradient(120deg, $navy, #2a5db8);
+      border-radius: 18px;
+
+      @media (max-width: 991px) {
+        flex-direction: column;
+        padding: 36px 24px;
+        text-align: center;
+      }
+    }
+
+    &__text {
+      max-width: 700px;
+
+      h2 {
+        margin: 0 0 14px;
+        color: $white;
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 1.25;
+
+        @media (max-width: 767px) {
+          font-size: 26px;
+        }
+      }
+
+      p {
+        margin: 0;
+        color: rgba($white, 0.85);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+
+      .sbros-nc-label {
+        @media (max-width: 991px) {
+          justify-content: center;
+
+          &::before {
+            display: block;
+          }
+        }
+      }
+    }
+
+    .sbros-nc-btn {
+      flex-shrink: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sbros-nc-chip {
+      animation: none;
+    }
+
+    .sbros-nc-btn,
+    .sbros-nc-benefit,
+    .sbros-nc-module,
+    .sbros-nc-info-card {
+      transition: none;
+      transform: none;
+    }
+  }
+}
+
+
 
 
 

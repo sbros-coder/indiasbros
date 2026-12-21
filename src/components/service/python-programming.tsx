@@ -2,853 +2,156 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-/* ------------- STYLES (indha file ulla mattum) ------------- */
-const css = `
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap');
-
-/* ---------- THEME: website screenshot-ku match ---------- */
-.pyc-page {
-  --primary: #38b6f5;        /* sky blue (buttons, icons, accents) */
-  --primary-dark: #1d95d6;   /* hover / text-on-white blue */
-  --navy: #14196e;           /* headings, dark sections */
-  --navy-dark: #0d114f;
-  --accent: #f23b3b;         /* red (scroll-top button colour) */
-  --heading: #14196e;
-  --text: #596277;
-  --light-bg: #f5f9fe;
-  --tint: #e6f5fe;           /* light sky tint for pills / icon circles */
-  --border: #e8eef7;
-  --radius: 10px;
-  --shadow: 0 8px 28px rgba(20, 25, 110, 0.07);
-
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  font-size: 16px;
-  line-height: 1.7;
-}
-
-.pyc-page h1,
-.pyc-page h2,
-.pyc-page h3,
-.pyc-page h4 {
-  font-family: 'Montserrat', sans-serif;
-  color: var(--heading);
-  font-weight: 700;
-  line-height: 1.3;
-  margin: 0;
-}
-
-.pyc-page p { margin: 0; }
-
-/* ---------- Sections ---------- */
-.pyc-section { padding: 90px 0; }
-.pyc-altBg { background: var(--light-bg); }
-
-.pyc-sectionHead {
-  text-align: center;
-  max-width: 760px;
-  margin: 0 auto 52px;
-}
-
-.pyc-pill {
-  display: inline-block;
-  padding: 7px 20px;
-  border-radius: 50px;
-  background: var(--tint);
-  color: var(--primary-dark);
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 18px;
-}
-
-.pyc-sectionHead h2 {
-  font-size: 38px;
-  font-weight: 700;
-}
-
-.pyc-sectionHead p {
-  margin-top: 14px;
-}
-
-/* ---------- Hero ---------- */
-.pyc-hero {
-  padding: 100px 0 90px;
-  background: linear-gradient(135deg, var(--light-bg) 0%, #ffffff 65%);
-  border-bottom: 1px solid var(--border);
-}
-
-.pyc-heroTitle {
-  font-size: 42px;
-  font-weight: 800;
-  line-height: 1.25;
-  margin-bottom: 26px;
-}
-
-.pyc-heroTitle em {
-  font-style: normal;
-  color: var(--primary-dark);
-}
-
-.pyc-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 34px;
-}
-
-.pyc-badges span {
-  padding: 7px 18px;
-  border: 1px solid var(--border);
-  background: #fff;
-  border-radius: 50px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--heading);
-}
-
-.pyc-badges span:first-child {
-  background: var(--tint);
-  border-color: var(--tint);
-  color: var(--primary-dark);
-  font-weight: 600;
-}
-
-.pyc-btnRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-}
-
-.pyc-btnPrimary,
-.pyc-btnOutline,
-.pyc-btnWhite {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 15px 32px;
-  border-radius: 2px;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.pyc-btnPrimary {
-  background: var(--primary);
-  color: #fff;
-  border: 2px solid var(--primary);
-}
-
-.pyc-btnPrimary:hover {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: #fff;
-}
-
-.pyc-btnOutline {
-  border: 2px solid var(--navy);
-  color: var(--navy);
-  background: transparent;
-}
-
-.pyc-btnOutline:hover {
-  background: var(--navy);
-  color: #fff;
-}
-
-.pyc-btnWhite {
-  background: var(--primary);
-  color: #fff;
-  border: 2px solid var(--primary);
-}
-
-.pyc-btnWhite:hover {
-  background: #fff;
-  border-color: #fff;
-  color: var(--navy);
-}
-
-/* ---- Hero image: NEW OUTER FRAME (navy block + corner bracket + dots) ---- */
-.pyc-heroWrap {
-  position: relative;
-  isolation: isolate;
-  padding: 26px;
-}
-
-/* navy block, bottom-left */
-.pyc-heroWrap::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 62%;
-  height: 62%;
-  border-radius: 26px;
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
-  z-index: -1;
-}
-
-/* sky-blue corner bracket, top-right */
-.pyc-heroWrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 42%;
-  height: 42%;
-  border-top: 7px solid var(--primary);
-  border-right: 7px solid var(--primary);
-  border-radius: 0 26px 0 0;
-  z-index: -1;
-}
-
-.pyc-heroFrame {
-  position: relative;
-  border-radius: 24px;
-}
-
-/* dot pattern, bottom-right */
-.pyc-heroFrame::after {
-  content: "";
-  position: absolute;
-  right: -34px;
-  bottom: -34px;
-  width: 96px;
-  height: 96px;
-  background-image: radial-gradient(var(--primary) 2px, transparent 2.5px);
-  background-size: 16px 16px;
-  opacity: 0.6;
-  z-index: -1;
-}
-
-.pyc-heroImage {
-  border-radius: 24px;
-  overflow: hidden;
-  border: 8px solid #ffffff;
-  background: #ffffff;
-  box-shadow: 0 24px 54px rgba(20, 25, 110, 0.22);
-}
-
-.pyc-heroImage img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-  border-radius: 16px;
-}
-
-/* ---------- Why Learn cards ---------- */
-.pyc-card {
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-bottom: 4px solid transparent;
-  border-radius: var(--radius);
-  padding: 36px 32px 34px;
-  box-shadow: 0 4px 18px rgba(20, 25, 110, 0.04);
-  transition: all 0.3s ease;
-}
-
-.pyc-card:hover {
-  border-bottom-color: var(--primary);
-  box-shadow: var(--shadow);
-  transform: translateY(-4px);
-}
-
-.pyc-cardIcon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--tint);
-  color: var(--primary-dark);
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  font-size: 20px;
-  margin-bottom: 24px;
-  transition: all 0.3s ease;
-}
-
-.pyc-card:hover .pyc-cardIcon {
-  background: var(--primary);
-  color: #fff;
-}
-
-.pyc-card h4 {
-  font-size: 21px;
-  margin-bottom: 10px;
-}
-
-/* ---------- Panels & check lists ---------- */
-.pyc-panel {
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 38px 36px;
-  box-shadow: var(--shadow);
-}
-
-.pyc-panel h3 {
-  font-size: 24px;
-  margin-bottom: 24px;
-}
-
-.pyc-panelWide {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-top: 4px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 40px 44px;
-  box-shadow: var(--shadow);
-}
-
-.pyc-twoCol ul {
-  columns: 2;
-  column-gap: 56px;
-}
-
-.pyc-checkList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.pyc-checkList li {
-  position: relative;
-  padding-left: 36px;
-  margin-bottom: 16px;
-  break-inside: avoid;
-}
-
-.pyc-checkList li:last-child { margin-bottom: 0; }
-
-.pyc-checkList li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 4px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--tint);
-}
-
-.pyc-checkList li::after {
-  content: "";
-  position: absolute;
-  left: 8px;
-  top: 8px;
-  width: 6px;
-  height: 11px;
-  border: solid var(--primary-dark);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg) scale(0.85);
-  margin-top: -2px;
-}
-
-.pyc-certPanel {
-  border-top-color: var(--navy);
-  background: linear-gradient(160deg, #fff 55%, var(--light-bg) 100%);
-}
-
-/* ---------- Curriculum ---------- */
-.pyc-module {
-  height: 100%;
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-bottom: 4px solid transparent;
-  border-radius: var(--radius);
-  padding: 28px 26px;
-  box-shadow: 0 4px 18px rgba(20, 25, 110, 0.04);
-  transition: all 0.3s ease;
-}
-
-.pyc-module:hover {
-  border-bottom-color: var(--primary);
-  box-shadow: var(--shadow);
-  transform: translateY(-4px);
-}
-
-.pyc-moduleNo {
-  flex: 0 0 auto;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--primary);
-  color: #fff;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  font-size: 17px;
-}
-
-.pyc-module h4 {
-  font-size: 18px;
-  margin-bottom: 6px;
-}
-
-.pyc-module p { font-size: 15px; }
-
-/* ---------- Learning journey ---------- */
-.pyc-journeySection {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
-}
-
-.pyc-journeySection .pyc-sectionHead h2 { color: #fff; }
-
-.pyc-journeySection .pyc-pill {
-  background: rgba(56, 182, 245, 0.18);
-  color: var(--primary);
-}
-
-.pyc-journey {
-  display: flex;
-  justify-content: space-between;
-  position: relative;
-  gap: 10px;
-}
-
-.pyc-journey::before {
-  content: "";
-  position: absolute;
-  top: 27px;
-  left: 8%;
-  right: 8%;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.pyc-step {
-  position: relative;
-  flex: 1;
-  text-align: center;
-}
-
-.pyc-stepDot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: var(--primary);
-  color: #fff;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  font-size: 18px;
-  box-shadow: 0 0 0 6px rgba(56, 182, 245, 0.25);
-}
-
-.pyc-step:last-child .pyc-stepDot {
-  background: #fff;
-  color: var(--navy);
-}
-
-.pyc-step p {
-  margin-top: 18px;
-  color: #fff;
-  font-weight: 600;
-  font-size: 15px;
-}
-
-/* ---------- Batches ---------- */
-.pyc-batch {
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-}
-
-.pyc-batch h4 {
-  background: var(--navy);
-  color: #fff;
-  padding: 20px 32px;
-  font-size: 20px;
-}
-
-.pyc-batch ul {
-  list-style: none;
-  margin: 0;
-  padding: 12px 32px 20px;
-}
-
-.pyc-batch li {
-  padding: 13px 0;
-  border-bottom: 1px dashed var(--border);
-}
-
-.pyc-batch li:last-child {
-  border-bottom: 0;
-  font-weight: 600;
-  color: var(--primary-dark);
-}
-
-/* ---------- Info cards ---------- */
-.pyc-infoCard {
-  height: 100%;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--primary);
-  border-radius: var(--radius);
-  padding: 30px 30px;
-  box-shadow: 0 4px 18px rgba(20, 25, 110, 0.04);
-}
-
-.pyc-infoCard h4 {
-  font-size: 19px;
-  margin-bottom: 10px;
-}
-
-/* ---------- Location ---------- */
-.pyc-location {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
-  border-radius: 16px;
-  padding: 56px 52px;
-  color: #d5dcf5;
-}
-
-.pyc-location h3 {
-  color: #fff;
-  font-size: 28px;
-  margin-bottom: 18px;
-}
-
-.pyc-location address {
-  margin: 0 0 20px;
-  line-height: 1.8;
-}
-
-.pyc-location address strong { color: #fff; }
-
-.pyc-contactLine {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-.pyc-contactLine a {
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.pyc-contactLine a:hover { text-decoration: underline; }
-.pyc-contactLine span { opacity: 0.4; }
-
-/* ---------- HOVER / MOUSE INTERACTIONS ---------- */
-.pyc-page {
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.pyc-badges span,
-.pyc-pill,
-.pyc-heroImage,
-.pyc-heroImage img,
-.pyc-panel,
-.pyc-panelWide,
-.pyc-batch,
-.pyc-batch h4,
-.pyc-infoCard,
-.pyc-checkList li,
-.pyc-checkList li::before,
-.pyc-checkList li::after,
-.pyc-moduleNo,
-.pyc-stepDot,
-.pyc-step p,
-.pyc-card h4,
-.pyc-module h4,
-.pyc-contactLine a {
-  transition: all 0.35s var(--ease);
-}
-
-.pyc-btnPrimary,
-.pyc-btnOutline,
-.pyc-btnWhite {
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease),
-    background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  /* Buttons: lift + glow, press effect on click */
-  .pyc-btnPrimary:hover,
-  .pyc-btnOutline:hover,
-  .pyc-btnWhite:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(56, 182, 245, 0.35);
-  }
-  .pyc-btnPrimary:active,
-  .pyc-btnOutline:active,
-  .pyc-btnWhite:active {
-    transform: translateY(-1px) scale(0.98);
-    box-shadow: 0 4px 10px rgba(56, 182, 245, 0.3);
-  }
-
-  /* Hero badges */
-  .pyc-badges span:hover {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 16px rgba(56, 182, 245, 0.3);
-  }
-  .pyc-pill:hover {
-    background: var(--primary);
-    color: #fff;
-    transform: scale(1.05);
-  }
-
-  /* Hero image: soft zoom + lift */
-  .pyc-heroImage:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 32px 64px rgba(20, 25, 110, 0.28);
-  }
-  .pyc-heroImage:hover img {
-    transform: scale(1.06);
-  }
-
-  /* Why-learn cards: lift, icon pops and tilts, title colour change */
-  .pyc-card:hover {
-    transform: translateY(-10px);
-  }
-  .pyc-card:hover .pyc-cardIcon {
-    transform: scale(1.12) rotate(-8deg);
-    box-shadow: 0 10px 20px rgba(56, 182, 245, 0.4);
-  }
-  .pyc-card:hover h4 {
-    color: var(--primary-dark);
-  }
-
-  /* Panels */
-  .pyc-panel:hover,
-  .pyc-panelWide:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(20, 25, 110, 0.12);
-  }
-
-  /* Check list rows: slide right, tick fills */
-  .pyc-checkList li:hover {
-    transform: translateX(8px);
-    color: var(--heading);
-  }
-  .pyc-checkList li:hover::before {
-    background: var(--primary);
-    transform: scale(1.15);
-  }
-  .pyc-checkList li:hover::after {
-    border-color: #fff;
-  }
-
-  /* Curriculum modules: lift, tint, number badge spins in */
-  .pyc-module:hover {
-    transform: translateY(-8px);
-    background: var(--light-bg);
-  }
-  .pyc-module:hover .pyc-moduleNo {
-    background: var(--navy);
-    transform: rotate(360deg) scale(1.1);
-  }
-  .pyc-module:hover h4 {
-    color: var(--primary-dark);
-  }
-
-  /* Journey steps */
-  .pyc-step:hover .pyc-stepDot {
-    transform: translateY(-6px) scale(1.15);
-    box-shadow: 0 0 0 10px rgba(56, 182, 245, 0.3);
-  }
-  .pyc-step:hover p {
-    color: var(--primary);
-    transform: translateY(-2px);
-  }
-
-  /* Batches */
-  .pyc-batch:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 44px rgba(20, 25, 110, 0.14);
-  }
-  .pyc-batch:hover h4 {
-    background: var(--primary);
-  }
-  .pyc-batch li:not(:last-child):hover {
-    padding-left: 10px;
-    color: var(--heading);
-  }
-
-  /* Info cards: lift + thicker accent edge */
-  .pyc-infoCard:hover {
-    transform: translateY(-6px);
-    box-shadow: inset 4px 0 0 var(--primary), 0 16px 36px rgba(20, 25, 110, 0.12);
-  }
-
-  /* Location links */
-  .pyc-contactLine a:hover {
-    color: #fff;
-    letter-spacing: 0.3px;
-  }
-}
-
-/* Respect users who prefer less motion */
-@media (prefers-reduced-motion: reduce) {
-  .pyc-page *,
-  .pyc-page *::before,
-  .pyc-page *::after {
-    transition: none !important;
-    transform: none !important;
-  }
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 991px) {
-  .pyc-section { padding: 64px 0; }
-  .pyc-hero { padding: 70px 0 60px; }
-  .pyc-heroTitle { font-size: 34px; }
-  .pyc-sectionHead h2 { font-size: 32px; }
-  .pyc-twoCol ul { columns: 1; }
-  .pyc-journey {
-    flex-direction: column;
-    gap: 24px;
-    align-items: flex-start;
-  }
-  .pyc-journey::before {
-    top: 0;
-    bottom: 0;
-    left: 26px;
-    right: auto;
-    width: 2px;
-    height: auto;
-  }
-  .pyc-step {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    text-align: left;
-  }
-  .pyc-step p { margin-top: 0; }
-}
-
-@media (max-width: 575px) {
-  .pyc-heroTitle { font-size: 28px; }
-  .pyc-sectionHead h2 { font-size: 26px; }
-  .pyc-sectionHead { margin-bottom: 36px; }
-  .pyc-location { padding: 38px 24px; }
-  .pyc-panelWide,
-  .pyc-panel { padding: 28px 22px; }
-  .pyc-btnPrimary,
-  .pyc-btnOutline,
-  .pyc-btnWhite { width: 100%; }
-
-  /* hero frame: slightly smaller on mobile */
-  .pyc-heroWrap { padding: 16px; }
-  .pyc-heroWrap::before { border-radius: 20px; }
-  .pyc-heroWrap::after { border-width: 5px; border-radius: 0 20px 0 0; }
-  .pyc-heroFrame::after { right: -22px; bottom: -22px; width: 64px; height: 64px; }
-  .pyc-heroImage { border-radius: 18px; border-width: 6px; }
-  .pyc-heroImage img { border-radius: 12px; }
-}
-`;
-
 /* ------------------------------------------------------------------ */
-/*  CONFIG – inga mattum maathina podhum                               */
+/*  CONFIG – links / image inga mattum maathina podhum                 */
 /* ------------------------------------------------------------------ */
 const HERO_IMAGE = "/assets/images/girl.webp"; // <-- unga image path
-const BROCHURE_LINK = "#"; // <-- brochure PDF link
-const ENROLL_LINK = "/contact-us";
+const FORM_LINK = "/training-services#form1"; // enroll button link (same as old)
+const ENROLL_LINK = "/contact-us"; // "Start a Project" link (same as old)
 
+/* ------------------------------------------------------------------ */
+/*  CONTENT                                                            */
+/* ------------------------------------------------------------------ */
 const highlights = [
   "100 Hours",
   "AI/ML Ready",
   "9 Modules",
   "Beginner Friendly",
-  "Certified",
+  "Certified Course",
 ];
 
 const whyLearn = [
-  { title: "Easy to Learn", text: "Simple and beginner-friendly syntax makes Python perfect for first-time programmers." },
-  { title: "Versatile", text: "Used in web development, AI, data science, automation, and more applications." },
-  { title: "High Demand", text: "Widely sought-after skill across all industries worldwide." },
-  { title: "Fast Development", text: "Write less, achieve more with powerful libraries and frameworks." },
-  { title: "Future-Proof", text: "Powers cutting-edge fields like machine learning and robotics." },
-  { title: "Massive Community", text: "Huge global community with extensive resources and support." },
+  {
+    title: "Easy to Learn",
+    text: "Python has a simple and readable structure, making it a good choice for people who are new to programming.",
+  },
+  {
+    title: "Versatile",
+    text: "Python is used in different areas, including web development, Artificial Intelligence, data science and automation.",
+  },
+  {
+    title: "High Demand",
+    text: "Python skills are useful across many industries, making it a valuable programming language to learn.",
+  },
+  {
+    title: "Fast Development",
+    text: "Python provides useful libraries and frameworks that help developers write code with less effort.",
+  },
+  {
+    title: "Future-Ready Skills",
+    text: "Python is widely used in growing technology fields such as Machine Learning and robotics.",
+  },
+  {
+    title: "Strong Community Support",
+    text: "Python has a large global community, with plenty of learning resources and support available for developers.",
+  },
 ];
 
 const whoShouldTake = [
-  "Anyone passionate about Artificial Intelligence and Machine Learning",
-  "Students, Higher secondary pass outs, and graduates in any discipline",
-  "Software professionals looking to add Python skills",
-  "Non-IT professionals wanting to transition into tech",
+  "Anyone interested in Artificial Intelligence and Machine Learning.",
+  "Higher secondary students, college students and graduates from any discipline.",
+  "Software professionals who want to develop their Python programming skills.",
+  "Non-IT professionals interested in moving into the technology field.",
 ];
 
 const prerequisites = [
-  "Basic computer literacy and ability to use a computer",
-  "Familiarity with mathematics at school level (logic, simple algebra) is helpful but not mandatory",
-  "A curious mindset and willingness to learn the artificial intelligence that is going to rule the world",
-  "Personal laptop is required for hands-on practice",
+  "Basic computer knowledge and the ability to use a computer.",
+  "School-level mathematics knowledge, such as logic and simple algebra, is helpful but not compulsory.",
+  "An interest in learning programming and Artificial Intelligence.",
+  "A personal laptop is required for practical coding sessions.",
 ];
 
 const curriculum = [
-  { title: "Introduction to Python", text: "Python setup, IDE configuration, first program, syntax basics" },
-  { title: "Python Basics", text: "Variables, data types, operators, control flow, loops" },
-  { title: "Data Structures", text: "Lists, tuples, sets, dictionaries, string manipulation" },
-  { title: "Functions & Modules", text: "Function definition, parameters, modules, packages, libraries" },
-  { title: "Object-Oriented Programming", text: "Classes, objects, inheritance, polymorphism, encapsulation" },
-  { title: "Error & File Handling", text: "Exception handling, file operations, CSV, JSON processing" },
-  { title: "Advanced Python Concepts", text: "Decorators, generators, regular expressions, threading" },
-  { title: "Working with Databases", text: "SQL basics, SQLite, MySQL connectivity, CRUD operations" },
-  { title: "Introduction to Django", text: "Web framework basics, MVT pattern, simple web application" },
+  {
+    title: "Introduction to Python",
+    text: "Understand what Python is and how to get started. Learn Python installation, IDE configuration, basic syntax and how to write your first program.",
+  },
+  {
+    title: "Python Basics",
+    text: "Learn about variables, data types, operators, control flow and loops. These concepts help you understand how Python programs work.",
+  },
+  {
+    title: "Data Structures",
+    text: "Work with Python data structures such as lists, tuples, sets and dictionaries. You will also learn string manipulation.",
+  },
+  {
+    title: "Functions & Modules",
+    text: "Understand how to create and use functions, work with parameters, and organise code using modules, packages and libraries.",
+  },
+  {
+    title: "Object-Oriented Programming",
+    text: "Learn important OOP concepts, including classes, objects, inheritance, polymorphism and encapsulation.",
+  },
+  {
+    title: "Error & File Handling",
+    text: "Understand exception handling and file operations. Learn how to work with CSV and JSON data.",
+  },
+  {
+    title: "Advanced Python Concepts",
+    text: "Explore advanced Python topics such as decorators, generators, regular expressions and threading.",
+  },
+  {
+    title: "Working with Databases",
+    text: "Learn SQL basics, SQLite and MySQL connectivity. Understand how to perform database operations using CRUD concepts.",
+  },
+  {
+    title: "Introduction to Django",
+    text: "Get introduced to the Django web framework. Learn the basics of the MVT pattern and how to create a simple web application.",
+  },
 ];
 
 const journey = [
-  "Python Basics",
-  "Data Handling",
-  "OOP Concepts",
-  "Database",
-  "Web Development",
-  "AI/ML Ready",
+  { title: "Python Basics", text: "Start with the fundamentals of Python programming." },
+  { title: "Data Handling", text: "Learn to work with different types of data." },
+  { title: "OOP Concepts", text: "Understand classes, objects and object-oriented programming." },
+  { title: "Database", text: "Learn database basics and how Python connects with databases." },
+  { title: "Web Development", text: "Explore web application development using Django." },
+  {
+    title: "AI/ML Ready",
+    text: "Build a foundation for learning advanced topics such as Artificial Intelligence and Machine Learning.",
+  },
 ];
 
 const achieve = [
-  "Solid foundation in Python programming concepts and best practices",
-  "Hands-on experience through real-world coding exercises and projects",
-  "Ability to build applications in areas like web development, data analysis, and automation",
-  "Problem-solving and logical thinking skills using Python",
-  "Certificate of Completion from SBros Tech Pvt Ltd",
-  "Preparation for advanced topics like AI, Machine Learning, and Data Science",
+  "Understand Python programming concepts and coding practices.",
+  "Gain practical experience through coding exercises and projects.",
+  "Learn to build applications related to web development, data analysis and automation.",
+  "Improve logical thinking and problem-solving skills.",
+  "Receive a Certificate of Completion from SBros Tech Pvt Ltd.",
+  "Build a foundation for advanced topics such as AI, Machine Learning and Data Science.",
 ];
 
 const batches = [
-  { title: "Weekday Batch", rows: ["Monday to Friday", "2 hours per day", "10 hours per week", "Total: 10 weeks"] },
-  { title: "Weekend Batch", rows: ["Saturday & Sunday", "5 hours per day", "10 hours per week", "Total: 10 weeks"] },
+  {
+    title: "Weekday Batch",
+    rows: ["Monday to Friday", "2 hours per day", "10 hours per week", "Total duration: 10 weeks"],
+  },
+  {
+    title: "Weekend Batch",
+    rows: ["Saturday and Sunday", "5 hours per day", "10 hours per week", "Total duration: 10 weeks"],
+  },
 ];
 
 const assessment = [
-  "2 hours of written assessment to test Python concepts",
-  "2 hours of project execution to demonstrate coding skills",
-  "Total 4 hours of comprehensive evaluation",
-  "Minimum 75% attendance required for certification eligibility",
+  "2-hour written assessment covering Python concepts.",
+  "2-hour project execution to demonstrate your coding skills.",
+  "Total assessment duration: 4 hours.",
+  "A minimum of 75% attendance is required to qualify for certification.",
 ];
 
 const courseInfo = [
-  { title: "Course Materials", text: "Comprehensive study materials, code examples, and practice exercises will be provided" },
-  { title: "Language of Instruction", text: "English (Tamil also will be used upon request)" },
-  { title: "Attendance Policy", text: "Minimum 75% attendance is mandatory for certification" },
+  {
+    title: "Course Materials",
+    text: "Study materials, code examples and practice exercises will be provided during the training.",
+  },
+  {
+    title: "Language of Instruction",
+    text: "Classes are conducted in English. Tamil can also be used upon request.",
+  },
+  {
+    title: "Attendance Policy",
+    text: "Students must maintain a minimum of 75% attendance to qualify for certification.",
+  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -863,15 +166,26 @@ const SectionHead = ({
   title: string;
   sub?: string;
 }) => (
-  <div className="pyc-sectionHead">
-    <span className="pyc-pill">{tag}</span>
-    <h2>{title}</h2>
-    {sub && <p>{sub}</p>}
+  <div className={"sectionHead"} style={{ textAlign: "center" }}>
+    <span className={"pill"}>{tag}</span>
+    <h2 style={{ textAlign: "center" }}>{title}</h2>
+    {sub && (
+      <p
+        style={{
+          textAlign: "center",
+          width: "100%",
+          maxWidth: "760px",
+          margin: "14px auto 0",
+        }}
+      >
+        {sub}
+      </p>
+    )}
   </div>
 );
 
 const CheckList = ({ items }: { items: string[] }) => (
-  <ul className="pyc-checkList">
+  <ul className={"checkList"}>
     {items.map((item) => (
       <li key={item}>{item}</li>
     ))}
@@ -883,51 +197,74 @@ const CheckList = ({ items }: { items: string[] }) => (
 /* ------------------------------------------------------------------ */
 const PythonCourse = () => {
   return (
-    <div className="pyc-page">
-      <style dangerouslySetInnerHTML={{ __html: css }} />
-
+    <div className={"page"}>
       {/* ============ HERO ============ */}
-      <section className="pyc-hero">
+      <section className={"hero"}>
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-lg-6">
-              <span className="pyc-pill">Python Programming</span>
-              <h1 className="pyc-heroTitle">
-                Start Your Journey into <em>AI, Data Science,</em> Web Development
-                &amp; Automation
+              <span className={"pill"}>Python Programming</span>
+              <h1 className={"heroTitle"}>
+                Python Programming Course in Nagercoil
               </h1>
+              <p className={"heroSub"}>
+                Start Your Journey into AI, Data Science, Web Development &amp;
+                Automation
+              </p>
+              <p className={"heroText"}>
+                Learn Python programming from the basics and develop practical
+                coding skills with SBros Tech. This course is designed for
+                beginners who want to understand Python, work with data, create
+                web applications and explore areas such as Artificial
+                Intelligence and Machine Learning.
+              </p>
+              <p className={"heroText"}>
+                With 100 hours of training and 9 structured modules, you will
+                learn important Python concepts through coding exercises and
+                practical projects.
+              </p>
 
-              <div className="pyc-badges">
+              <div className={"badges"}>
                 {highlights.map((h) => (
                   <span key={h}>{h}</span>
                 ))}
               </div>
 
-              <div className="pyc-btnRow">
-                <Link
-  href="/training-services#form1"
-  className="pyc-btnPrimary"
->
-  Enroll Now - ₹12,000
-</Link>
-                {/* <a href={BROCHURE_LINK} className="pyc-btnOutline" download>
-                  Download Brochure
-                </a> */}
+              <div className={"btnRow"}>
+                <Link href={FORM_LINK} className={"btnPrimary"}>
+                  Enroll Now - ₹12,000
+                </Link>
               </div>
             </div>
 
-            {/* ---- IMAGE PLACE ---- */}
+            {/* ---- IMAGE + FLOATING CARDS ---- */}
             <div className="col-lg-6">
-              <div className="pyc-heroWrap">
-                <div className="pyc-heroFrame">
-                  <div className="pyc-heroImage">
-                    <Image
-                      src={HERO_IMAGE}
-                      alt="Proffesional Digital marketing service "
-                      width={640}
-                      height={480}
-                      priority
-                    />
+              <div className={"heroWrap"}>
+                <div className={"floatCard floatTop"}>
+                  <span className={"floatIcon"}>9</span>
+                  <div>
+                    <strong>9 Modules</strong>
+                    <small>Step-by-step learning</small>
+                  </div>
+                </div>
+
+                <div className={"heroImage"}>
+                  <Image
+                    src={HERO_IMAGE}
+                    alt="Student learning Python programming at SBros Tech, Nagercoil"
+                    width={640}
+                    height={544}
+                    priority
+                  />
+                </div>
+
+               
+
+                <div className={"floatCard floatBottom"}>
+                  <span className={"floatIcon"}>100</span>
+                  <div>
+                    <strong>100 Hours</strong>
+                    <small>Certified training</small>
                   </div>
                 </div>
               </div>
@@ -937,14 +274,18 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ WHY LEARN ============ */}
-      <section className="pyc-section">
+      <section className={"section"}>
         <div className="container">
-          <SectionHead tag="Why Python" title="Why Learn Python?" />
+          <SectionHead
+            tag="Why Python"
+            title="Why Learn Python?"
+            sub="Python is a popular programming language used in web development, data science, Artificial Intelligence and automation. Its simple syntax makes it easier for beginners to start learning programming."
+          />
           <div className="row g-4">
             {whyLearn.map((item, i) => (
               <div className="col-lg-4 col-md-6" key={item.title}>
-                <div className="pyc-card">
-                  <span className="pyc-cardIcon">{i + 1}</span>
+                <div className={"card"}>
+                  <span className={"cardIcon"}>{i + 1}</span>
                   <h4>{item.title}</h4>
                   <p>{item.text}</p>
                 </div>
@@ -955,18 +296,22 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ WHO + PREREQUISITES ============ */}
-      <section className="pyc-section pyc-altBg">
+      <section className={"section altBg"}>
         <div className="container">
-          <SectionHead tag="Eligibility" title="Is This Course Right for You?" />
+          <SectionHead
+            tag="Eligibility"
+            title="Is This Python Programming Course Right for You?"
+            sub="This course is suitable for beginners, students and professionals who want to learn Python programming and improve their technical skills."
+          />
           <div className="row g-4">
             <div className="col-lg-6">
-              <div className="pyc-panel">
+              <div className={"panel"}>
                 <h3>Who Should Take This Course?</h3>
                 <CheckList items={whoShouldTake} />
               </div>
             </div>
             <div className="col-lg-6">
-              <div className="pyc-panel">
+              <div className={"panel"}>
                 <h3>Prerequisites</h3>
                 <CheckList items={prerequisites} />
               </div>
@@ -976,18 +321,18 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ CURRICULUM ============ */}
-      <section className="pyc-section">
+      <section className={"section"}>
         <div className="container">
           <SectionHead
             tag="Curriculum"
-            title="Course Curriculum"
-            sub="9 structured modules designed to take you from zero to job-ready."
+            title="Python Programming Course Curriculum"
+            sub="The course includes 9 structured modules that help you learn Python step by step, starting with the basics and moving towards advanced concepts."
           />
           <div className="row g-4">
             {curriculum.map((m, i) => (
               <div className="col-lg-4 col-md-6" key={m.title}>
-                <div className="pyc-module">
-                  <span className="pyc-moduleNo">
+                <div className={"module"}>
+                  <span className={"moduleNo"}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div>
@@ -1002,14 +347,19 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ LEARNING JOURNEY ============ */}
-      <section className="pyc-section pyc-journeySection">
+      <section className={"section journeySection"}>
         <div className="container">
-          <SectionHead tag="Roadmap" title="Your Learning Journey" />
-          <div className="pyc-journey">
+          <SectionHead
+            tag="Roadmap"
+            title="Your Python Learning Journey"
+            sub="The course follows a step-by-step learning path to help you understand Python programming and its practical applications."
+          />
+          <div className={"journey"}>
             {journey.map((step, i) => (
-              <div className="pyc-step" key={step}>
-                <span className="pyc-stepDot">{i + 1}</span>
-                <p>{step}</p>
+              <div className={"step"} key={step.title}>
+                <span className={"stepDot"}>{i + 1}</span>
+                <h4>{step.title}</h4>
+                <p>{step.text}</p>
               </div>
             ))}
           </div>
@@ -1017,11 +367,15 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ ACHIEVE ============ */}
-      <section className="pyc-section">
+      <section className={"section"}>
         <div className="container">
-          <SectionHead tag="Outcomes" title="What You'll Achieve" />
-          <div className="pyc-panelWide">
-            <div className="pyc-twoCol">
+          <SectionHead
+            tag="Outcomes"
+            title="What You'll Achieve After Learning Python"
+            sub="By completing this Python Programming Course, you will develop a foundation in programming and understand how Python is used in different technical areas."
+          />
+          <div className={"panelWide"}>
+            <div className={"twoCol"}>
               <CheckList items={achieve} />
             </div>
           </div>
@@ -1029,13 +383,17 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ SCHEDULE ============ */}
-      <section className="pyc-section pyc-altBg">
+      <section className={"section altBg"}>
         <div className="container">
-          <SectionHead tag="Schedule" title="Flexible Schedule Options" />
+          <SectionHead
+            tag="Schedule"
+            title="Flexible Python Training Schedule"
+            sub="Choose a training schedule that suits your availability. Both weekday and weekend batches include 10 hours of training per week."
+          />
           <div className="row g-4 justify-content-center">
             {batches.map((b) => (
               <div className="col-lg-5 col-md-6" key={b.title}>
-                <div className="pyc-batch">
+                <div className={"batch"}>
                   <h4>{b.title}</h4>
                   <ul>
                     {b.rows.map((r) => (
@@ -1050,23 +408,27 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ ASSESSMENT + CERTIFICATION ============ */}
-      <section className="pyc-section">
+      <section className={"section"}>
         <div className="container">
-          <SectionHead tag="Evaluation" title="Assessment & Certification" />
+          <SectionHead
+            tag="Evaluation"
+            title="Python Course Assessment & Certification"
+            sub="The course includes a written assessment and a practical project evaluation to check your understanding of Python programming."
+          />
           <div className="row g-4">
             <div className="col-lg-7">
-              <div className="pyc-panel">
+              <div className={"panel"}>
                 <h3>Assessment Structure</h3>
                 <CheckList items={assessment} />
               </div>
             </div>
             <div className="col-lg-5">
-              <div className="pyc-panel pyc-certPanel">
+              <div className={"panel certPanel"}>
                 <h3>Certification</h3>
                 <p>
-                  A certificate of <strong>&quot;Python Programming&quot;</strong>{" "}
-                  endorsed by SBros Tech Pvt Ltd will be issued to all successful
-                  students upon completion of the course and assessment.
+                  Students who successfully complete the course and assessment
+                  will receive a <strong>Python Programming Certificate</strong>{" "}
+                  endorsed by SBros Tech Pvt Ltd.
                 </p>
               </div>
             </div>
@@ -1075,13 +437,13 @@ const PythonCourse = () => {
       </section>
 
       {/* ============ COURSE INFORMATION ============ */}
-      <section className="pyc-section pyc-altBg">
+      <section className={"section altBg"}>
         <div className="container">
-          <SectionHead tag="Details" title="Course Information" />
+          <SectionHead tag="Details" title="Python Programming Course Information" />
           <div className="row g-4">
             {courseInfo.map((c) => (
               <div className="col-lg-4 col-md-6" key={c.title}>
-                <div className="pyc-infoCard">
+                <div className={"infoCard"}>
                   <h4>{c.title}</h4>
                   <p>{c.text}</p>
                 </div>
@@ -1091,25 +453,25 @@ const PythonCourse = () => {
         </div>
       </section>
 
-      {/* ============ LOCATION + CTA ============ */}
-      <section className="pyc-section">
+      {/* ============ LOCATION + ENROLL ============ */}
+      <section className={"section"}>
         <div className="container">
-          <div className="pyc-location">
+          <div className={"location"}>
             <div className="row align-items-center g-4">
               <div className="col-lg-7">
                 <h3>Training Location</h3>
                 <address>
                   <strong>SBros Tech Pvt Ltd</strong>
                   <br />
-                  No.15/25, Madavilagam,
+                  No. 15/25, Madavilagam,
                   <br />
                   Kandanvilai Post,
                   <br />
                   Kanniyakumari District,
                   <br />
-                  Tamil Nadu - PIN 629810
+                  Tamil Nadu – PIN 629810.
                 </address>
-                <p className="pyc-contactLine">
+                <p className={"contactLine"}>
                   <a href="mailto:info@sbrostech.com">info@sbrostech.com</a>
                   <span>|</span>
                   <a
@@ -1122,17 +484,16 @@ const PythonCourse = () => {
                 </p>
               </div>
               <div className="col-lg-5 text-lg-end">
-               <Link
-  href="/training-services#form1"
-  className="pyc-btnPrimary"
->
-  Enroll Now - ₹12,000
-</Link>
+                <Link href={FORM_LINK} className={"btnPrimary"}>
+                  Enroll Now - ₹12,000
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      
     </div>
   );
 };

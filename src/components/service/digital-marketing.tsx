@@ -1,588 +1,673 @@
-
-"use client";
-
-import React, { useEffect } from "react";
+import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 
+/* ------------------------------------------------------------------ */
+/*  CONFIG – links / image inga mattum maathina podhum                 */
+/* ------------------------------------------------------------------ */
+const HERO_IMAGE = "/assets/images/happy.webp"; // <-- unga image path (same as old)
+const FORM_LINK = "/training-services#form1"; // enroll link (same as old)
+const CONTACT_LINK = "/contact-us"; // contact link (same as old)
+const EMAIL = "info@sbrostech.com";
+const WEBSITE = "https://sbrostech.com/"; // same as old
 
-const modules = [
-  {
-    number: "01",
-    title: "Introduction to Digital Marketing",
-    description: "Digital ecosystem, marketing channels, and career paths.",
-  },
-  {
-    number: "02",
-    title: "WordPress Website Designing",
-    description: "Create professional websites without coding.",
-  },
-  {
-    number: "03",
-    title: "Search Engine Optimization (SEO)",
-    description: "On-page, off-page, technical SEO, and keyword research.",
-  },
-  {
-    number: "04",
-    title: "Content Marketing",
-    description: "Content strategy, blogging, and copywriting techniques.",
-  },
-  {
-    number: "05",
-    title: "Social Media Marketing (SMM)",
-    description: "Facebook, Instagram, LinkedIn, and social media strategies.",
-  },
-  {
-    number: "06",
-    title: "Search Engine Marketing (SEM)",
-    description: "Google Ads, PPC campaigns, and ad optimization.",
-  },
-  {
-    number: "07",
-    title: "Email Marketing",
-    description: "Email campaigns, automation, and list building.",
-  },
-  {
-    number: "08",
-    title: "Affiliate & Influencer Marketing",
-    description: "Partnership strategies and influencer collaboration.",
-  },
-  {
-    number: "09",
-    title: "Web Analytics & Conversion",
-    description: "Google Analytics, conversion optimization, and A/B testing.",
-  },
-  {
-    number: "10",
-    title: "Digital Marketing Strategy & Tools",
-    description: "Campaign planning, marketing tools, and automation.",
-  },
-  {
-    number: "11",
-    title: "Emerging Trends",
-    description: "AI in marketing, voice search, and video marketing.",
-  },
+/* ------------------------------------------------------------------ */
+/*  CONTENT                                                            */
+/* ------------------------------------------------------------------ */
+const heroStats = [
+  { value: "100", label: "Training Hours" },
+  { value: "11", label: "Course Modules" },
+  { value: "5+", label: "Projects" },
+  { value: "10+", label: "Tools" },
 ];
 
 const benefits = [
   {
-    icon: "↗",
+    icon: "fa-chart-line",
     title: "Huge Career Opportunities",
-    description:
-      "Explore opportunities across industries with strong career growth potential.",
+    text: "Explore digital marketing opportunities across different industries and learn about career paths in the online marketing field.",
   },
   {
-    icon: "₹",
+    icon: "fa-money-bill-wave",
     title: "High-Paying Jobs",
-    description:
-      "Build practical skills that can help you pursue competitive digital marketing roles.",
+    text: "Develop practical digital marketing skills that can help you prepare for professional marketing roles.",
   },
   {
-    icon: "◈",
+    icon: "fa-store",
     title: "Boost for Entrepreneurs",
-    description:
-      "Learn to promote your own brand, products, and business online.",
+    text: "Learn how to promote your own brand, products and business through online marketing.",
   },
   {
-    icon: "◎",
+    icon: "fa-bullseye",
     title: "In-Demand Skills",
-    description:
-      "Develop skills in SEO, social media, content, email, and paid advertising.",
+    text: "Understand important digital marketing areas, including SEO, social media marketing, content marketing, email marketing and paid advertising.",
   },
   {
-    icon: "⌘",
+    icon: "fa-laptop-code",
     title: "Hands-On Experience",
-    description:
-      "Practise campaign planning through live projects and real-world exercises.",
+    text: "Practise campaign planning and marketing activities through live projects and practical exercises.",
   },
   {
-    icon: "🌐",
+    icon: "fa-globe",
     title: "Global Opportunities",
-    description:
-      "Explore remote work and digital marketing opportunities worldwide.",
+    text: "Understand digital marketing opportunities in different markets, including remote work opportunities.",
   },
+];
+
+const suitableFor = [
+  "Marketing and sales professionals who want to improve their skills.",
+  "Business owners and entrepreneurs who want to grow online.",
+  "Students, higher secondary pass-outs and graduates.",
+  "People interested in changing their career.",
+  "Non-IT professionals exploring digital marketing opportunities.",
+  "Content creators and influencers who want to build their brand.",
 ];
 
 const audience = [
-  { icon: "01", title: "Students & Graduates" },
-  { icon: "02", title: "Marketing Professionals" },
-  { icon: "03", title: "Business Owners" },
-  { icon: "04", title: "Freelancers" },
-  { icon: "05", title: "Career Switchers" },
-  { icon: "06", title: "Content Creators" },
+  {
+    icon: "fa-graduation-cap",
+    title: "Students & Graduates",
+    text: "Learn digital marketing fundamentals and explore career opportunities.",
+  },
+  {
+    icon: "fa-bullhorn",
+    title: "Marketing Professionals",
+    text: "Improve your existing marketing knowledge with practical digital skills.",
+  },
+  {
+    icon: "fa-shop",
+    title: "Business Owners",
+    text: "Understand how to promote your business, products and services online.",
+  },
+  {
+    icon: "fa-laptop-house",
+    title: "Freelancers",
+    text: "Develop digital marketing skills for freelance work and projects.",
+  },
+  {
+    icon: "fa-route",
+    title: "Career Switchers",
+    text: "Learn the basics of digital marketing and explore a new career direction.",
+  },
+  {
+    icon: "fa-video",
+    title: "Content Creators",
+    text: "Understand online promotion and ways to build your digital presence.",
+  },
+];
+
+const prerequisites = [
+  "Basic computer knowledge and internet browsing skills.",
+  "School-level mathematics is helpful but not compulsory.",
+  "Interest in learning digital marketing.",
+  "A personal laptop is required for practical training.",
+];
+
+const modules = [
+  {
+    no: "01",
+    title: "Introduction to Digital Marketing",
+    text: "Understand the digital marketing environment, different marketing channels and available career opportunities.",
+  },
+  {
+    no: "02",
+    title: "WordPress Website Designing",
+    text: "Learn how to create professional websites using WordPress without writing code.",
+  },
+  {
+    no: "03",
+    title: "Search Engine Optimization (SEO)",
+    text: "Understand on-page SEO, off-page SEO, technical SEO and keyword research to improve website visibility in search engines.",
+  },
+  {
+    no: "04",
+    title: "Content Marketing",
+    text: "Learn content planning, blogging and copywriting techniques to create useful online content.",
+  },
+  {
+    no: "05",
+    title: "Social Media Marketing (SMM)",
+    text: "Explore Facebook, Instagram, LinkedIn and other social media marketing strategies.",
+  },
+  {
+    no: "06",
+    title: "Search Engine Marketing (SEM)",
+    text: "Learn Google Ads, pay-per-click (PPC) campaigns and basic ad optimization techniques.",
+  },
+  {
+    no: "07",
+    title: "Email Marketing",
+    text: "Understand email campaigns, email automation and email list building.",
+  },
+  {
+    no: "08",
+    title: "Affiliate & Influencer Marketing",
+    text: "Learn about affiliate marketing, partnership strategies and influencer collaborations.",
+  },
+  {
+    no: "09",
+    title: "Web Analytics & Conversion",
+    text: "Understand Google Analytics, conversion optimization and A/B testing to measure marketing performance.",
+  },
+  {
+    no: "10",
+    title: "Digital Marketing Strategy & Tools",
+    text: "Learn campaign planning, digital marketing tools and marketing automation.",
+  },
+  {
+    no: "11",
+    title: "Emerging Trends",
+    text: "Explore new digital marketing trends, including AI in marketing, voice search and video marketing.",
+  },
 ];
 
 const outcomes = [
-  "Explore career opportunities across industries.",
-  "Build skills for digital marketing roles.",
-  "Promote your own brand or business online.",
-  "Learn SEO, social media, content, email, and paid ads.",
-  "Gain practical experience through projects and campaigns.",
-  "Earn an SBros Tech course completion certificate after meeting assessment requirements.",
+  {
+    title: "Explore Career Opportunities",
+    text: "Understand different digital marketing roles and career opportunities across industries.",
+  },
+  {
+    title: "Build Digital Marketing Skills",
+    text: "Develop knowledge of important digital marketing concepts and techniques.",
+  },
+  {
+    title: "Promote Your Business Online",
+    text: "Understand how to promote your own brand, products or business through digital platforms.",
+  },
+  {
+    title: "Learn Important Marketing Techniques",
+    text: "Gain knowledge of SEO, social media, content marketing, email marketing and paid advertising.",
+  },
+  {
+    title: "Gain Practical Experience",
+    text: "Apply what you learn through practical projects and campaign activities.",
+  },
+  {
+    title: "Receive Course Certification",
+    text: "Earn an SBros Tech course completion certificate after meeting the course and assessment requirements.",
+  },
 ];
 
+const metrics = [
+  { value: "11", label: "Modules" },
+  { value: "100", label: "Training Hours" },
+  { value: "10+", label: "Tools Covered" },
+  { value: "5+", label: "Projects" },
+];
+
+const batches = [
+  {
+    icon: "fa-sun",
+    title: "Weekday Batch",
+    days: "Monday to Friday",
+    perDay: "2 hours per day",
+  },
+  {
+    icon: "fa-calendar-days",
+    title: "Weekend Batch",
+    days: "Saturday and Sunday",
+    perDay: "5 hours per day",
+  },
+];
+
+const courseInfo = [
+  {
+    icon: "fa-book-open",
+    title: "Course Materials",
+    text: "Study materials, templates and tools will be provided to support your learning throughout the course.",
+  },
+  {
+    icon: "fa-language",
+    title: "Language of Instruction",
+    text: "The course is conducted in English. Tamil can also be used upon request.",
+  },
+  {
+    icon: "fa-calendar-check",
+    title: "Attendance Policy",
+    text: "Students must maintain a minimum of 75% attendance to be eligible for course certification.",
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/*  Small reusable piece                                               */
+/* ------------------------------------------------------------------ */
+const SectionHead = ({
+  tag,
+  title,
+  sub,
+  light = false,
+}: {
+  tag: string;
+  title: string;
+  sub?: string;
+  light?: boolean;
+}) => (
+  <div
+    className={`dm-head ${light ? "dm-head-light" : ""}`}
+    style={{ textAlign: "center" }}
+  >
+    <span className="dm-pill">{tag}</span>
+    <h2 style={{ textAlign: "center" }}>{title}</h2>
+    {sub && (
+      <p
+        style={{
+          textAlign: "center",
+          width: "100%",
+          maxWidth: "760px",
+          margin: "14px auto 0",
+        }}
+      >
+        {sub}
+      </p>
+    )}
+  </div>
+);
+
+/* ------------------------------------------------------------------ */
+/*  Main component                                                     */
+/* ------------------------------------------------------------------ */
 const DigitalMarketing = () => {
-  useEffect(() => {
-    const elements = document.querySelectorAll(".dm-reveal");
-
-    if (!("IntersectionObserver" in window)) {
-      elements.forEach((element) => element.classList.add("dm-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("dm-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px",
-      }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="dm-page">
-      {/* HERO */}
+      {/* ============ HERO ============ */}
       <section className="dm-hero">
-        <div className="dm-container dm-hero-grid">
-          <div className="dm-hero-content dm-reveal">
-            <span className="dm-eyebrow">
-              SBROS TECH · PROFESSIONAL TRAINING
-            </span>
+        <div className="container">
+          <div className="row align-items-center g-5">
+            <div className="col-lg-6">
+              <span className="dm-pill">Professional Training</span>
+              <h1 className="dm-hero-title">
+                Digital Marketing Course in Nagercoil
+              </h1>
+              <p className="dm-hero-sub">Master the Digital World</p>
+              <p className="dm-hero-text">
+                Learn digital marketing with practical training at SBros Tech.
+                Develop useful skills in SEO, social media marketing, Google
+                Ads, content marketing and other important areas of online
+                marketing. Get hands-on experience through practical exercises,
+                live projects and real-world campaign activities.
+              </p>
 
-            <h1>
-              Digital Marketing
-              <span> Master the Digital World.</span>
-            </h1>
+              <div className="dm-hero-stats">
+                {heroStats.map((s) => (
+                  <div key={s.label}>
+                    <strong>{s.value}</strong>
+                    <span>{s.label}</span>
+                  </div>
+                ))}
+              </div>
 
-            <p className="dm-hero-description">
-              Transform your career with in-demand digital skills,
-              practical training, and real-world campaign experience.
-            </p>
+              <div className="dm-btn-row">
+                <a className="dm-btn dm-btn-primary" href={FORM_LINK}>
+                  Enroll Now - ₹12,000
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                </a>
+              </div>
 
-            <div className="dm-hero-stats">
-              <div>
-                <strong>100</strong>
-                <span>Training Hours</span>
-              </div>
-              <div>
-                <strong>11</strong>
-                <span>Course Modules</span>
-              </div>
-              <div>
-                <strong>5+</strong>
-                <span>Projects</span>
-              </div>
-              <div>
-                <strong>10+</strong>
-                <span>Tools</span>
-              </div>
+              <ul className="dm-hero-note">
+                <li>
+                  <i className="fa-solid fa-circle-check" aria-hidden="true" />
+                  Practical Learning
+                </li>
+                <li>
+                  <i className="fa-solid fa-circle-check" aria-hidden="true" />
+                  Live Projects
+                </li>
+                <li>
+                  <i className="fa-solid fa-circle-check" aria-hidden="true" />
+                  Course Certification
+                </li>
+              </ul>
             </div>
 
-           <div className="dm-hero-actions">
-  <a
-    className="dm-btn dm-btn-primary"
-    href="/training-services#form1"
-  >
-    Enroll Now · ₹12,000
-    <span aria-hidden="true"> ↗</span>
-  </a>
-
-  {/* <a
-    className="dm-btn dm-btn-outline"
-    href="#dm-curriculum"
-  >
-    Explore Curriculum
-  </a> */}
-</div>
-
-            <div className="dm-hero-note">
-              <span>✓</span> Practical Learning
-              <span>✓</span> Live Projects
-              <span>✓</span> Course Certification
-            </div>
-          </div>
-
-          <div className="dm-hero-visual dm-reveal">
-            {/* Replace this image with your preferred course banner */}
-            <div className="dm-image-frame">
-              <img
-                src="/assets/images/happy.webp"
-                alt="SBros Tech team workplace in Nagercoil"
-              />
-
-              <div className="dm-image-overlay">
-                <span className="dm-image-tag">CAREER-FOCUSED TRAINING</span>
-                <h2>Learn. Practise. Grow.</h2>
-                <p>Build your digital marketing skills with SBros Tech.</p>
-              </div>
-            </div>
-
-            <div className="dm-floating-card dm-floating-top">
-              <span className="dm-floating-icon">↗</span>
-              <div>
-                <strong>Real-World Skills</strong>
-                <span>Practical campaign experience</span>
-              </div>
-            </div>
-
-            <div className="dm-floating-card dm-floating-bottom">
-              <span className="dm-floating-icon">✓</span>
-              <div>
-                <strong>11 Learning Modules</strong>
-                <span>Structured course curriculum</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* WHY LEARN */}
-      <section className="dm-section" id="dm-benefits">
-        <div className="dm-container">
-          <div className="dm-section-heading dm-reveal">
-            <span className="dm-eyebrow">WHY CHOOSE THIS COURSE</span>
-            <h2>
-              Why Learn <span>Digital Marketing?</span>
-            </h2>
-            <p>
-              Develop relevant digital skills to grow your career,
-              strengthen your business, and reach the right audience online.
-            </p>
-          </div>
-
-          <div className="dm-benefit-grid">
-            {benefits.map((item, index) => (
-              <article
-                className="dm-benefit-card dm-reveal"
-                key={item.title}
-                style={{ transitionDelay: `${index * 70}ms` }}
-              >
-                <span className="dm-card-icon">{item.icon}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-                <span className="dm-card-arrow" aria-hidden="true">
-                  ↗
-                </span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHO SHOULD JOIN */}
-      <section className="dm-section dm-section-soft" id="dm-audience">
-        <div className="dm-container dm-two-column">
-          <div className="dm-section-heading dm-heading-left dm-reveal">
-            <span className="dm-eyebrow">WHO CAN JOIN?</span>
-            <h2>
-              Designed for Your <span>Next Step</span>
-            </h2>
-            <p>
-              Whether you are starting your career, growing a business,
-              or learning a new skill, this course helps you understand
-              the digital marketing landscape.
-            </p>
-
-            <ul className="dm-check-list">
-              <li>Marketing and sales professionals upgrading their skills</li>
-              <li>Business owners and entrepreneurs growing online</li>
-              <li>Students, higher secondary pass-outs, and graduates</li>
-              <li>Career switchers exploring digital roles</li>
-              <li>Non-IT professionals exploring digital opportunities</li>
-              <li>Content creators and influencers building their brand</li>
-            </ul>
-          </div>
-
-          <div className="dm-audience-grid dm-reveal">
-            {audience.map((item) => (
-              <div className="dm-audience-card" key={item.title}>
-                <span>{item.icon}</span>
-                <h3>{item.title}</h3>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* PREREQUISITES */}
-      <section className="dm-section">
-        <div className="dm-container dm-prereq-panel dm-reveal">
-          <div className="dm-prereq-heading">
-            <span className="dm-eyebrow">GET READY TO LEARN</span>
-            <h2>
-              Course <span>Prerequisites</span>
-            </h2>
-            <p>No advanced technical background is required.</p>
-          </div>
-
-          <ul className="dm-check-list">
-            <li>Basic computer literacy and internet navigation skills.</li>
-            <li>
-              School-level mathematics is helpful, but not mandatory.
-            </li>
-            <li>
-              Curiosity and willingness to learn online marketing.
-            </li>
-            <li>
-              A personal laptop is required for hands-on practice.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      {/* CURRICULUM */}
-      <section
-        className="dm-section dm-section-soft"
-        id="dm-curriculum"
-      >
-        <div className="dm-container">
-          <div className="dm-section-heading dm-reveal">
-            <span className="dm-eyebrow">YOUR LEARNING JOURNEY</span>
-            <h2>
-              Course <span>Curriculum</span>
-            </h2>
-            <p>
-              Explore 11 structured modules covering essential digital
-              marketing concepts, tools, and campaign techniques.
-            </p>
-          </div>
-
-          <div className="dm-module-list">
-            {modules.map((item, index) => (
-              <article
-                className="dm-module-card dm-reveal"
-                key={item.number}
-                style={{ transitionDelay: `${(index % 3) * 65}ms` }}
-              >
-                <span className="dm-module-number">{item.number}</span>
-                <div className="dm-module-content">
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
+            <div className="col-lg-6">
+              <div className="dm-visual">
+                <div className="dm-visual-img">
+                  <Image
+                    src={HERO_IMAGE}
+                    alt="Digital marketing students at SBros Tech training centre, Nagercoil"
+                    width={640}
+                    height={600}
+                    priority
+                  />
+                  <div className="dm-visual-caption">
+                    <span>Career-Focused Training</span>
+                    <h2>Learn. Practise. Grow.</h2>
+                    <p>
+                      Build your digital marketing knowledge with structured
+                      training at SBros Tech.
+                    </p>
+                  </div>
                 </div>
-                <span className="dm-module-arrow" aria-hidden="true">
-                  ↗
+
+                <div className="dm-float dm-float-top">
+                  <span className="dm-float-icon">
+                    <i className="fa-solid fa-chart-line" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <strong>Real-World Skills</strong>
+                    <small>Practical campaign experience</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ WHY LEARN (navy panel + grid) ============ */}
+      <section className="dm-section">
+        <div className="container">
+          <div className="dm-adv">
+            <div className="dm-adv-side">
+              <span className="dm-pill">Why Choose This Course</span>
+              <h2>Why Learn Digital Marketing?</h2>
+              <p>
+                Digital marketing skills are useful for businesses,
+                professionals and students. This course helps you understand
+                online marketing methods and develop practical skills to reach
+                the right audience.
+              </p>
+              <div className="dm-adv-badge">
+                <strong>100</strong>
+                <span>hours of practical training</span>
+              </div>
+            </div>
+
+            <div className="dm-adv-grid">
+              {benefits.map((b) => (
+                <article className="dm-adv-card" key={b.title}>
+                  <span className="dm-adv-icon">
+                    <i className={`fa-solid ${b.icon}`} aria-hidden="true" />
+                  </span>
+                  <h3>{b.title}</h3>
+                  <p>{b.text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ WHO CAN JOIN (text + staggered tiles) ============ */}
+      <section className="dm-section dm-alt">
+        <div className="container">
+          <div className="dm-who">
+            <div className="dm-who-text">
+              <span className="dm-pill">Who Can Join?</span>
+              <h2>Designed for Your Next Step</h2>
+              <p>
+                Whether you are a student, business owner or working
+                professional, this digital marketing course helps you understand
+                online marketing and develop useful skills.
+              </p>
+              <h3>This course is suitable for:</h3>
+              <ul className="dm-ticks">
+                {suitableFor.map((s) => (
+                  <li key={s}>
+                    <i className="fa-solid fa-check" aria-hidden="true" />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="dm-who-tiles">
+              {audience.map((a) => (
+                <div className="dm-tile" key={a.title}>
+                  <span className="dm-tile-icon">
+                    <i className={`fa-solid ${a.icon}`} aria-hidden="true" />
+                  </span>
+                  <h4>{a.title}</h4>
+                  <p>{a.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============ PREREQUISITES (stepper strip) ============ */}
+      <section className="dm-section">
+        <div className="container">
+          <SectionHead
+            tag="Get Ready to Learn"
+            title="Course Prerequisites"
+            sub="You do not need an advanced technical background to join this digital marketing training course. A basic understanding of computers and an interest in online marketing are enough to get started."
+          />
+          <ol className="dm-checkpoints">
+            {prerequisites.map((p, i) => (
+              <li key={p}>
+                <span className="dm-checkpoint-dot">
+                  <i className="fa-solid fa-check" aria-hidden="true" />
                 </span>
-              </article>
+                <small>Step {i + 1}</small>
+                <p>{p}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ============ CURRICULUM (zigzag timeline) ============ */}
+      <section className="dm-section dm-alt">
+        <div className="container">
+          <SectionHead
+            tag="Your Learning Journey"
+            title="Digital Marketing Course Curriculum"
+            sub="Learn digital marketing through 11 structured modules. The course covers important marketing concepts, online platforms, tools and campaign techniques."
+          />
+          <ol className="dm-timeline">
+            {modules.map((m) => (
+              <li className="dm-tl-item" key={m.no}>
+                <span className="dm-tl-no">{m.no}</span>
+                <div className="dm-tl-card">
+                  <h3>{m.title}</h3>
+                  <p>{m.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ============ OUTCOMES (navy, big numerals) ============ */}
+      <section className="dm-section dm-navy">
+        <div className="container">
+          <SectionHead
+            light
+            tag="Your Future Starts Here"
+            title="What You'll Achieve"
+            sub="Through guided learning, practical exercises and project-based activities, you will develop a foundation in digital marketing. After completing the course, you will be able to:"
+          />
+          <div className="dm-outcomes">
+            {outcomes.map((o, i) => (
+              <div className="dm-outcome" key={o.title}>
+                <span className="dm-outcome-no">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="dm-metrics">
+            {metrics.map((m) => (
+              <div key={m.label}>
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* OUTCOMES */}
+      {/* ============ SCHEDULE (wide rows) ============ */}
       <section className="dm-section">
-        <div className="dm-container dm-outcomes-layout">
-          <div className="dm-section-heading dm-heading-left dm-reveal">
-            <span className="dm-eyebrow">YOUR FUTURE STARTS HERE</span>
-            <h2>
-              What You&apos;ll <span>Achieve</span>
-            </h2>
-            <p>
-              Gain a foundation in digital marketing through guided learning,
-              practical exercises, and project-based experience.
-            </p>
-          </div>
-
-          <div className="dm-outcome-list dm-reveal">
-            {outcomes.map((item, index) => (
-              <div className="dm-outcome-item" key={item}>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{item}</p>
+        <div className="container">
+          <SectionHead
+            tag="Learn at Your Pace"
+            title="Flexible Schedule Options"
+            sub="Choose a training batch that fits your daily schedule. SBros Tech offers weekday and weekend learning options."
+          />
+          <div className="dm-batches">
+            {batches.map((b) => (
+              <div className="dm-batch" key={b.title}>
+                <span className="dm-batch-icon">
+                  <i className={`fa-solid ${b.icon}`} aria-hidden="true" />
+                </span>
+                <div className="dm-batch-name">
+                  <h3>{b.title}</h3>
+                  <p>{b.days}</p>
+                </div>
+                <ul className="dm-batch-stats">
+                  <li>
+                    <strong>{b.perDay.split(" ")[0]} hrs</strong>
+                    <span>per day</span>
+                  </li>
+                  <li>
+                    <strong>10 hrs</strong>
+                    <span>per week</span>
+                  </li>
+                  <li className="dm-batch-total">
+                    <strong>10 Weeks</strong>
+                    <span>Total Duration</span>
+                  </li>
+                </ul>
               </div>
             ))}
           </div>
         </div>
-
-        <div className="dm-container dm-metric-grid dm-reveal">
-          <div><strong>11</strong><span>Modules</span></div>
-          <div><strong>100</strong><span>Training Hours</span></div>
-          <div><strong>10+</strong><span>Tools Covered</span></div>
-          <div><strong>5+</strong><span>Projects</span></div>
-        </div>
       </section>
 
-      {/* SCHEDULE */}
-      <section className="dm-section dm-section-soft" id="dm-schedule">
-        <div className="dm-container">
-          <div className="dm-section-heading dm-reveal">
-            <span className="dm-eyebrow">LEARN AT YOUR PACE</span>
-            <h2>
-              Flexible <span>Schedule Options</span>
-            </h2>
-            <p>Choose a batch that suits your routine.</p>
-          </div>
-
-          <div className="dm-schedule-grid">
-            <article className="dm-schedule-card dm-reveal">
-              <span className="dm-schedule-icon">☀</span>
-              <h3>Weekday Batch</h3>
-              <strong>Monday to Friday</strong>
-              <p>2 hours per day</p>
-              <p>10 hours per week</p>
-              <div className="dm-schedule-duration">
-                Total Duration <strong>10 Weeks</strong>
-              </div>
-            </article>
-
-            <article className="dm-schedule-card dm-schedule-featured dm-reveal">
-              <span className="dm-schedule-icon">✦</span>
-              <h3>Weekend Batch</h3>
-              <strong>Saturday &amp; Sunday</strong>
-              <p>5 hours per day</p>
-              <p>10 hours per week</p>
-              <div className="dm-schedule-duration">
-                Total Duration <strong>10 Weeks</strong>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* ASSESSMENT & CERTIFICATION */}
-      <section className="dm-section">
-        <div className="dm-container dm-two-column dm-assessment">
-          <div className="dm-section-heading dm-heading-left dm-reveal">
-            <span className="dm-eyebrow">MEASURE YOUR PROGRESS</span>
-            <h2>
-              Assessment &amp; <span>Certification</span>
-            </h2>
-            <p>
-              Complete the course assessments to demonstrate your knowledge
-              and practical understanding of digital marketing.
-            </p>
-          </div>
-
-          <div className="dm-assessment-card dm-reveal">
-            <h3>Assessment Structure</h3>
-            <div className="dm-assessment-row">
-              <span>01</span>
-              <div>
-                <strong>Written Assessment</strong>
-                <p>2 hours to assess marketing knowledge.</p>
-              </div>
-            </div>
-            <div className="dm-assessment-row">
-              <span>02</span>
-              <div>
-                <strong>Practical Project</strong>
-                <p>2 hours for practical campaign creation.</p>
-              </div>
-            </div>
-            <div className="dm-attendance-note">
-              <span>✓</span>
-              Minimum 75% attendance is required for certification eligibility.
-            </div>
-            <div className="dm-certificate-note">
-              <span className="dm-certificate-icon">★</span>
-              <div>
-                <strong>SBros Tech Certification</strong>
+      {/* ============ ASSESSMENT + CERTIFICATION ============ */}
+      <section className="dm-section dm-alt">
+        <div className="container">
+          <SectionHead
+            tag="Measure Your Progress"
+            title="Assessment & Certification"
+            sub="Your learning progress is evaluated through written and practical assessments. These assessments help demonstrate your understanding of digital marketing concepts and practical campaign activities."
+          />
+          <div className="dm-assess">
+            <div className="dm-assess-steps">
+              <h3>Assessment Structure</h3>
+              <ol>
+                <li>
+                  <span>01</span>
+                  <div>
+                    <h4>Written Assessment</h4>
+                    <p>2 hours to assess your digital marketing knowledge.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <h4>Practical Project</h4>
+                    <p>
+                      2 hours to demonstrate your practical understanding
+                      through campaign creation.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <div className="dm-attend">
+                <strong>75%</strong>
                 <p>
-                  Successful students receive a Digital Marketing course
-                  completion certificate endorsed by SBros Tech Pvt Ltd,
-                  subject to course and assessment requirements.
+                  <b>Certification Requirement:</b> A minimum of 75% attendance
+                  is required to be eligible for certification.
                 </p>
               </div>
             </div>
+
+            <div className="dm-cert">
+              <span className="dm-cert-icon">
+                <i className="fa-solid fa-award" aria-hidden="true" />
+              </span>
+              <small>SBros Tech Certification</small>
+              <h3>Digital Marketing Course Completion Certificate</h3>
+              <p>
+                Students who successfully meet the course and assessment
+                requirements will receive a Digital Marketing course completion
+                certificate endorsed by SBros Tech Pvt Ltd.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* COURSE INFORMATION */}
-      <section className="dm-section dm-section-soft" id="dm-information">
-        <div className="dm-container">
-          <div className="dm-section-heading dm-reveal">
-            <span className="dm-eyebrow">PLAN YOUR LEARNING</span>
-            <h2>
-              Course <span>Information</span>
-            </h2>
-          </div>
-
-          <div className="dm-info-grid">
-            <article className="dm-info-card dm-reveal">
-              <span className="dm-info-icon">▤</span>
-              <h3>Course Materials</h3>
-              <p>
-                Comprehensive study materials, templates, and tools
-                will be provided.
-              </p>
-            </article>
-
-            <article className="dm-info-card dm-reveal">
-              <span className="dm-info-icon">Aa</span>
-              <h3>Language of Instruction</h3>
-              <p>
-                English. Tamil can also be used upon request.
-              </p>
-            </article>
-
-            <article className="dm-info-card dm-reveal">
-              <span className="dm-info-icon">✓</span>
-              <h3>Attendance Policy</h3>
-              <p>
-                Minimum 75% attendance is mandatory for certification
-                eligibility.
-              </p>
-            </article>
+      {/* ============ COURSE INFORMATION (divided columns) ============ */}
+      <section className="dm-section">
+        <div className="container">
+          <SectionHead tag="Plan Your Learning" title="Course Information" />
+          <div className="dm-info">
+            {courseInfo.map((c) => (
+              <div className="dm-info-col" key={c.title}>
+                <span className="dm-info-icon">
+                  <i className={`fa-solid ${c.icon}`} aria-hidden="true" />
+                </span>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CONTACT / ENROLL */}
-      <section className="dm-section dm-contact-section" id="dm-contact">
-        <div className="dm-container dm-contact-grid">
-          <div className="dm-contact-content dm-reveal">
-            <span className="dm-eyebrow">START YOUR JOURNEY</span>
-            <h2>
-              Build Your Future with <span>SBros Tech</span>
-            </h2>
-            <p>
-              Take the next step toward developing your digital marketing
-              skills. Contact our team for course and enrollment details.
-            </p>
+      {/* ============ ENROLL + LOCATION ============ */}
+      <section className="dm-section dm-alt">
+        <div className="container">
+          <div className="dm-contact">
+            <div className="dm-contact-main">
+              <span className="dm-pill">Start Your Journey</span>
+              <h2>Build Your Future with SBros Tech</h2>
+              <p>
+                Take the next step towards developing your digital marketing
+                skills. Learn important online marketing techniques, gain
+                practical experience and understand how digital marketing works.
+              </p>
+              <p>
+                Contact the SBros Tech team to learn more about the course and
+                enrollment details.
+              </p>
+              <a className="dm-btn dm-btn-light" href={FORM_LINK}>
+                Enquire About Enrollment
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </a>
+            </div>
 
-           <a
-  className="dm-btn dm-btn-primary"
-  href="/training-services#form1"
->
-  Enquire About Enrollment ↗
-</a>
-          </div>
-
-          <div className="dm-contact-card dm-reveal">
-            <span className="dm-eyebrow">TRAINING LOCATION</span>
-            <h3>SBros Tech Pvt Ltd</h3>
-            <address>
-              No. 15/25, Madavilagam,
-              <br />
-              Kandanvilai Post,
-              <br />
-              Kanniyakumari District,
-              <br />
-              Tamil Nadu - PIN 629810
-            </address>
-
-            <a href="mailto:info@sbrostech.com">
-              info@sbrostech.com
-            </a>
-            <a href="https://sbrostech.com/">
-              www.sbrostech.com
-            </a>
-
-            <Link className="dm-contact-link" href="/contact-us">
-              Visit Contact Page ↗
-            </Link>
+            <div className="dm-contact-card">
+              <span className="dm-contact-pin">
+                <i className="fa-solid fa-location-dot" aria-hidden="true" />
+              </span>
+              <small>Training Location</small>
+              <h3>SBros Tech Pvt Ltd</h3>
+              <address>
+                No. 15/25, Madavilagam,
+                <br />
+                Kandanvilai Post,
+                <br />
+                Kanniyakumari District,
+                <br />
+                Tamil Nadu – PIN 629810.
+              </address>
+              <a href={`mailto:${EMAIL}`}>
+                <i className="fa-solid fa-envelope" aria-hidden="true" />
+                {EMAIL}
+              </a>
+              <a href={WEBSITE}>
+                <i className="fa-solid fa-globe" aria-hidden="true" />
+                www.sbrostech.com
+              </a>
+              <Link className="dm-contact-link" href={CONTACT_LINK}>
+                Visit Contact Page
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
+
+      
     </div>
   );
 };

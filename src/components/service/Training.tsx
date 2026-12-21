@@ -616,12 +616,7 @@ const Training = () => {
                 Enquire Today
               </a>
 
-              <a
-                href="#courses"
-                className="sbros-tr-btn sbros-tr-btn--outline"
-              >
-                View Courses
-              </a>
+              
             </div>
           </div>
         </div>

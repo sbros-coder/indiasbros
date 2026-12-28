@@ -22,7 +22,7 @@ const servicesData: ServiceItem[] = [
   {
     id: 1,
     number: "01",
-    title: "ERP Software Solutions",
+    title: "ERP Solutions",
     // listHeading: "Our ERP Solutions Include:",
     items: [
       "Business Process Management",

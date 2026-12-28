@@ -10058,7 +10058,34 @@ main .row > div > div:hover {
 @keyframes sbros-sec-fade   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 
+/* Hero image size reduce - only this block added */
+.sbros-security__hero-visual {
+  display: flex;
+  justify-content: center;
+}
 
+.sbros-security__frame {
+  width: 100%;
+  max-width: 600px;   /* size innum kammi pannanum na 540px, perusa venum na 660px */
+  margin-inline: auto;
+}
+
+.sbros-security__image {
+  width: 100%;
+  height: 460px;      /* size kammi pannanum na 420px */
+  object-fit: cover;
+}
+
+@media (max-width: 991px) {
+  .sbros-security__frame {
+    max-width: 100%;
+  }
+
+  .sbros-security__image {
+    height: auto;
+    max-height: 380px;
+  }
+}
 
 
 

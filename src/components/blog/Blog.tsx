@@ -20,6 +20,32 @@ type BlogPost = {
 const blogPosts: BlogPost[] = [
   {
     id: 1,
+    category: "ERP Software",
+    slug: "erp-software-solutions",
+    date: "Dec 29, 2026",
+    readTime: "7 min read",
+    title: "How ERP Software Helps Businesses Manage Daily Operations More Efficiently",
+    description:
+      "A futuristic ERP technology interface showing business management features, including purchasing, inventory, production, HR, payroll, sales, and financial management in SBros Tech .",
+    image: "/assets/images/ERP Solution.webp",
+    alt: "ERP Solutions for Business Management in Nagercoil",
+    tag: "",
+  },
+  {
+    id: 2,
+    category: "Custom Software",
+    slug: "custom-software-vs-ready-made-software",
+    date: "Dec 29, 2026",
+    readTime: "8 min read",
+    title: "Custom Software and Ready-Made Software Compared",
+    description:
+      "A professional software development team working together on modern software solutions, coding, programming, and technology projects in a digital workspace.",
+    image: "/assets/images/user.webp",
+    alt: "Software Development Team in SBros Tech ",
+    tag: "",
+  },
+  {
+    id: 3,
     category: "Web Development",
     slug: "web-development-trends",
     date: "Oct 18, 2026",
@@ -32,7 +58,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 2,
+    id: 4,
     category: "Artificial Intelligence",
     slug: "ai-business-insights",
     date: "Oct 15, 2026",
@@ -45,7 +71,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 3,
+    id: 5,
     category: "IOT Program",
     slug: "iot-technology-guide",
     date: "Oct 05, 2026",
@@ -58,7 +84,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 4,
+    id: 6,
     category: "Cybersecurity",
     slug: "business-cyber-safety",
     date: "Oct 10, 2026",
@@ -71,7 +97,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 5,
+    id: 7,
     category: "Software Development",
     slug: "software-selection-guide",
     date: "Oct 08, 2026",
@@ -84,7 +110,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 6,
+    id: 8,
     category: "Digital Marketing",
     slug: "digital-growth-strategies",
     date: "Oct 12, 2026",
@@ -97,7 +123,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 7,
+    id: 9,
     category: "Networking & CCTV Security",
     slug: "smart-network-security",
     date: "Oct 12, 2026",
@@ -110,7 +136,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 8,
+    id: 10,
     category: "Graphic Design",
     slug: "creative-branding-insights",
     date: "Oct 12, 2026",
@@ -123,7 +149,7 @@ const blogPosts: BlogPost[] = [
     tag: "",
   },
   {
-    id: 9,
+    id: 11,
     category: "Trading",
     slug: "trading-market-basics",
     date: "Oct 12, 2026",
@@ -139,6 +165,8 @@ const blogPosts: BlogPost[] = [
 
 const categories = [
   "All",
+  "ERP Software",
+  "Custom Software",
   "Web Development",
   "Artificial Intelligence",
   "Digital Marketing",

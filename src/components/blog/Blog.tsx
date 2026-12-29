@@ -27,7 +27,7 @@ const blogPosts: BlogPost[] = [
     title: "How ERP Software Helps Businesses Manage Daily Operations More Efficiently",
     description:
       "A futuristic ERP technology interface showing business management features, including purchasing, inventory, production, HR, payroll, sales, and financial management in SBros Tech .",
-    image: "/assets/images/ERP Solution.webp",
+    image: "/assets/images/ERP solution.webp",
     alt: "ERP Solutions for Business Management in Nagercoil",
     tag: "",
   },

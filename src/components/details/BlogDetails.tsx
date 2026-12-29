@@ -41,7 +41,7 @@ const blogTopics: BlogTopic[] = [
     category: "ERP SOFTWARE",
     date: "December 29, 2026",
     readTime: "7 min read",
-    image: "/assets/images/ERP Solution.webp",
+    image: "/assets/images/ERP solution.webp",
     alt: "ERP software for business management and daily operations",
     intro:
       "Businesses manage employees, customer orders, inventory, payments and expenses every day. Handling these activities manually or through separate systems can create confusion and consume valuable time. ERP software brings important business operations together in one central system, helping teams work efficiently, improve coordination and manage daily activities with better control.",

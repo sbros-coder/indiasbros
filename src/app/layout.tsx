@@ -8,7 +8,9 @@ export const metadata: Metadata = {
   title: ' SBros Tech',
   description: ' SBros Tech',
   // metadataBase: new URL('https://next-learn-dashboard.vercel.sh'),
-  icons: { icon: '/assets/img/SBROS%20Logo.png' },
+  icons: {
+  icon: "/assets/images/SBROS-logo.webp",
+},
 };
  
 

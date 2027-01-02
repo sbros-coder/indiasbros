@@ -125,20 +125,20 @@ const services = [
       "Video Ad Promotion", "Campaign Monitoring", "Performance Analysis",
     ],
   },
+  // {
+  //   number: "10",
+  //   icon: "⇄",
+  //   title: "Affiliate Marketing",
+  //   subtitle: "Expand Your Brand Reach Through Partnerships",
+  //   description:
+  //     "Build promotional partnerships that help your business reach new audiences. Affiliate marketing can support business promotion through relevant partners and performance-based campaigns.",
+  //   features: [
+  //     "Affiliate Campaign Planning", "Partner Identification",
+  //     "Promotional Strategy", "Campaign Monitoring", "Performance Tracking",
+  //   ],
+  // },
   {
     number: "10",
-    icon: "⇄",
-    title: "Affiliate Marketing",
-    subtitle: "Expand Your Brand Reach Through Partnerships",
-    description:
-      "Build promotional partnerships that help your business reach new audiences. Affiliate marketing can support business promotion through relevant partners and performance-based campaigns.",
-    features: [
-      "Affiliate Campaign Planning", "Partner Identification",
-      "Promotional Strategy", "Campaign Monitoring", "Performance Tracking",
-    ],
-  },
-  {
-    number: "11",
     icon: "★",
     title: "Online Reputation Management",
     subtitle: "Build Trust Through a Positive Online Presence",

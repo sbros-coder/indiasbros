@@ -190,6 +190,30 @@ const themes = [
   },
 ];
 
+
+const heroThemes = [
+  {
+    name: "Sky Blue",
+    color: "#35aee8",
+    background: "linear-gradient(135deg, #35aee8, #1356a6)",
+  },
+  {
+    name: "Creative Coral",
+    color: "#f16b59",
+    background: "linear-gradient(135deg, #f16b59, #a82d47)",
+  },
+  {
+    name: "Fresh Green",
+    color: "#269c78",
+    background: "linear-gradient(135deg, #269c78, #075b50)",
+  },
+  {
+    name: "Royal Purple",
+    color: "#8b5cf6",
+    background: "linear-gradient(135deg, #8b5cf6, #43218f)",
+  },
+];
+
 const faqGroups = [
   {
     category: "Graphic Design Services",
@@ -255,10 +279,12 @@ const faqGroups = [
 
 export default function Graphic() {
   const [activeTheme, setActiveTheme] = useState(0);
+  const [activeHeroTheme, setActiveHeroTheme] = useState(0);
   const [activeGroup, setActiveGroup] = useState(0);
   const [activeFaq, setActiveFaq] = useState<string | null>("0-0");
 
   const selectedTheme = themes[activeTheme];
+  const selectedHeroTheme = heroThemes[activeHeroTheme];
 
   const toggleFaq = (id: string) => {
     setActiveFaq((current) => (current === id ? null : id));
@@ -275,7 +301,7 @@ export default function Graphic() {
               CREATIVE DESIGN STUDIO · SBROS TECH
             </span>
 
-            <h1>
+            <h1 style={{ fontSize: "clamp(2.5rem, 4.5vw, 4.5rem)" }}>
               Creative Graphic Design
               <span> That Makes Your Brand Unforgettable.</span>
             </h1>
@@ -316,16 +342,26 @@ export default function Graphic() {
                 <span>01 / 05</span>
               </div>
 
-              <div className="sg-art-poster">
-                <span className="sg-poster-small">IDEAS INTO IMPACT</span>
-                <div className="sg-poster-shape shape-one" />
-                <div className="sg-poster-shape shape-two" />
-                <div className="sg-poster-shape shape-three" />
-                <strong>MAKE IT<br />MATTER<span>.</span></strong>
-                <div className="sg-poster-bottom">
-                  <span>DESIGN · BRAND · CREATE</span>
-                  <span>SB / 2026</span>
-                </div>
+              <div
+                className="sg-art-poster"
+                style={{ background: selectedHeroTheme.background, padding: "18px" }}
+              >
+                <Image
+                  src="/assets/images/graphic-tablet.webp"
+                  alt="Graphic designer working on creative design projects"
+                  width={600}
+                  height={450}
+                  className="sg-hero-image"
+                  style={{
+                    display: "block",
+                    width: "100%",
+                    height: "auto",
+                    maxHeight: "100%",
+                    objectFit: "contain",
+                    objectPosition: "center",
+                    margin: "auto",
+                  }}
+                />
               </div>
 
               <div className="sg-art-footer">
@@ -342,7 +378,24 @@ export default function Graphic() {
 
             <div className="sg-floating-card sg-floating-bottom">
               <span className="sg-floating-colours">
-                <i /><i /><i /><i />
+                {heroThemes.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.name}
+                    aria-label={`Change graphic frame to ${item.name}`}
+                    aria-pressed={activeHeroTheme === index}
+                    title={item.name}
+                    onClick={() => setActiveHeroTheme(index)}
+                    style={{
+                      background: "transparent",
+                      border: 0,
+                      padding: 0,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <i style={{ background: item.color }} />
+                  </button>
+                ))}
               </span>
               <div><strong>Brand colours</strong><small>Made consistent</small></div>
             </div>
